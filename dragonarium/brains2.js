@@ -2411,7 +2411,11 @@ if (guysWithTwoSpecialGuys.length < targets.length) {
         //console.log('checking ', a, '; number ', haveDragonsToCheck.indexOf(a), 'of ', haveDragonsToCheck.length, ' (', bDragons.length, ' to check against)')
         //haveDragonsToCheck.splice(haveDragonsToCheck.indexOf(a), 1);
         let bcheck = 0
+        let allowDoubleParent = document.querySelector('#allowdoubleparent').checked
         for (const b of bDragons) {
+                if (!allowDoubleParent && b == a) {
+                        continue;
+                }
                 bcheck += 1
                 checked += 1
                 let pairingOutput = allDragonData[a].elements.concat(allDragonData[b].elements)
