@@ -2889,8 +2889,8 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newOdds = newOdds
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
-        //console.log(newGuys)
-        console.log(pairObj)
+        console.log(pairArray, newGuys, newOdds)
+        //console.log(pairObj)
         return pairObj;
         
 
