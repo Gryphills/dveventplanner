@@ -2857,16 +2857,31 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         }
         //for (
 
-        
+        let allGuyNames = []
+        let allOdds = 0
 
         for (const hybridd of hybrids) {
                 if (!hybridd.incubation) {hybridd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(hybridd.incubation.reg) * hybridOdds
+                allGuyNames[hybridd] = hybridOdds
+                allOdds += hybridOdds
         }
         for (const breeddd of breeds) {
                 if (!breeddd.incubation) {breeddd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(breeddd.incubation.reg) * multiplierOdds
+                allGuyNames[breeddd] = Number(breed.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
+                allOdds += Number(breed.odds.base) * multiplierOdds
         }
+        if (!allGuyNames[a]) {
+                allGuyNames[a] = 0
+        }
+        if (!allGuyNames[b]) {
+                allGuyNames[b] = 0
+        }
+        allGuyNames[a] += Number(a.odds[parentClone][caveLocation])
+        allOdds += Number(a.odds[parentClone][caveLocation])
+        allGuyNames[b] += Number(b.odds[parentClone][caveLocation])
+        allOdds += Number(b.odds[parentClone][caveLocation])
         /*if (a.rarity == "Hybrid") {
                 breedMinutes += a.incubation.reg * hybridOdds
         } else {
@@ -2889,7 +2904,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newOdds = newOdds
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
-        console.log(pairArray, newGuys, newOdds)
+        if (a == "Glimmerwing" && b == "Earth") {
+                console.log(pairArray, allGuyNames, allOdds)
+        }
         //console.log(pairObj)
         return pairObj;
         
@@ -2957,15 +2974,15 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
                 let elementsNeeded = Number(allDragonData[target].combo.special.split('+')[0])
                 let bareElsHit = []
                 for (const el of pairingElOutput) {
-                        if (elementChart.basics.includes(el)) {
+                        if (elementChart.basics.includes(el) && !bareElsHit.includes(el)) {
                                 bareElsHit.push(el)
-                                if (bareElsHit.length > elementsNeeded) {
-                                        console.log('met req of ', elementsNeeded, '+ elements!')
+                                if (bareElsHit.length >= elementsNeeded) {
+                                        //console.log('met req of ', elementsNeeded, '+ elements!')
                                         return true;
                                 }
                         }
                 }
-                console.log(bareElsHit , ' couldnt meet ', elementsNeeded, allDragonData[target].combo.special)
+                //console.log(bareElsHit , ' couldnt meet ', elementsNeeded, allDragonData[target].combo.special)
         } else if (allDragonData[target].combo.special == 'Any 2 dragons') {
                 return true;
         }
