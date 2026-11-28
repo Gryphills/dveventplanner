@@ -3530,7 +3530,9 @@ function getScriptUpdateDate() {
                 //var month = lastUpdated.getUTCMonth();
                 //var year = lastUpdated.getUTCFullYear();
                 //console.log('updated git: ', year, month, day)
-                document.getElementById('lastupdated').textContent += `\n Script Last Updated: ${new Intl.DateTimeFormat("en-US", options).format(lastPushed)}`
+                document.getElementById('lastupdated').textContent += `
+                
+                Script Last Updated: ${new Intl.DateTimeFormat("en-US", options).format(lastPushed)}`
               }
             });
           }
