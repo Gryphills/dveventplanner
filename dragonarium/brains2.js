@@ -2953,7 +2953,7 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
                 let elementsNeeded = Number(allDragonData[target].combo.special.split('+')[0])
                 let bareElsHit = []
                 for (const el of pairingElOutput) {
-                        if ([].concat(elementChart.basics).splice(10, 22).includes(el)) {
+                        if (elementChart.basics.includes(el)) {
                                 bareElsHit.push(el)
                                 if (bareElsHit.length > elementsNeeded) {
                                         console.log('met req of ', elementsNeeded, '+ elements!')
