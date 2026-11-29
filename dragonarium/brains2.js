@@ -2272,7 +2272,7 @@ function highestNewOdds(caveId = "reg") {
 
 
 function updateTargetSearch() {
-  //try {
+  try {
           let caveId = "reg"
           if (document.querySelector('#tabbutton-mpf').classList.contains("open")) {
                   caveId = document.getElementById('multiparents').querySelector('.caveselected').dataset.caveid
@@ -2612,7 +2612,7 @@ function updateTargetSearch() {
                 }
                    //console.log(pairsNeededForTargets, innerHtmlStuff)
                 document.querySelector('.pairsholder').innerHTML = innerHtmlStuff
-                   console.log('html added!', pairsNeededForTargets)
+                console.log('html added!', pairsNeededForTargets)
                 //tempTextEl.textContent = "AAA?"//.remove();
           } else {
                 tempTextEl.textContent = "No pairs found that meet requirements :(!"
@@ -2668,7 +2668,7 @@ function updateTargetSearch() {
           //yay we checked ALL the possible pairs! Hopefully that doesn't completely eat the computer to do mSJHDgfsd
           //now we need to build and add the pairs into the template thingy.
           document.getElementById('mpfloading').classList.add('hidden')
-  //} catch {
+  } catch {
           if (document.getElementById('mpfloading').querySelector('p')) {
                 document.getElementById('mpfloading').querySelector('p').textContent = "Something went wrong :(!"
           } else {
@@ -2676,7 +2676,7 @@ function updateTargetSearch() {
                 p.textContent = "Something went wrong :(!"
                 document.getElementById('mpfloading').appendChild(p)
           }
-  //}
+  }
           //document.getElementById('mpfloading').classList.add('hidden')
 }
 
@@ -2862,37 +2862,37 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         }*/
         for (const guyy of Object.keys(newGuys)) {
                 let guyOdds = newGuys[guyy] * multiplierOdds
-                console.log(`${newOdds}  +  ${guyOdds} (${guyy})`)
+                //console.log(`${newOdds}  +  ${guyOdds} (${guyy})`)
                 newGuys[guyy] = guyOdds
                 newOdds += guyOdds
         }
         //for (
 
-        let allGuyNames = {huh: 'what'}
-        let allOdds = 0
+        //let allGuyNames = {huh: 'what'}
+        //let allOdds = 0
 
         for (const hybridd of hybrids) {
                 if (!hybridd.incubation) {hybridd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(hybridd.incubation.reg) * hybridOdds
-                allGuyNames[hybridd.name] = hybridOdds
-                allOdds += hybridOdds
+                //allGuyNames[hybridd.name] = hybridOdds
+                //allOdds += hybridOdds
         }
         for (const breeddd of breeds) {
                 if (!breeddd.incubation) {breeddd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(breeddd.incubation.reg) * multiplierOdds
-                allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
-                allOdds += Number(breeddd.odds.base) * multiplierOdds
+                //allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
+                //allOdds += Number(breeddd.odds.base) * multiplierOdds
         }
-        if (!allGuyNames[a.name]) {
-                allGuyNames[a.name] = 0
-        }
-        if (!allGuyNames[b.name]) {
-                allGuyNames[b.name] = 0
-        }
-        allGuyNames[a.name] += Number(a.odds[parentClone][caveLocation])
-        allOdds += Number(a.odds[parentClone][caveLocation])
-        allGuyNames[b.name] += Number(b.odds[parentClone][caveLocation])
-        allOdds += Number(b.odds[parentClone][caveLocation])
+        //if (!allGuyNames[a.name]) {
+        //        allGuyNames[a.name] = 0
+        //}
+        //if (!allGuyNames[b.name]) {
+        //        allGuyNames[b.name] = 0
+        //}
+        //allGuyNames[a.name] += Number(a.odds[parentClone][caveLocation])
+        //allOdds += Number(a.odds[parentClone][caveLocation])
+        //allGuyNames[b.name] += Number(b.odds[parentClone][caveLocation])
+        //allOdds += Number(b.odds[parentClone][caveLocation])
         /*if (a.rarity == "Hybrid") {
                 breedMinutes += a.incubation.reg * hybridOdds
         } else {
@@ -2915,9 +2915,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newOdds = newOdds
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
-        if (b.name == "Glimmerwing" && a.name == "Earth") {
-                console.log(pairArray, allGuyNames, allOdds, newGuys, newOdds, )
-        }
+        //if (b.name == "Glimmerwing" && a.name == "Earth") {
+        //        console.log(pairArray, allGuyNames, allOdds, newGuys, newOdds, )
+        //}
         //console.log(pairObj)
         return pairObj;
         
