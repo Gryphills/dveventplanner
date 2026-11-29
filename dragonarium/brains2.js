@@ -2056,7 +2056,7 @@ function setBreedingCave(buttonEl) {
                 for (const riftexclusive of Array.from(targetCardDiv.querySelectorAll('.Rift'))) {
                         riftexclusive.classList.remove('riftexclusion')
                 }
-                if (Number(savedSettings.multiparents.hideOwned) == 1) {
+                if (Number(savedSettings.multiparents.hideOwned) == 0) {
                         for (const ownedcard of Array.from(targetCardDiv.querySelectorAll('.filterowned'))) {
                                 ownedcard.classList.remove('filterowned')
                                 if (Number(dragonarium[ownedcard.dataset.dragonName].rifted) == 1) {
@@ -2072,7 +2072,7 @@ function setBreedingCave(buttonEl) {
                 for (const riftexclusive of Array.from(targetCardDiv.querySelectorAll('.Rift'))) {
                         riftexclusive.classList.add('riftexclusion')
                 }
-                if (Number(savedSettings.multiparents.hideOwned) == 1) {
+                if (Number(savedSettings.multiparents.hideOwned) == 0) {
                         for (const ownedcard of Array.from(targetCardDiv.querySelectorAll('.owned'))) {
                                 ownedcard.classList.remove('filterriftowned')
                                 ownedcard.classList.add('filterowned')
