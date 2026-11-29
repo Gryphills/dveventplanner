@@ -2009,7 +2009,8 @@ function showTargetsWith(el, keyword) {
                 card.classList.remove(`filter${keyword}`)
            }
    }
-        console.log('showing/hiding! ', keyword, el.dataset.toggle)
+   savedSettings[el.closest('.tab').id][keyword] = el.dataset.toggle
+   console.log('showing/hiding! ', keyword, el.dataset.toggle)
 }
 /*
 function hideOwned(el) {
