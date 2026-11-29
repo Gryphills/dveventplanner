@@ -1174,7 +1174,13 @@ function seeOtherPossible(htmEl, elementAdded) {
                                 imgsrc = allDragonImgs[guy][Object.keys(allDragonImgs[guy])[0]]
                                 console.log('no adult.? ', allDragonImgs[guy], Object.keys(allDragonImgs[guy])[0])
                         }
-                        otherguys += `<div class="otherpossibleguy"><img src="${imgsrc}" loading="lazy">
+                        otherguys += `<div class="otherpossibleguy `
+                        if (document.querySelector('#' + guy).classList.includes('breednight')) {
+                                otherguys += `breednight `
+                        } else if (document.querySelector('#' + guy).classList.includes('breedday')) {
+                                otherguys += `breedday `
+                        }
+                        otherguys += `"><img src="${imgsrc}" loading="lazy">
                                 <h5>${guy}</h5></div>`
                 }
         }
