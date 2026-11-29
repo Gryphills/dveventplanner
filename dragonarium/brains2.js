@@ -2554,7 +2554,7 @@ function updateTargetSearch() {
                                                 clonestatus = 'doubleclone'
                                         }
                                         if (allDragonData[pairObj.parentLeft].odds) {
-                                                if (Number(allDragonData[pairObj.parentLeft].odds[caveId]) {
+                                                if (Number(allDragonData[pairObj.parentLeft].odds[caveId])) {
                                                         if (Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus]) != NaN) {
                                                                 targetsOdds += Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])
                                                         } else {console.log('whaa? ', pairObj.parentLeft}
