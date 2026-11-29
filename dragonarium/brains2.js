@@ -2563,7 +2563,7 @@ function updateTargetSearch() {
                                         oddsOfCool += targetsOdds
                                         if (bestTargetOdds[metTarget].odds < targetsOdds) {
                                                 bestTargetOdds[metTarget] = {odds: targetsOdds, pairObjs: [pairObj], soloNum: true}
-                                        } else if (bestTargetOdds[metTarget].odds == targetsOdds {
+                                        } else if (bestTargetOdds[metTarget].odds == targetsOdds) {
                                                 bestTargetOdds[metTarget].pairObjs.push(pairObj)
                                                 bestTargetOdds[metTarget].soloNum = false;
                                         }
