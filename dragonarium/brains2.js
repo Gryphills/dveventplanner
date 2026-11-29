@@ -2553,9 +2553,13 @@ function updateTargetSearch() {
                                         if (pairObj.parentRight == metTarget) {
                                                 clonestatus = 'doubleclone'
                                         }
-                                        if (Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus]) != NaN) {
-                                                targetsOdds += Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])
-                                        }
+                                        if (allDragonData[pairObj.parentLeft].odds) {
+                                                if (Number(allDragonData[pairObj.parentLeft].odds[caveId]) {
+                                                        if (Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus]) != NaN) {
+                                                                targetsOdds += Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])
+                                                        } else {console.log('whaa? ', pairObj.parentLeft}
+                                                } else {console.log('wehe? ', pairObj.parentLeft}
+                                        } else {console.log('huh? ', pairObj.parentLeft}
                                 }
                                 
                                 if (targetData.rarity != "Hybrid") {
