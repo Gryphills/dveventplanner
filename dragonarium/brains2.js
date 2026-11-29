@@ -2869,7 +2869,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         for (const breeddd of breeds) {
                 if (!breeddd.incubation) {breeddd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(breeddd.incubation.reg) * multiplierOdds
-                allGuyNames[breeddd] = Number(breed.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
+                allGuyNames[breeddd] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
                 allOdds += Number(breeddd.odds.base) * multiplierOdds
         }
         if (!allGuyNames[a]) {
