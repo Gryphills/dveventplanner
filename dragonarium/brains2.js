@@ -2857,16 +2857,18 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
 
         for (const newHybrid of newHybrids) {
                 newGuys[newHybrid] = hybridOdds
+                console.log(`${newOdds}  +  ${hybridOdds} (${newHybrid})`
                 newOdds += hybridOdds
         }
         for (const guyy of Object.keys(newGuys)) {
                 let guyOdds = newGuys[guyy] * multiplierOdds
+                console.log(`${newOdds}  +  ${guyOdds} (${newHybrid})`
                 newGuys[guyy] = guyOdds
                 newOdds += guyOdds
         }
         //for (
 
-        let allGuyNames = {}
+        let allGuyNames = {huh: 'what'}
         let allOdds = 0
 
         for (const hybridd of hybrids) {
@@ -2914,7 +2916,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
         if (b.name == "Glimmerwing" && a.name == "Earth") {
-                console.log(pairArray, allGuyNames, allOdds)
+                console.log(pairArray, allGuyNames, allOdds, newGuys, newOdds)
         }
         //console.log(pairObj)
         return pairObj;
