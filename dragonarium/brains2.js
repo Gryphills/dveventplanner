@@ -2857,12 +2857,12 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
 
         for (const newHybrid of newHybrids) {
                 newGuys[newHybrid] = hybridOdds
-                console.log(`${newOdds}  +  ${hybridOdds} (${newHybrid})`
+                console.log(`${newOdds}  +  ${hybridOdds} (${newHybrid})`)
                 newOdds += hybridOdds
         }
         for (const guyy of Object.keys(newGuys)) {
                 let guyOdds = newGuys[guyy] * multiplierOdds
-                console.log(`${newOdds}  +  ${guyOdds} (${newHybrid})`
+                console.log(`${newOdds}  +  ${guyOdds} (${newHybrid})`)
                 newGuys[guyy] = guyOdds
                 newOdds += guyOdds
         }
