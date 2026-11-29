@@ -2272,403 +2272,412 @@ function highestNewOdds(caveId = "reg") {
 
 
 function updateTargetSearch() {
-  let caveId = "reg"
-  if (document.querySelector('#tabbutton-mpf').classList.contains("open")) {
-          caveId = document.getElementById('multiparents').querySelector('.caveselected').dataset.caveid
-          if (!caveId) {
-                caveId = "reg"
+  try {
+          let caveId = "reg"
+          if (document.querySelector('#tabbutton-mpf').classList.contains("open")) {
+                  caveId = document.getElementById('multiparents').querySelector('.caveselected').dataset.caveid
+                  if (!caveId) {
+                        caveId = "reg"
+                  }
           }
-  }
-  let targetCardDiv = document.querySelector('.targets-selected');
-  let possiblepairdiv = document.querySelector('.pairsholder')
-  let settingsWeights = getPairingWeights()
-  if (settingsWeights.pairpertarget < 1) {
-     settingsWeights.pairpertarget = 1
-  }
-
-  let bestTargetOdds = {}
-  let bestNewOdds = {}
-  //while (possiblepairdiv.firstElementChild) {
-  //  possiblepairdiv.firstElementChild.remove()
-  //}
-  let tempTextEl = document.getElementById('temptextel')
-  /*if (targetCardDiv.childElementCount < 2) {
-        tempTextEl.textContent = "Select more than one dragon!"
-  }*/
-  tempTextEl.textContent = ""
-  //possiblepairdiv.appendChild(tempTextEl)
-  let pairsNeededForTargets = {}
-  //let pairCountTotal = 0
-  let targets = []
-  //let bestPairForTarget = {}
-
-  let validPairObj = {}
-  let validPairs = []
-  //let pairsForEachTarget = {}
-  //let guysWithNoSpecialGuys = []
-  let guysWithTwoSpecialGuys = []
-  let specialPairs = []
-  //let allRequirements = []
-  
-  for (const target of Array.from(targetCardDiv.children)) {
-    let dragonName = target.dataset.dragonName
-    targets.push(dragonName);
-    bestTargetOdds[dragonName] = {pairObjs: [], odds: 0}
-    //bestPairForTarget[dragonName] = {pair: 'none', odds: ''}
-    pairsNeededForTargets[dragonName] = Number(settingsWeights.pairpertarget)
-    //pairCountTotal += Number(settingsWeights.pairpertarget) + 5
-    if (target.classList.contains('twospecialguys')) {
-                guysWithTwoSpecialGuys.push(dragonName)
-                pairsNeededForTargets[dragonName] = 1
-    }
-    //guysWithNoSpecialGuys.push(dragonName)
-    //let dragonRequires = allDragonData[dragonName].combo.requirements
-    //for (const needed of dragonRequires) {
-    //  if (!allRequirements.includes(needed)) {
-    //    allRequirements.push(needed);
-    //  }
-    //}
-  }
-  //console.log(targets, ' require ', allRequirements)
-  //now we haveall our required stuff, and all our targets. lets start with uh
-  let haveDragonNodes = haveDiv.children;
-  let haveDragonsToCheck = []
-  if (document.getElementById('includeallpairs').checked) {
-        for (const dn of allDragonNames) {
-                if (allDragonData[dn].rarity != "Gemstone") {
-                    haveDragonsToCheck.push(dn);
-                }
+          let targetCardDiv = document.querySelector('.targets-selected');
+          let possiblepairdiv = document.querySelector('.pairsholder')
+          let settingsWeights = getPairingWeights()
+          if (settingsWeights.pairpertarget < 1) {
+             settingsWeights.pairpertarget = 1
           }
-  } else {
-          for (const child of haveDragonNodes) {
-                  if (child.classList.contains('dragonCard')) {
-                  //console.log(child)
-                          if (allDragonData[child.id].rarity != "Gemstone") {
-                                  if (caveId == "rift") {
-                                        if (Number(dragonarium[child.id].rifted) == 1) {
-                                            haveDragonsToCheck.push(child.id);
-                                        }
-                                  } else {
-                                        haveDragonsToCheck.push(child.id);
-                                        
+        
+          let bestTargetOdds = {}
+          let bestNewOdds = {}
+          //while (possiblepairdiv.firstElementChild) {
+          //  possiblepairdiv.firstElementChild.remove()
+          //}
+          let tempTextEl = document.getElementById('temptextel')
+          /*if (targetCardDiv.childElementCount < 2) {
+                tempTextEl.textContent = "Select more than one dragon!"
+          }*/
+          tempTextEl.textContent = ""
+          //possiblepairdiv.appendChild(tempTextEl)
+          let pairsNeededForTargets = {}
+          //let pairCountTotal = 0
+          let targets = []
+          //let bestPairForTarget = {}
+        
+          let validPairObj = {}
+          let validPairs = []
+          //let pairsForEachTarget = {}
+          //let guysWithNoSpecialGuys = []
+          let guysWithTwoSpecialGuys = []
+          let specialPairs = []
+          //let allRequirements = []
+          
+          for (const target of Array.from(targetCardDiv.children)) {
+            let dragonName = target.dataset.dragonName
+            targets.push(dragonName);
+            bestTargetOdds[dragonName] = {pairObjs: [], odds: 0}
+            //bestPairForTarget[dragonName] = {pair: 'none', odds: ''}
+            pairsNeededForTargets[dragonName] = Number(settingsWeights.pairpertarget)
+            //pairCountTotal += Number(settingsWeights.pairpertarget) + 5
+            if (target.classList.contains('twospecialguys')) {
+                        guysWithTwoSpecialGuys.push(dragonName)
+                        pairsNeededForTargets[dragonName] = 1
+            }
+            //guysWithNoSpecialGuys.push(dragonName)
+            //let dragonRequires = allDragonData[dragonName].combo.requirements
+            //for (const needed of dragonRequires) {
+            //  if (!allRequirements.includes(needed)) {
+            //    allRequirements.push(needed);
+            //  }
+            //}
+          }
+          //console.log(targets, ' require ', allRequirements)
+          //now we haveall our required stuff, and all our targets. lets start with uh
+          let haveDragonNodes = haveDiv.children;
+          let haveDragonsToCheck = []
+          if (document.getElementById('includeallpairs').checked) {
+                for (const dn of allDragonNames) {
+                        if (allDragonData[dn].rarity != "Gemstone") {
+                            haveDragonsToCheck.push(dn);
+                        }
+                  }
+          } else {
+                  for (const child of haveDragonNodes) {
+                          if (child.classList.contains('dragonCard')) {
+                          //console.log(child)
+                                  if (allDragonData[child.id].rarity != "Gemstone") {
+                                          if (caveId == "rift") {
+                                                if (Number(dragonarium[child.id].rifted) == 1) {
+                                                    haveDragonsToCheck.push(child.id);
+                                                }
+                                          } else {
+                                                haveDragonsToCheck.push(child.id);
+                                                
+                                          }
                                   }
                           }
                   }
+                  console.log(caveId, ' cave: ', haveDragonsToCheck.length)
           }
-          console.log(caveId, ' cave: ', haveDragonsToCheck.length)
-  }
-  
-  
-  //console.log('checking dragons we have: ', haveDragonsToCheck);
-  
-  /*      
-  for (const target of Array.from(targetCardDiv.children)) {
-        let dragonName = target.dataset.dragonName
-          if (target.classList.contains('twospecialguys')) {
-                guysWithTwoSpecialGuys.push(dragonName)
-          }
-        /*let checkPairs = possiblePairsa(target, validPairObj)
-          if (checkPairs != "NoSpecial") {
-                  for (const pairname of Object.keys(checkPairs)) {
-                          if (validPairObj[pairname]) {
-                                validPairObj[pairname].targetsMet = validPairObj[pairname].targetsMet.push(target)
-                          } else {
-                                validPairObj[pairname] = checkPairs[pairname]  
-                          }
-                  }
-                  //Object.assign(validPairObj, checkPairs)
-                //pairsForEachTarget[target] = checkPairs
-          } else {
-           guysWithNoSpecialGuys.push(dragonName)
-          //}
           
-  }*/
-
-  //for (const
-
-  /*for (const targetName of Object.getOwnPropertyNames(pairsForEachTarget)) {
-        for (const pairName of Object.getOwnPropertyNames(pairsForEachTarget[targetName])) {
-                let targetsMet = [targetName];
-                if (validPairObj[pairName]) {
-                        targetsMet = targetsMet.concat(validPairObj[pairName].targetsMet);
-                }
-                pairsForEachTarget[targetName][pairName].targetsMet = targetsMet
-                //console.log(pairsForEachTarget[targetName][)
-                validPairObj[pairName] = pairsForEachTarget[targetName][pairName]
-        }   
-  }*/
-
-if (guysWithTwoSpecialGuys.length < targets.length) {
-        console.log('we have regular targets!')
-}
- 
-
- let checked = 0
- let stopp = []
- //let aIdx = 0
- let bDragons = [].concat(haveDragonsToCheck)
-  for (const a of haveDragonsToCheck) {
-        //console.log('checking ', a, '; number ', haveDragonsToCheck.indexOf(a), 'of ', haveDragonsToCheck.length, ' (', bDragons.length, ' to check against)')
-        //haveDragonsToCheck.splice(haveDragonsToCheck.indexOf(a), 1);
-        let bcheck = 0
-        let allowDoubleParent = document.querySelector('#allowdoubleparent').checked
-        for (const b of bDragons) {
-                if (!allowDoubleParent && b == a) {
-                        continue;
-                }
-                bcheck += 1
-                checked += 1
-                let pairingOutput = allDragonData[a].elements.concat(allDragonData[b].elements)
-                pairingOutput.push(a)
-                pairingOutput.push(b)
-                let specialPair = false
-                let sorted = [a, b].sort()
-                for (const guy of targets) {
-                        let validPair = checkTargetReq(guy, sorted, pairingOutput)
-                        if (validPair) {
-                                if (guysWithTwoSpecialGuys.includes(guy)) {
-                                        specialPair = true;
-                                        console.log('FOUND SPECIAL PAIR FOR ', guy)
-                                        
-                                }
-                              //console.log(specialGuys[0], 'and ', otherParentName, ' is a valid pair for ', dragonName)
-                              
-                              if (validPairObj[`${sorted[0]}//${sorted[1]}`]) {
-                                      validPairObj[`${sorted[0]}//${sorted[1]}`].targetsMet.push(guy)
-                              } else {
-                                      let pairingOutputCleaned = []
-                                      for (const el of pairingOutput) {
-                                        if (!pairingOutputCleaned.includes(el)) {
-                                                pairingOutputCleaned.push(el)
-                                        }
-                                      }
-                                        let objPair = {
-                                                parentLeft: sorted[0], 
-                                                parentRight : sorted[1], 
-                                                targetsMet : [guy],
-                                                elOutput : pairingOutputCleaned
-                                        }
-                                        let results = getOutputsAndOdds(sorted, pairingOutputCleaned, objPair, caveId)
-                                        //console.log(`${sorted[0]}//${sorted[1]}: `, results)
-                                        validPairObj[`${sorted[0]}//${sorted[1]}`] = results
-                                                //multiplierOdds: results.multiplierOdds,
-                                                //hybridOdds: results.hybridOdds,
-                                                //breeds : results.breeds,
-                                                //hybrids : results.hybrids,
-                                                
-                                        
-                              }
-                              //validPairs[`${sorted[0]}//${sorted[1]}`] = pairObj
-                        }
-                }
-                if (specialPair) {
-                        specialPairs.push(`${sorted[0]}//${sorted[1]}`)
-                        validPairObj[`${sorted[0]}//${sorted[1]}`].specialPair = true
-                        //console.log('marked as special pair!')
-                }
-        }
-        
-        bDragons.splice(bDragons.indexOf(a), 1)
-        //console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
-  }
-  console.log('checked ', checked, ' pairs phew!', bDragons.length, haveDragonsToCheck.length)
-        
-  for (const pairName of Object.getOwnPropertyNames(validPairObj)) {
-        let pair = validPairObj[pairName]
-        if (pair.targetsMet.length > Number(settingsWeights.minTargets) - 1 || pair.specialPair == true) {
-                //console.log(pairName, ' meets ', pair.targetsMet)
-                //if (validPairs.length == 0) {
-                        validPairs.push(pair)
-                        //console.log('pushed!')
-                //} else {
-                        //console.log('tosort,,,')
-                //        validPairs = sortPairIntoArray(pair, validPairs);
-                //}
-        }
-  }
-  //console.log('done sorting? ', validPairs)
-
-  if (validPairs.length > 0) {
-          console.log(validPairs.length, ' valid pairs found - time to score')
-          let scoredPairs = []
-          for (const pair of validPairs) {
-                  let pairObj = pair
-                  if (!pairObj.multiplierOdds) {
-                        let sorted = [pairObj.parentLeft, pairObj.parentRight].sort()
-                        pairObj = getOutputsAndOdds(sorted, pairObj.elOutput, pairObj, caveId)
+          
+          //console.log('checking dragons we have: ', haveDragonsToCheck);
+          
+          /*      
+          for (const target of Array.from(targetCardDiv.children)) {
+                let dragonName = target.dataset.dragonName
+                  if (target.classList.contains('twospecialguys')) {
+                        guysWithTwoSpecialGuys.push(dragonName)
                   }
-                /*let outputEls = []
-                for (const el of allDragonData[pair.parentLeft].elements) {
-                        if (!outputEls.includes(el)) {
-                                outputEls.push(el)
-                        }
-                }
-                pair.outputEls = outputEls
-                pair.score = ((outputEls.length * 2) + pair.targetsMet.length) / 3*/
-                let oddsOfCool = 0;
-                for (const metTarget of pairObj.targetsMet) {
-                        let targetData = allDragonData[metTarget]
-                        
-                        if (targetData.rarity != "Hybrid") {
-                                oddsOfCool += Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
-                                if (bestTargetOdds[metTarget].odds < (Number(targetData.odds.base) * Number(pairObj.multiplierOdds))) {
-                                        bestTargetOdds[metTarget] = {odds: Number(targetData.odds.base) * Number(pairObj.multiplierOdds), pairObjs: [pairObj], soloNum: true}
-                                } else if (bestTargetOdds[metTarget].odds == (Number(targetData.odds.base) * Number(pairObj.multiplierOdds))) {
-                                        bestTargetOdds[metTarget].pairObjs.push(pairObj)
-                                        bestTargetOdds[metTarget].soloNum = false;
-                                }
-                        } else {
-                                oddsOfCool += Number(pairObj.hybridOdds)
-                        }
-                        
-                }
-                pairObj.oddsOfCool = oddsOfCool
-                scoredPairs.push(pairObj)
-                //pairObj = applyWeighting(settingsWeights, pairObj, targets)
-                //console.log(pairObj)
-                
-                //scoredPairs = sortPairIntoArray(pairObj, scoredPairs, "newOdds")
-                
-                
-                //scoredPairs = sortPairIntoArray(pairObj, scoredPairs, "oddsOfCool")
-                
-          }
-          scoredPairs = scoredPairs.sort(sortingPairObj)
-          //console.log('after sorting: ', sortedcheck)
-          validPairs = scoredPairs
-  } //else {console.log('no valid pairs? tf?')}
-
-
-  
-
- 
+                /*let checkPairs = possiblePairsa(target, validPairObj)
+                  if (checkPairs != "NoSpecial") {
+                          for (const pairname of Object.keys(checkPairs)) {
+                                  if (validPairObj[pairname]) {
+                                        validPairObj[pairname].targetsMet = validPairObj[pairname].targetsMet.push(target)
+                                  } else {
+                                        validPairObj[pairname] = checkPairs[pairname]  
+                                  }
+                          }
+                          //Object.assign(validPairObj, checkPairs)
+                        //pairsForEachTarget[target] = checkPairs
+                  } else {
+                   guysWithNoSpecialGuys.push(dragonName)
+                  //}
+                  
+          }*/
         
-  
-
-   if (validPairs.length > 0) {
-        let innerHtmlStuff = ''
-        let top4 = 4
-        for (const targett of Object.keys(bestTargetOdds)){
-                
-                if (bestTargetOdds[targett].soloNum) {
-                        if (validPairs.includes(bestTargetOdds[targett].pairObjs[0])) {
-                                //console.log('found pair, altering!')
-                                bestTargetOdds[targett].pairObjs[0].bestOddsFor = targett;
-                                validPairs.splice(validPairs.indexOf(bestTargetOdds[targett].pairObjs[0]), 1, bestTargetOdds[targett].pairObjs[0])
-                                //validPairs.splice(validPairs.indexOf(pair), 1)
-                        } else {
-                                console.log('couldnt find ',targett,  bestTargetOdds[targett])
+          //for (const
+        
+          /*for (const targetName of Object.getOwnPropertyNames(pairsForEachTarget)) {
+                for (const pairName of Object.getOwnPropertyNames(pairsForEachTarget[targetName])) {
+                        let targetsMet = [targetName];
+                        if (validPairObj[pairName]) {
+                                targetsMet = targetsMet.concat(validPairObj[pairName].targetsMet);
                         }
-                } else {
-                        for (const pairrrr of bestTargetOdds[targett].pairObjs) {
-                                if (validPairs.includes(pairrrr)) {
-                                        console.log('found pair, altering!')
-                                        let idxValid = validPairs.indexOf(pairrrr)
-                                        pairrrr.goodOddsFor = targett;
-                                        validPairs.splice(idxValid, 1, pairrrr)
+                        pairsForEachTarget[targetName][pairName].targetsMet = targetsMet
+                        //console.log(pairsForEachTarget[targetName][)
+                        validPairObj[pairName] = pairsForEachTarget[targetName][pairName]
+                }   
+          }*/
+        
+        if (guysWithTwoSpecialGuys.length < targets.length) {
+                console.log('we have regular targets!')
+        }
+         
+        
+         let checked = 0
+         let stopp = []
+         //let aIdx = 0
+         let bDragons = [].concat(haveDragonsToCheck)
+          for (const a of haveDragonsToCheck) {
+                //console.log('checking ', a, '; number ', haveDragonsToCheck.indexOf(a), 'of ', haveDragonsToCheck.length, ' (', bDragons.length, ' to check against)')
+                //haveDragonsToCheck.splice(haveDragonsToCheck.indexOf(a), 1);
+                let bcheck = 0
+                let allowDoubleParent = document.querySelector('#allowdoubleparent').checked
+                for (const b of bDragons) {
+                        if (!allowDoubleParent && b == a) {
+                                continue;
+                        }
+                        bcheck += 1
+                        checked += 1
+                        let pairingOutput = allDragonData[a].elements.concat(allDragonData[b].elements)
+                        pairingOutput.push(a)
+                        pairingOutput.push(b)
+                        let specialPair = false
+                        let sorted = [a, b].sort()
+                        for (const guy of targets) {
+                                let validPair = checkTargetReq(guy, sorted, pairingOutput)
+                                if (validPair) {
+                                        if (guysWithTwoSpecialGuys.includes(guy)) {
+                                                specialPair = true;
+                                                console.log('FOUND SPECIAL PAIR FOR ', guy)
+                                                
+                                        }
+                                      //console.log(specialGuys[0], 'and ', otherParentName, ' is a valid pair for ', dragonName)
+                                      
+                                      if (validPairObj[`${sorted[0]}//${sorted[1]}`]) {
+                                              validPairObj[`${sorted[0]}//${sorted[1]}`].targetsMet.push(guy)
+                                      } else {
+                                              let pairingOutputCleaned = []
+                                              for (const el of pairingOutput) {
+                                                if (!pairingOutputCleaned.includes(el)) {
+                                                        pairingOutputCleaned.push(el)
+                                                }
+                                              }
+                                                let objPair = {
+                                                        parentLeft: sorted[0], 
+                                                        parentRight : sorted[1], 
+                                                        targetsMet : [guy],
+                                                        elOutput : pairingOutputCleaned
+                                                }
+                                                let results = getOutputsAndOdds(sorted, pairingOutputCleaned, objPair, caveId)
+                                                //console.log(`${sorted[0]}//${sorted[1]}: `, results)
+                                                validPairObj[`${sorted[0]}//${sorted[1]}`] = results
+                                                        //multiplierOdds: results.multiplierOdds,
+                                                        //hybridOdds: results.hybridOdds,
+                                                        //breeds : results.breeds,
+                                                        //hybrids : results.hybrids,
+                                                        
+                                                
+                                      }
+                                      //validPairs[`${sorted[0]}//${sorted[1]}`] = pairObj
+                                }
+                        }
+                        if (specialPair) {
+                                specialPairs.push(`${sorted[0]}//${sorted[1]}`)
+                                validPairObj[`${sorted[0]}//${sorted[1]}`].specialPair = true
+                                //console.log('marked as special pair!')
+                        }
+                }
+                
+                bDragons.splice(bDragons.indexOf(a), 1)
+                //console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
+          }
+          console.log('checked ', checked, ' pairs phew!', bDragons.length, haveDragonsToCheck.length)
+                
+          for (const pairName of Object.getOwnPropertyNames(validPairObj)) {
+                let pair = validPairObj[pairName]
+                if (pair.targetsMet.length > Number(settingsWeights.minTargets) - 1 || pair.specialPair == true) {
+                        //console.log(pairName, ' meets ', pair.targetsMet)
+                        //if (validPairs.length == 0) {
+                                validPairs.push(pair)
+                                //console.log('pushed!')
+                        //} else {
+                                //console.log('tosort,,,')
+                        //        validPairs = sortPairIntoArray(pair, validPairs);
+                        //}
+                }
+          }
+          //console.log('done sorting? ', validPairs)
+        
+          if (validPairs.length > 0) {
+                  console.log(validPairs.length, ' valid pairs found - time to score')
+                  let scoredPairs = []
+                  for (const pair of validPairs) {
+                          let pairObj = pair
+                          if (!pairObj.multiplierOdds) {
+                                let sorted = [pairObj.parentLeft, pairObj.parentRight].sort()
+                                pairObj = getOutputsAndOdds(sorted, pairObj.elOutput, pairObj, caveId)
+                          }
+                        /*let outputEls = []
+                        for (const el of allDragonData[pair.parentLeft].elements) {
+                                if (!outputEls.includes(el)) {
+                                        outputEls.push(el)
+                                }
+                        }
+                        pair.outputEls = outputEls
+                        pair.score = ((outputEls.length * 2) + pair.targetsMet.length) / 3*/
+                        let oddsOfCool = 0;
+                        for (const metTarget of pairObj.targetsMet) {
+                                let targetData = allDragonData[metTarget]
+                                
+                                if (targetData.rarity != "Hybrid") {
+                                        oddsOfCool += Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
+                                        if (bestTargetOdds[metTarget].odds < (Number(targetData.odds.base) * Number(pairObj.multiplierOdds))) {
+                                                bestTargetOdds[metTarget] = {odds: Number(targetData.odds.base) * Number(pairObj.multiplierOdds), pairObjs: [pairObj], soloNum: true}
+                                        } else if (bestTargetOdds[metTarget].odds == (Number(targetData.odds.base) * Number(pairObj.multiplierOdds))) {
+                                                bestTargetOdds[metTarget].pairObjs.push(pairObj)
+                                                bestTargetOdds[metTarget].soloNum = false;
+                                        }
+                                } else {
+                                        oddsOfCool += Number(pairObj.hybridOdds)
+                                }
+                                
+                        }
+                        pairObj.oddsOfCool = oddsOfCool
+                        scoredPairs.push(pairObj)
+                        //pairObj = applyWeighting(settingsWeights, pairObj, targets)
+                        //console.log(pairObj)
+                        
+                        //scoredPairs = sortPairIntoArray(pairObj, scoredPairs, "newOdds")
+                        
+                        
+                        //scoredPairs = sortPairIntoArray(pairObj, scoredPairs, "oddsOfCool")
+                        
+                  }
+                  scoredPairs = scoredPairs.sort(sortingPairObj)
+                  //console.log('after sorting: ', sortedcheck)
+                  validPairs = scoredPairs
+          } //else {console.log('no valid pairs? tf?')}
+        
+        
+          
+        
+         
+                
+          
+        
+           if (validPairs.length > 0) {
+                let innerHtmlStuff = ''
+                let top4 = 4
+                for (const targett of Object.keys(bestTargetOdds)){
+                        
+                        if (bestTargetOdds[targett].soloNum) {
+                                if (validPairs.includes(bestTargetOdds[targett].pairObjs[0])) {
+                                        //console.log('found pair, altering!')
+                                        bestTargetOdds[targett].pairObjs[0].bestOddsFor = targett;
+                                        validPairs.splice(validPairs.indexOf(bestTargetOdds[targett].pairObjs[0]), 1, bestTargetOdds[targett].pairObjs[0])
                                         //validPairs.splice(validPairs.indexOf(pair), 1)
                                 } else {
-                                        console.log('couldnt find ', targett,  pairrrr)
+                                        console.log('couldnt find ',targett,  bestTargetOdds[targett])
                                 }
-                        }
-                }
-        }
-        //console.log(pairCountTotal, ' total pairs I want, from ', validPairs.length, pairsNeededForTargets)
-        //console.log(pairsNeededForTargets, validPairs.length)
-        for (const pair of validPairs) {
-                
-                let neededPair = 0
-                if (!pair.specialPair) {
-                        if (pair.bestOddsFor) {
-                                neededPair = 5
                         } else {
-                                for (const targ of pair.targetsMet) {
-                                        //console.log(
-                                        if (pairsNeededForTargets[targ] > 0) {
-                                                neededPair += 1;
-                                                pairsNeededForTargets[targ] =  pairsNeededForTargets[targ] - 1
+                                for (const pairrrr of bestTargetOdds[targett].pairObjs) {
+                                        if (validPairs.includes(pairrrr)) {
+                                                console.log('found pair, altering!')
+                                                let idxValid = validPairs.indexOf(pairrrr)
+                                                pairrrr.goodOddsFor = targett;
+                                                validPairs.splice(idxValid, 1, pairrrr)
+                                                //validPairs.splice(validPairs.indexOf(pair), 1)
+                                        } else {
+                                                console.log('couldnt find ', targett,  pairrrr)
                                         }
                                 }
                         }
-                } else {
-                        neededPair = 5
                 }
-                if (neededPair > 0 || top4 > 0) {
-                        top4 -= 1
-                        let htmlStuff = pairTemplate(pair)
-                        innerHtmlStuff += htmlStuff
-                        //pairCountTotal -= 1;
-                        //console.log(`added ${pair.parentLeft}/${pair.parentRight}; ${pairCountTotal} pairs to go!`, pairsNeededForTargets)
-                } else {
-                        //console.log(`skipping ${pair.parentLeft}/${pair.parentRight} because no targets met needed more pairs. Remaining: `, pairsNeededForTargets)
+                //console.log(pairCountTotal, ' total pairs I want, from ', validPairs.length, pairsNeededForTargets)
+                //console.log(pairsNeededForTargets, validPairs.length)
+                for (const pair of validPairs) {
+                        
+                        let neededPair = 0
+                        if (!pair.specialPair) {
+                                if (pair.bestOddsFor) {
+                                        neededPair = 5
+                                } else {
+                                        for (const targ of pair.targetsMet) {
+                                                //console.log(
+                                                if (pairsNeededForTargets[targ] > 0) {
+                                                        neededPair += 1;
+                                                        pairsNeededForTargets[targ] =  pairsNeededForTargets[targ] - 1
+                                                }
+                                        }
+                                }
+                        } else {
+                                neededPair = 5
+                        }
+                        if (neededPair > 0 || top4 > 0) {
+                                top4 -= 1
+                                let htmlStuff = pairTemplate(pair)
+                                innerHtmlStuff += htmlStuff
+                                //pairCountTotal -= 1;
+                                //console.log(`added ${pair.parentLeft}/${pair.parentRight}; ${pairCountTotal} pairs to go!`, pairsNeededForTargets)
+                        } else {
+                                //console.log(`skipping ${pair.parentLeft}/${pair.parentRight} because no targets met needed more pairs. Remaining: `, pairsNeededForTargets)
+                        }
+                        
+                        //if (pairCountTotal < 10) {
+                        //        console.log("count is now 10? breaking - ", pairsNeededForTargets)
+                                //break;
+                        //}
+                        
                 }
-                
-                //if (pairCountTotal < 10) {
-                //        console.log("count is now 10? breaking - ", pairsNeededForTargets)
-                        //break;
-                //}
-                
-        }
-           //console.log(pairsNeededForTargets, innerHtmlStuff)
-        document.querySelector('.pairsholder').innerHTML = innerHtmlStuff
-           console.log('html added!', pairsNeededForTargets)
-        //tempTextEl.textContent = "AAA?"//.remove();
-  } else {
-        tempTextEl.textContent = "No pairs found that meet requirements :(!"
-  }
-        
-   /*     
-  for (i=0;i<haveDragonsToCheck.length;i++) {
-    let dragonName = haveDragonsToCheck.pop()
-    let parentLeft = allDragonData[dragonName]
-    
-    if (parentLeft.combo.output) {
-      for (const otherParentName of haveDragonsToCheck) {
-        let pairingElementOutput = getPairingOutput(dragonName, otherParentName)*/
-
-
-                
-        /*let otherOutput = [].concat(allDragonData[otherParentName].combo.output);
-        let pairingElementOutput = [].concat(parentLeft.combo.output)
-        if (otherOutput) {
-          for (const outputEl of otherOutput) {
-            if (!pairingElementOutput.includes(outputEl)) {
-              pairingElementOutput.push(outputEl)
-            }
-          }*/
-          //console.log('pairing output for ', dragonName,  otherParentName, pairingElementOutput)
-          
-              
-              /*let targetsMet = checkEachTarget(targets, pairingElementOutput);
-          if (targetsMet.length > 1) {
-            let pairObj = {
-              parentLeft: parentLeft.name,
-              parentRight : otherParentName,
-              targetsMet: targetsMet
-            }
-            if (validPairs.length > 0) {
-              validPairs = sortPairIntoArray(pairObj, validPairs)
-            } else {
-              validPairs.push(pairObj)
-            }
+                   //console.log(pairsNeededForTargets, innerHtmlStuff)
+                document.querySelector('.pairsholder').innerHTML = innerHtmlStuff
+                   console.log('html added!', pairsNeededForTargets)
+                //tempTextEl.textContent = "AAA?"//.remove();
+          } else {
+                tempTextEl.textContent = "No pairs found that meet requirements :(!"
           }
-        }
-      }
-    }*/
-  //console.log(validPairObj);
-  //console.log(validPairs);
-  
-  /*for (const pairObj of validPairs) {
-    let newPairEl = document.createElement('div');
-    let html = pairTemplate(pairObj);
-    newPairEl.outerHTML = html;
-    possiblepairdiv.appendChild(newPairEl);
-  }*/
-  //yay we checked ALL the possible pairs! Hopefully that doesn't completely eat the computer to do mSJHDgfsd
-  //now we need to build and add the pairs into the template thingy.
-
-  document.getElementById('mpfloading').classList.add('hidden')
-  
+                
+           /*     
+          for (i=0;i<haveDragonsToCheck.length;i++) {
+            let dragonName = haveDragonsToCheck.pop()
+            let parentLeft = allDragonData[dragonName]
+            
+            if (parentLeft.combo.output) {
+              for (const otherParentName of haveDragonsToCheck) {
+                let pairingElementOutput = getPairingOutput(dragonName, otherParentName)*/
+        
+        
+                        
+                /*let otherOutput = [].concat(allDragonData[otherParentName].combo.output);
+                let pairingElementOutput = [].concat(parentLeft.combo.output)
+                if (otherOutput) {
+                  for (const outputEl of otherOutput) {
+                    if (!pairingElementOutput.includes(outputEl)) {
+                      pairingElementOutput.push(outputEl)
+                    }
+                  }*/
+                  //console.log('pairing output for ', dragonName,  otherParentName, pairingElementOutput)
+                  
+                      
+                      /*let targetsMet = checkEachTarget(targets, pairingElementOutput);
+                  if (targetsMet.length > 1) {
+                    let pairObj = {
+                      parentLeft: parentLeft.name,
+                      parentRight : otherParentName,
+                      targetsMet: targetsMet
+                    }
+                    if (validPairs.length > 0) {
+                      validPairs = sortPairIntoArray(pairObj, validPairs)
+                    } else {
+                      validPairs.push(pairObj)
+                    }
+                  }
+                }
+              }
+            }*/
+          //console.log(validPairObj);
+          //console.log(validPairs);
+          
+          /*for (const pairObj of validPairs) {
+            let newPairEl = document.createElement('div');
+            let html = pairTemplate(pairObj);
+            newPairEl.outerHTML = html;
+            possiblepairdiv.appendChild(newPairEl);
+          }*/
+          //yay we checked ALL the possible pairs! Hopefully that doesn't completely eat the computer to do mSJHDgfsd
+          //now we need to build and add the pairs into the template thingy.
+          document.getElementById('mpfloading').classList.add('hidden')
+  } catch {
+          if (document.getElementById('mpfloading').querySelector('p')) {
+                document.getElementById('mpfloading').querySelector('p').textContent = "Something went wrong :(!"
+          } else {
+                let p = document.createElement('p')
+                p.textContent = "Something went wrong :(!"
+                document.getElementById('mpfloading').appendChild(p)
+          }
+  }
+          //document.getElementById('mpfloading').classList.add('hidden')
 }
 
 function sortingPairObj(a, b) {
@@ -3443,7 +3452,7 @@ function calculateParentsPressed() {
           //possiblepairdiv.appendChild(tempTextEl)
           document.getElementById('mpfloading').classList.remove('hidden')
 
-        setTimeout(updateTargetSearch, 0.3)
+          setTimeout(updateTargetSearch, 1)
           //requestAnimationFrame(updateTargetSearch)
 }
 
