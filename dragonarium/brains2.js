@@ -2223,11 +2223,10 @@ function applyWeighting(settingsWeights, pairObj, targets) {
           </div>
           */
 
-function highestNewOdds(caveId = "reg") {
+function highestNewOdds() {
         
           let haveDragonNodes = haveDiv.children;
           let haveDragonsToCheck = []
-          let riftDragonsToCheck = []
 
           let allPairs = []
           let riftPairs = []
@@ -2236,13 +2235,9 @@ function highestNewOdds(caveId = "reg") {
                   if (child.classList.contains('dragonCard')) {
                   //console.log(child)
                           if (allDragonData[child.id].rarity != "Gemstone") {
-                                  if (caveId == "rift") {
-                                        if (Number(dragonarium[child.id].rifted) == 1) {
-                                            riftDragonsToCheck.push(child.id);
-                                        }
-                                  } else {
-                                        haveDragonsToCheck.push(child.id);
-                                  }
+                                  
+                                haveDragonsToCheck.push(child.id);
+                                  
                           }
                   }
           }
@@ -2267,7 +2262,7 @@ function highestNewOdds(caveId = "reg") {
                                 elOutput : pairingOutputCleaned
                         }
                         let results = getOutputsAndOdds(sorted, pairingOutputCleaned, objPair, "reg")
-                        if (Number(dragonarium[a].rifted) == 1) {
+                        if (Number(dragonarium[a].rifted) == 1 && Number(dragonarium[b].rifted) == 1) {
                                 riftPairs.push(results)
                         }
                         allPairs.push(results)
@@ -2283,10 +2278,10 @@ function highestNewOdds(caveId = "reg") {
           let safety = 50
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
-          let topRegPairs = [allPairs[0], allPairs[1],allPairs[2],allPairs[3],allPairs[4]]
-          let topRiftPairs = [riftPairs[0], riftPairs[1],riftPairs[2],riftPairs[3],riftPairs[4]]
+          let topRegPairs = [allPairs[0]]
+          let topRiftPairs = [riftPairs[0]]
           let iterate = 1
-          /*while (allPairs[iterate].newOdds == topRegPairs[0].newOdds && safety > 0) {
+          while (allPairs[iterate].newOdds == topRegPairs[0].newOdds && safety > 0) {
                 topRegPairs.push(allPairs[iterate])
                 iterate += 1
                 safety -= 1
@@ -2297,8 +2292,18 @@ function highestNewOdds(caveId = "reg") {
                 topRiftPairs.push(allPairs[iterate])
                 iterate += 1
                 safety -= 1
-          }*/
-        console.log(topRegPairs, topRiftPairs)
+          }
+        //console.log(topRegPairs, topRiftPairs)
+        let newguyhtml = `<h3>Pairs with the Highest Odds for new dragons:</h3><div style="display:flex;"><div><img loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp">`
+        for (const pair of topRegPairs) {
+                newguyhtml += pairTemplate(pair)
+        }
+        newguyhtml += `</div><div>`
+        for (const pair of topRiftPairs) {
+                newguyhtml += pairTemplate(pair)
+        }
+        newguyhtml += `</div></div>`
+        document.getElementById('biggestnewguyodds').innerHTML = newguyhtml
 }
 
 
