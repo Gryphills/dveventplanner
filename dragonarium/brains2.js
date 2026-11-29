@@ -2294,7 +2294,8 @@ function highestNewOdds() {
                 safety -= 1
           }
         //console.log(topRegPairs, topRiftPairs)
-        let newguyhtml = `<h3>Pairs with the Highest Odds for new dragons:</h3><div style="display:flex;"><div><img loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp">`
+        let newguyhtml = `<div class="button" onclick="highestNewOdds()">Get Pairs With Best Odds for New Dragons</div>
+            <h3>Pairs with the Highest Odds for new dragons:</h3><div style="display:flex;"><div><img loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp">`
         for (const pair of topRegPairs) {
                 newguyhtml += pairTemplate(pair)
         }
