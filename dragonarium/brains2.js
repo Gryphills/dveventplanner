@@ -28,13 +28,13 @@ let oppositeParents = {
                 'Lightning',
                 'Dark'
         ],
-        b: [
+        b: {
                 'Metal': 'Plant',
                 'Cold': 'Fire',
                 'Air': 'Earth',
                 'Lightning': 'Water',  
                 'Dark': 'Light'
-        ]
+        }
 }
 
 let riftSpecialDragons = []
