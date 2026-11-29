@@ -3081,59 +3081,62 @@ function pairTemplate(pairObj) {
   htmlTemplate += parentTemplate(pairObj.parentLeft);
   htmlTemplate += `<p class="plus"> + </p>`
   htmlTemplate += parentTemplate(pairObj.parentRight);
-  htmlTemplate += `</div> <div class="result-targetbox"> <h4> Possible Target Results:</h4> <div class="possibletargets"> `
-  let newGuysMinusTargets = Object.keys(pairObj.newGuys)
-  for (const validTarget of pairObj.targetsMet) {
-    if (newGuysMinusTargets.includes(validTarget)) {
-        newGuysMinusTargets.splice(newGuysMinusTargets.indexOf(validTarget), 1)
-    }
-    //console.log(validTarget, allDragonData[validTarget].odds, pairObj.multiplierOdds, pairObj)
-    let formatOdds = 0
-    let targetData = allDragonData[validTarget]
-    if (targetData.rarity == "Hybrid") {
-        formatOdds = Number(pairObj.hybridOdds)
-    } else if (targetData.odds.base) {
-        formatOdds = Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
-    }
-    
-    formatOdds = Math.round(formatOdds*100000) / 1000
-    if (formatOdds == 0) {
-        formatOdds = "??"
-    }
-    let additionalClasses = ''
-    //console.log(targetData.odds, pairObj)
-    if (allDragonData[validTarget].conditions != "") {
-        additionalClasses = allDragonData[validTarget].conditions
-    }
-    if (pairObj.goodOddsFor) {
-        if (pairObj.goodOddsFor.includes(validTarget)) {
-                additionalClasses += ' goodOdds '
-        }
-    }
-    htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}">`
-            if (allDragonData[validTarget].combo) {
-                    if (allDragonData[validTarget].combo.special) {
-                          if (allDragonData[validTarget].combo.special.includes('align')) {
-                                let alignment = allDragonData[validTarget].combo.special.split('align:')[1].trim();
-                                htmlTemplate +=`<div class="riftaligned-elimg">
-                                            <div class='el-img' style='background-image:url('${traitIcons[alignment.toLowerCase() + 'trait']}');>
-                                                <div class='tooltip'>Rift Must Be Aligned to ${alignment}</div>
-                                            </div>
-                                        </div>`
-                          } else if (allDragonData[validTarget].combo.special.includes('trait')) {
-                                let alignment = allDragonData[validTarget].combo.special.split('trait')[0].trim();
-                                htmlTemplate +=`<div class='el-img' style='background-image:url('${traitIcons[alignment.toLowerCase() + 'trait']}');>
-                                                   <div class='tooltip'>One Parent Must Have ${alignment} Rift Trait</div>
-                                                </div>`
-                          }
-                    }
-            }
-    htmlTemplate += `<p>${validTarget}</p><p class="oddsnumber">(${formatOdds}%)</p></div>`
-  }
+  htmlTemplate += `</div> <div class="result-targetbox">`
   let formatNewOdds = Math.round(Number(pairObj.newOdds) * 100000) / 1000
   let oddsOfCool = Math.round(Number(pairObj.oddsOfCool) * 100000) / 1000
-  htmlTemplate += `</div> <h4>Odds for any Target:</h4><p>${oddsOfCool}%</p>`
+  if (pairObj.targetsMet) {
+          htmlTemplate +=  `<h4> Possible Target Results:</h4> <div class="possibletargets"> `
+          let newGuysMinusTargets = Object.keys(pairObj.newGuys)
+          for (const validTarget of pairObj.targetsMet) {
+            if (newGuysMinusTargets.includes(validTarget)) {
+                newGuysMinusTargets.splice(newGuysMinusTargets.indexOf(validTarget), 1)
+            }
+            //console.log(validTarget, allDragonData[validTarget].odds, pairObj.multiplierOdds, pairObj)
+            let formatOdds = 0
+            let targetData = allDragonData[validTarget]
+            if (targetData.rarity == "Hybrid") {
+                formatOdds = Number(pairObj.hybridOdds)
+            } else if (targetData.odds.base) {
+                formatOdds = Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
+            }
+            
+            formatOdds = Math.round(formatOdds*100000) / 1000
+            if (formatOdds == 0) {
+                formatOdds = "??"
+            }
+            let additionalClasses = ''
+            //console.log(targetData.odds, pairObj)
+            if (allDragonData[validTarget].conditions != "") {
+                additionalClasses = allDragonData[validTarget].conditions
+            }
+            if (pairObj.goodOddsFor) {
+                if (pairObj.goodOddsFor.includes(validTarget)) {
+                        additionalClasses += ' goodOdds '
+                }
+            }
+            htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}">`
+                    if (allDragonData[validTarget].combo) {
+                            if (allDragonData[validTarget].combo.special) {
+                                  if (allDragonData[validTarget].combo.special.includes('align')) {
+                                        let alignment = allDragonData[validTarget].combo.special.split('align:')[1].trim();
+                                        htmlTemplate +=`<div class="riftaligned-elimg">
+                                                    <div class='el-img' style='background-image:url('${traitIcons[alignment.toLowerCase() + 'trait']}');>
+                                                        <div class='tooltip'>Rift Must Be Aligned to ${alignment}</div>
+                                                    </div>
+                                                </div>`
+                                  } else if (allDragonData[validTarget].combo.special.includes('trait')) {
+                                        let alignment = allDragonData[validTarget].combo.special.split('trait')[0].trim();
+                                        htmlTemplate +=`<div class='el-img' style='background-image:url('${traitIcons[alignment.toLowerCase() + 'trait']}');>
+                                                           <div class='tooltip'>One Parent Must Have ${alignment} Rift Trait</div>
+                                                        </div>`
+                                  }
+                            }
+                    }
+            htmlTemplate += `<p>${validTarget}</p><p class="oddsnumber">(${formatOdds}%)</p></div>`
+          }
           
+          htmlTemplate += `</div> <h4>Odds for any Target:</h4><p>${oddsOfCool}%</p>`
+  }
   
  
   if (newGuysMinusTargets.length > 0) {
