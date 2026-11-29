@@ -1200,3 +1200,23 @@ body {
   border: 4px solid #442a5f;
   box-shadow: inset 0px 0px 20px #442a5f;
 }
+
+.goododds {
+  position:relative;
+  img {
+    position:relative;
+  }
+  p {
+    position:relative;
+    text-decoration: underline;
+  }
+}
+
+.goododds::before {
+  width: 150%;
+  height: 120%;
+  position: absolute;
+  top: -10%;
+  border-radius: 50px;
+  background: radial-gradient(#ffffff80,#ffffff4f, #ffffff05, #442a5f00);
+}
