@@ -3044,7 +3044,9 @@ function pairTemplate(pairObj) {
         additionalClasses = allDragonData[validTarget].conditions
     }
     if (pairObj.goodOddsFor) {
-        
+        if (pairObj.goodOddsFor.includes(validTarget)) {
+                additionalClasses += ' goodOdds '
+        }
     }
     htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}">`
             if (allDragonData[validTarget].combo) {
