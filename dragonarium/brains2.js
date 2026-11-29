@@ -2913,7 +2913,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newOdds = newOdds
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
-        if (a == "Glimmerwing" && b == "Earth") {
+        if (b == "Glimmerwing" && a == "Earth") {
                 console.log(pairArray, allGuyNames, allOdds)
         }
         //console.log(pairObj)
