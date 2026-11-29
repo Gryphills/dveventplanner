@@ -1622,7 +1622,7 @@ function createTargetCards() {
                 elementsEls += `<img loading="lazy" src="${elementIcons[internalEl.substring(2)]}" class="minielicon">`;
                     elementsClasses += ' ' + internalEl.substring(2) + ' '
                     if (elementChart.subbedprims.includes(dragonName)) {
-                        elementsClasses += ' primarydragon '
+                        elementsClasses += ' primarydragon noriftallowed'
                     }
                     if (internalEl == "GaGalactic") {
                         elementsClasses += ' noriftallowed '
