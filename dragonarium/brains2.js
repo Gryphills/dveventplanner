@@ -2445,7 +2445,7 @@ function updateTargetSearch() {
                 //haveDragonsToCheck.splice(haveDragonsToCheck.indexOf(a), 1);
                 let bcheck = 0
                 let allowDoubleParent = document.querySelector('#allowdoubleparent').checked
-                  console.log('allow double parents? ', allowDoubleParent)
+                  //console.log('allow double parents? ', allowDoubleParent)
                 for (const b of bDragons) {
                         if (oppositeParents.a.includes(a.replace(' Rift', '')) && oppositeParents.b[a.replace(' Rift', '')] == b.replace(' Rift', '')) {
                                 continue;
