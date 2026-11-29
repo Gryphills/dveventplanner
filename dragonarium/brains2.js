@@ -2874,24 +2874,24 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         for (const hybridd of hybrids) {
                 if (!hybridd.incubation) {hybridd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(hybridd.incubation.reg) * hybridOdds
-                allGuyNames[hybridd] = hybridOdds
+                allGuyNames[hybridd.name] = hybridOdds
                 allOdds += hybridOdds
         }
         for (const breeddd of breeds) {
                 if (!breeddd.incubation) {breeddd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(breeddd.incubation.reg) * multiplierOdds
-                allGuyNames[breeddd] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
+                allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
                 allOdds += Number(breeddd.odds.base) * multiplierOdds
         }
-        if (!allGuyNames[a]) {
-                allGuyNames[a] = 0
+        if (!allGuyNames[a.name]) {
+                allGuyNames[a.name] = 0
         }
-        if (!allGuyNames[b]) {
-                allGuyNames[b] = 0
+        if (!allGuyNames[b.name]) {
+                allGuyNames[b.name] = 0
         }
-        allGuyNames[a] += Number(a.odds[parentClone][caveLocation])
+        allGuyNames[a.name] += Number(a.odds[parentClone][caveLocation])
         allOdds += Number(a.odds[parentClone][caveLocation])
-        allGuyNames[b] += Number(b.odds[parentClone][caveLocation])
+        allGuyNames[b.name] += Number(b.odds[parentClone][caveLocation])
         allOdds += Number(b.odds[parentClone][caveLocation])
         /*if (a.rarity == "Hybrid") {
                 breedMinutes += a.incubation.reg * hybridOdds
