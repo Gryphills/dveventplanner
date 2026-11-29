@@ -2557,8 +2557,8 @@ function updateTargetSearch() {
                                                 if (allDragonData[pairObj.parentLeft].odds[caveId]) {
                                                         if (Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus]) != NaN) {
                                                                 targetsOdds += Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])
-                                                        } else {console.log('whaa? ', pairObj.parentLeft)}
-                                                } else {console.log('wehe? ', pairObj.parentLeft)}
+                                                        } else {console.log('whaa? ', pairObj.parentLeft, allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])}
+                                                } else {console.log('wehe? ', pairObj.parentLeft, allDragonData[pairObj.parentLeft].odds)}
                                         } else {console.log('huh? ', pairObj.parentLeft)}
                                 }
                                 
