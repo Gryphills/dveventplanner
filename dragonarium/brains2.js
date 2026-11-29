@@ -2866,7 +2866,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         }
         //for (
 
-        let allGuyNames = []
+        let allGuyNames = {}
         let allOdds = 0
 
         for (const hybridd of hybrids) {
