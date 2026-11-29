@@ -20,6 +20,23 @@ let singleSpecialGuys = []
 let hasAllElements = false;
 let hasAllRiftElements = false;
 
+let oppositeParents = {
+        a: [
+                'Metal',
+                'Cold',
+                'Air',
+                'Lightning',
+                'Dark'
+        ],
+        b: [
+                'Metal': 'Plant',
+                'Cold': 'Fire',
+                'Air': 'Earth',
+                'Lightning': 'Water',  
+                'Dark': 'Light'
+        ]
+}
+
 let riftSpecialDragons = []
 
 let playerHasElements = {
@@ -2420,6 +2437,9 @@ function updateTargetSearch() {
                 let bcheck = 0
                 let allowDoubleParent = document.querySelector('#allowdoubleparent').checked
                 for (const b of bDragons) {
+                        if (oppositeParents.a.includes(a.replace(' Rift', '')) && oppositeParents.b[a.replace(' Rift', '')] == b.replace(' Rift', '')) {
+                                continue;
+                        }
                         if (!allowDoubleParent && b == a) {
                                 continue;
                         }
