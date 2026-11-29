@@ -11,6 +11,13 @@ body {
   text-align:center;
 }
 
+#biggestnewguyodds {
+  .button {
+    display: inline-block;
+    width: fit-content;
+  }
+}
+
 .eventprice {
   font-weight: bold;
   padding-top: 8px;
