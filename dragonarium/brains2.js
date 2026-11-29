@@ -2544,19 +2544,32 @@ function updateTargetSearch() {
                         let oddsOfCool = 0;
                         for (const metTarget of pairObj.targetsMet) {
                                 let targetData = allDragonData[metTarget]
+                                let targetsOdds = 0
+                                let clonestatus = ''
+
+                                if (pairObj.parentLeft == metTarget) {
+                                        clonestatus = 'singleclone'
+                                        if (pairObj.parentRight == metTarget) {
+                                                clonestatus = 'doubleclone'
+                                        }
+                                        if (Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus]) != NaN) {
+                                                targetsOdds += Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])
+                                        }
+                                }
                                 
                                 if (targetData.rarity != "Hybrid") {
-                                        oddsOfCool += Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
-                                        if (bestTargetOdds[metTarget].odds < (Number(targetData.odds.base) * Number(pairObj.multiplierOdds))) {
-                                                bestTargetOdds[metTarget] = {odds: Number(targetData.odds.base) * Number(pairObj.multiplierOdds), pairObjs: [pairObj], soloNum: true}
-                                        } else if (bestTargetOdds[metTarget].odds == (Number(targetData.odds.base) * Number(pairObj.multiplierOdds))) {
+                                        targetsOdds += Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
+                                        oddsOfCool += targetsOdds
+                                        if (bestTargetOdds[metTarget].odds < targetsOdds) {
+                                                bestTargetOdds[metTarget] = {odds: targetsOdds, pairObjs: [pairObj], soloNum: true}
+                                        } else if (bestTargetOdds[metTarget].odds == targetsOdds {
                                                 bestTargetOdds[metTarget].pairObjs.push(pairObj)
                                                 bestTargetOdds[metTarget].soloNum = false;
                                         }
                                 } else {
-                                        oddsOfCool += Number(pairObj.hybridOdds)
+                                        targetsOdds += Number(pairObj.hybridOdds)
+                                        oddsOfCool += targetsOdds
                                 }
-                                
                         }
                         pairObj.oddsOfCool = oddsOfCool
                         scoredPairs.push(pairObj)
