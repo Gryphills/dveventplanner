@@ -2554,10 +2554,10 @@ function updateTargetSearch() {
                                                 clonestatus = 'doubleclone'
                                         }
                                         if (allDragonData[pairObj.parentLeft].odds) {
-                                                if (allDragonData[pairObj.parentLeft].odds[caveId]) {
-                                                        if (Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus]) != NaN) {
-                                                                targetsOdds += Number(allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])
-                                                        } else {console.log('whaa? ', pairObj.parentLeft, allDragonData[pairObj.parentLeft].odds[caveId][clonestatus])}
+                                                if (allDragonData[pairObj.parentLeft].odds[clonestatus]) {
+                                                        if (Number(allDragonData[pairObj.parentLeft].odds[clonestatus][caveId]) != NaN) {
+                                                                targetsOdds += Number(allDragonData[pairObj.parentLeft].odds[clonestatus][caveId])
+                                                        } else {console.log('whaa? ', pairObj.parentLeft, allDragonData[pairObj.parentLeft].odds[clonestatus][caveId])}
                                                 } else {console.log('wehe? ', pairObj.parentLeft, allDragonData[pairObj.parentLeft].odds)}
                                         } else {console.log('huh? ', pairObj.parentLeft)}
                                 }
