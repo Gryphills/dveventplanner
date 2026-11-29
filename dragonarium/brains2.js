@@ -3084,9 +3084,10 @@ function pairTemplate(pairObj) {
   htmlTemplate += `</div> <div class="result-targetbox">`
   let formatNewOdds = Math.round(Number(pairObj.newOdds) * 100000) / 1000
   let oddsOfCool = Math.round(Number(pairObj.oddsOfCool) * 100000) / 1000
+  let newGuysMinusTargets
   if (pairObj.targetsMet) {
           htmlTemplate +=  `<h4> Possible Target Results:</h4> <div class="possibletargets"> `
-          let newGuysMinusTargets = Object.keys(pairObj.newGuys)
+          newGuysMinusTargets = Object.keys(pairObj.newGuys)
           for (const validTarget of pairObj.targetsMet) {
             if (newGuysMinusTargets.includes(validTarget)) {
                 newGuysMinusTargets.splice(newGuysMinusTargets.indexOf(validTarget), 1)
@@ -3136,6 +3137,8 @@ function pairTemplate(pairObj) {
           }
           
           htmlTemplate += `</div> <h4>Odds for any Target:</h4><p>${oddsOfCool}%</p>`
+  } else {
+        newGuysMinusTargets = Object.keys(pairObj.newGuys)
   }
   
  
