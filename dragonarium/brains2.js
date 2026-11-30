@@ -2734,7 +2734,9 @@ function updateTargetSearch() {
           //yay we checked ALL the possible pairs! Hopefully that doesn't completely eat the computer to do mSJHDgfsd
           //now we need to build and add the pairs into the template thingy.
           document.getElementById('mpfloading').classList.add('hidden')
-          document.getElementById('mpfloading').querySelector('p').textContent = ""
+          if (document.getElementById('mpfloading').querySelector('p')) {
+                  document.getElementById('mpfloading').querySelector('p').textContent = ""
+          }
   } catch (e) {
           console.error(e)
           if (document.getElementById('mpfloading').querySelector('p')) {
