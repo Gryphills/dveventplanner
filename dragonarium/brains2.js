@@ -3128,7 +3128,14 @@ function pairTemplate(pairObj) {
             let additionalClasses = ''
             //console.log(targetData.odds, pairObj)
             if (allDragonData[validTarget].conditions != "") {
-                additionalClasses = allDragonData[validTarget].conditions
+                let conditionClasses = '' + allDragonData[validTarget].conditions
+                conditionClasses = conditionClasses.replace("Night", "breednight").replace("Day", "breedday")
+                if (allDragonData[validTarget].combo) {
+                        if (allDragonData[validTarget].combo.special) {
+                                //if (allDragonData[validTarget].combo.special.includes('trait')
+                        }
+                }
+                additionalClasses = conditionClasses
             }
             if (pairObj.goodOddsFor) {
                 if (pairObj.goodOddsFor.includes(validTarget)) {
