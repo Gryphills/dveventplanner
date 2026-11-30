@@ -955,6 +955,11 @@ body {
       margin: 1px;
       font-size: medium;
     }
+    h2 {
+      font-size: medium;
+      font-weight: bold;
+      margin: 1px;
+    }
   }
 }
 
@@ -979,7 +984,7 @@ body {
   }
 }
 
-.breednight {
+/*.breednight {
   .breedinginfo {
     h4::after {
       content: ' ';
@@ -993,10 +998,10 @@ body {
       height: 40px;
     }
   }
-}
+}*/
 
-.breednight.possibletarget{
-      h5::before {
+.breednight{
+      h2::before {
         content: ' ';
         background-image: url("https://i.postimg.cc/VL60sk8G/night-icon.png");
         background-size: contain;
@@ -1007,7 +1012,7 @@ body {
         height: 30px;
     }
  }
-.breedday {
+/*.breedday {
   .breedinginfo {
     h4::after {
       content: ' ';
@@ -1021,9 +1026,9 @@ body {
       height: 40px;
     }
   }
-}
-.breedday.possibletarget {
-      h5::before {
+}*/
+.breedday {
+      h2::before {
         content: ' ';
         background-image: url("https://i.postimg.cc/J4nH7zLT/day-icon.png");
         background-size: contain;
@@ -1050,7 +1055,7 @@ body {
   }
 }
 .weatherblossoms.possibletarget {
-      h5::before {
+      h3::before {
         content: ' ';
         background-image: url("https://i.postimg.cc/nzPcRSKq/Weather-Blossoms.png");
         background-size: contain;
