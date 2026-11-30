@@ -3154,13 +3154,13 @@ function pairTemplate(pairObj) {
                                   if (allDragonData[validTarget].combo.special.includes('align')) {
                                         let alignment = allDragonData[validTarget].combo.special.split('align:')[1].trim();
                                         htmlTemplate +=`<div class="riftaligned-elimg">
-                                                    <div class='el-img' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
+                                                    <div class='el-img riftelimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
                                                         <div class='tooltip'>Rift Must Be Aligned to ${alignment}</div>
                                                     </div>
                                                 </div>`
                                   } else if (allDragonData[validTarget].combo.special.includes('trait')) {
                                         let alignment = allDragonData[validTarget].combo.special.split('trait')[0].trim();
-                                        htmlTemplate +=`<div class='el-img' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
+                                        htmlTemplate +=`<div class='el-img riftelimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
                                                            <div class='tooltip'>One Parent Must Have ${alignment} Rift Trait</div>
                                                         </div>`
                                   }
