@@ -612,6 +612,22 @@ body {
   }
 }
 
+.riftaligned-elimg {
+  padding:4px;
+  background-image: url('https://i.postimg.cc/52mNDKFd/riftportal.png');
+  background-size: contain;
+  background-repeat:no-repeat;
+}
+
+.el-img.riftelimg {
+  position:relative;
+}
+.el-img:hover {
+  .tooltip {
+    display:block;
+  }
+}
+
 .minibuttons {
   .rifttrait {
         background-color: transparent !important;
