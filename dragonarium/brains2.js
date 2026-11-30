@@ -1666,6 +1666,7 @@ function createTargetCards() {
                     if (internalEl == "R Rift") {
                         elementsClasses += ' riftexclusion '
                         let primtest = dragonName.charAt(0) + ' ' + dragonName.replace(' Rift', '')
+                        
                         //console.log(primtest)
                         if (elementChart.basics.includes(primtest)) {
                                 elementsClasses += ' riftprim '
@@ -1679,7 +1680,21 @@ function createTargetCards() {
           <div class="itemimage targetimage">
               <img loading="lazy" src="${allDragonImgs[dragonName].Adult}">
           </div>
-          <h2 class="itemname">${dragonName}</h2>` + 
+          <h2 class="itemname">`
+              if (allDragonData[dragonName].combo.special) {
+                                if (allDragonData[dragonName].combo.special.includes('lign')) {
+                                        targetCardHtml += `<div class="riftaligned-elimg prename-elimg">
+                                                    <div title="Rift Must Be Aligned to ${allDragonData[dragonName].combo.special.split('lign:')[1]}" class="el-img riftelimg" style="background-image:url('${traitIcons[allDragonData[dragonName].combo.special.split('lign:')[1].toLowerCase() + 'trait']}');">
+                                                        <div class="tooltip">Rift Must Be Aligned to ${allDragonData[dragonName].combo.special.split('lign:')[1]}</div>
+                                                    </div>
+                                                </div> `
+                                } else if (allDragonData[dragonName].combo.special.includes('trait')) {
+                                         targetCardHtml += `<div title="One Parent must have the ${allDragonData[dragonName].combo.special.split(' ')[0]} Rift Trait" class="el-img riftelimg prename-elimg" style="background-image:url('${traitIcons[allDragonData[dragonName].combo.special.replace(' ', '').toLowerCase()]}');">
+                                                        <div class="tooltip">One Parent must have the ${allDragonData[dragonName].combo.special.split(' ')[0]} Rift Trait</div>
+                                                    </div>`
+                                }
+                        }
+              targetCardHtml += `${dragonName}</h2>` + 
           //<div style="justify-content: center; display:flex; max-height:22px; height:fit-content;">${elementsEls}</div>
       `</div>`;
 
@@ -3155,14 +3170,14 @@ function pairTemplate(pairObj) {
                             if (allDragonData[validTarget].combo.special) {
                                   if (allDragonData[validTarget].combo.special.includes('align')) {
                                         let alignment = allDragonData[validTarget].combo.special.split('align:')[1].trim();
-                                        htmlTemplate +=`<div class="riftaligned-elimg prename-elimg">
+                                        htmlTemplate +=`<div title="Rift must be aligned to ${alignment}" class="riftaligned-elimg prename-elimg">
                                                     <div class='el-img riftelimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
                                                         <div class='tooltip'>Rift Must Be Aligned to ${alignment}</div>
                                                     </div>
                                                 </div> `
                                   } else if (allDragonData[validTarget].combo.special.includes('trait')) {
                                         let alignment = allDragonData[validTarget].combo.special.split('trait')[0].trim();
-                                        htmlTemplate +=`<div class='el-img riftelimg prename-elimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
+                                        htmlTemplate +=`<div title="One Parent must have the ${alignment} Rift Trait" class='el-img riftelimg prename-elimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
                                                            <div class='tooltip'>One Parent Must Have ${alignment} Rift Trait</div>
                                                         </div> `
                                   }
