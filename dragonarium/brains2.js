@@ -871,6 +871,7 @@ function riftTraitButton(el) {
 
 
 function buildDragonCard(name, data) {
+        let belatedClasses = ''
   //console.log(name, data)
   let elements = ``
   for (const internalEl of allDragonData[name].elements) {
@@ -1020,10 +1021,12 @@ function buildDragonCard(name, data) {
       if (data.combo['special']) {
         if (data.combo.special.includes('trait')) {
                 cardhtml += `<h4 style="margin:5px">One Parent Must Have</h4><h3 style="margin:0px"><div class="el-img riftbgicon" style="background-position: center; background-image:url('${traitIcons[data.combo.special.replace(' ', '').toLowerCase()]}');"></div> ${data.combo.special.split(' trait')[0]} Trait</h3>`
+                belatedClasses.push(`${data.combo.special.replace(' ', '').toLowerCase()]}trait`)
         } else if (data.combo.special.includes('Rift align:')) {
                 let elName = data.combo.special.split('lign:')[1]
                 elName = elName.charAt(0).toUpperCase() + elName.substring(1)
                 cardhtml += `<h4 style="margin:5px">Rift Must be <div class="el-img" style="background-position: center; background-image:url('${traitIcons[data.combo.special.split('lign:')[1].toLowerCase() + 'trait']}');"></div>${elName} Aligned</h4>`
+                belatedClasses.push(`${data.combo.special.split('lign:')[1].toLowerCase() + 'traitaligned'}`)
         }
         else {
                 cardhtml += `<h3>${data.combo.special}</h3>`
@@ -1109,6 +1112,9 @@ function buildDragonCard(name, data) {
     let cardDiv = document.createElement('div');
     cardDiv.innerHTML = cardhtml;
     let cardEl = cardDiv.children[0]
+    for (const classs of belatedClasses) {
+            cardEl.classList.add(classs)
+    }
     //console.log(cardhtml, cardDiv, cardEl)
     return cardEl;
 
