@@ -2527,7 +2527,7 @@ function updateTargetSearch() {
                 bDragons.splice(bDragons.indexOf(a), 1)
                 //console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
           }
-          console.log('checked ', checked, ' pairs phew!', bDragons.length, haveDragonsToCheck.length)
+          console.log('checked ', checked, ' pairs phew!', haveDragonsToCheck.length)
                 
           for (const pairName of Object.getOwnPropertyNames(validPairObj)) {
                 let pair = validPairObj[pairName]
@@ -2594,6 +2594,8 @@ function updateTargetSearch() {
                                         targetsOdds += Number(pairObj.hybridOdds)
                                         oddsOfCool += targetsOdds
                                 }
+                                if (!pairObj.targetsMetWithOdds) { pairObj.targetsMetWithOdds = {} }
+                                pairObj.targetsMetWithOdds[metTarget] = targetsOdds
                         }
                         pairObj.oddsOfCool = oddsOfCool
                         scoredPairs.push(pairObj)
@@ -3119,15 +3121,15 @@ function pairTemplate(pairObj) {
                 newGuysMinusTargets.splice(newGuysMinusTargets.indexOf(validTarget), 1)
             }
             //console.log(validTarget, allDragonData[validTarget].odds, pairObj.multiplierOdds, pairObj)
-            let formatOdds = 0
-            let targetData = allDragonData[validTarget]
-            if (targetData.rarity == "Hybrid") {
-                formatOdds = Number(pairObj.hybridOdds)
-            } else if (targetData.odds.base) {
-                formatOdds = Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
-            }
+            //let formatOdds = 0
+            //let targetData = allDragonData[validTarget]
+            //if (targetData.rarity == "Hybrid") {
+            //    formatOdds = Number(pairObj.hybridOdds)
+            //} else if (targetData.odds.base) {
+            //    formatOdds = Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
+            //}
             
-            formatOdds = Math.round(formatOdds*100000) / 1000
+            formatOdds = Math.round(Number(pairObj.targetsMetWithOdds[validTarget])*100000) / 1000
             if (formatOdds == 0) {
                 formatOdds = "??"
             }
