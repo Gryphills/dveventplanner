@@ -3019,7 +3019,7 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
                                 }
                         }
                         else {
-                                if (pairingElOutput.includes(targetRequirements[0]) {
+                                if (pairingElOutput.includes(targetRequirements[0])) {
                                         let testOutput = [].concat(pairingElOutput)
                                         testOutput.splice(testOutput.indexOf(targetRequirements[0]), 1)
                                         if (testOutput.includes(targetRequirements[0])) {
@@ -3629,6 +3629,65 @@ function getScriptUpdateDate() {
         };
         xhttp.open("GET", "https://api.github.com/users/gryphills/repos", true);
         xhttp.send();
+}
+
+
+
+
+
+
+
+
+
+///DECO PAGE
+function eventMarketItemTemplate(data) {
+        let decoHtml = `<div class="item deco"> 
+        <div class="minibuttons"> 
+                <div class="minibutton">Want</div>
+                <div class="minibutton">Maybe</div>
+                <div class="minibutton">Shadow</div>
+        </div>
+        <div class="itemimage">  
+           <img src="${data.img}"> 
+        </div>
+        <h4>${data.name}</h4>`
+        if (data.size) {
+                decoHtml += `<p>${data.size}</p>`
+        }
+        if (!limited) {
+                decoHtml += `PERMANENT<br>
+                  (Regular price: <span class="${data.permCurrency}currency">${data.permPrice}</span>)<br>`
+        }
+        decoHtml += `<div class="eventprice">${data.eventPrice}</div>`
+        if (data.dragonCap) {
+                 decoHtml += `<div>Dragon Capacity: ${data.dragonCap}<br>
+                         Coin Capacity: <span class="coinscurrency">${data.dcCap}</span></div>`
+        }
+        decoHtml += `<br>
+        <div class="eventpurchasenumber plannercount">
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${price})">-</div>
+                <label>Spending Planner: 
+                        <input type="number" class="plannercount" min=0 value=0>
+                </label>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${price})">+</div>
+        </div>
+        <div class="eventpurchasenumber purchasedcount">
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${price})">-</div>
+                <label>Purchased: 
+                        <input type="number" class="purchasedcount" min=0 value=0>
+                </label>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${price})">+</div>
+        </div>
+        <div class="gettooltip">
+                <label>Current Event Currency:
+                        <input id="currentEventCurrency" type="number" min=0 value=0>
+                </label>
+                <div class="tooltip">
+                        Enter what you currently have, so you can use this tool to plan your purchases! <br>
+                        If you have already purchased any of the items, use the buttons beside them to move their count to "purchased"
+                </div>
+        </div>`
+        decoHtml += `</div>`
 }
 
 
