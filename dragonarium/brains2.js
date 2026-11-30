@@ -3012,6 +3012,7 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
                 if (targetRequirements[0] == targetRequirements[1]) {
                         //console.log(pairArray[0])
                         if (pairArray) {
+                                console.log(pairArray)
                                 if (allDragonData[pairArray[0]].elements.includes(targetRequirements[0]) && allDragonData[pairArray[1]].elements.includes(targetRequirements[0])) {
                                         return true;
                                 } else {
