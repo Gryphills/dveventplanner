@@ -871,7 +871,7 @@ function riftTraitButton(el) {
 
 
 function buildDragonCard(name, data) {
-        let belatedClasses = ''
+        let belatedClasses = []
   //console.log(name, data)
   let elements = ``
   for (const internalEl of allDragonData[name].elements) {
