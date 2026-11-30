@@ -601,7 +601,7 @@ body {
 .el-img {
   vertical-align: center; 
   display: inline-block; 
-  height:22px; 
+  height: 22px; 
   width: 22px; 
   background-size: contain; 
   background-repeat: no-repeat;
@@ -626,6 +626,12 @@ body {
   .tooltip {
     display:block;
   }
+}
+
+.prename-elimg {
+  display: inline-block;
+  line-height:22px;
+  position:relative;
 }
 
 .minibuttons {
