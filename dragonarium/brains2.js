@@ -3148,25 +3148,25 @@ function pairTemplate(pairObj) {
                         additionalClasses += ' goodOdds '
                 }
             }
-            htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}">`
+            htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}"><h2>`
                     if (allDragonData[validTarget].combo) {
                             if (allDragonData[validTarget].combo.special) {
                                   if (allDragonData[validTarget].combo.special.includes('align')) {
                                         let alignment = allDragonData[validTarget].combo.special.split('align:')[1].trim();
-                                        htmlTemplate +=`<div class="riftaligned-elimg">
+                                        htmlTemplate +=`<div class="riftaligned-elimg prename-elimg">
                                                     <div class='el-img riftelimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
                                                         <div class='tooltip'>Rift Must Be Aligned to ${alignment}</div>
                                                     </div>
-                                                </div>`
+                                                </div> `
                                   } else if (allDragonData[validTarget].combo.special.includes('trait')) {
                                         let alignment = allDragonData[validTarget].combo.special.split('trait')[0].trim();
-                                        htmlTemplate +=`<div class='el-img riftelimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
+                                        htmlTemplate +=`<div class='el-img riftelimg prename-elimg' style='background-image:url("${traitIcons[alignment.toLowerCase() + 'trait']}");'>
                                                            <div class='tooltip'>One Parent Must Have ${alignment} Rift Trait</div>
-                                                        </div>`
+                                                        </div> `
                                   }
                             }
                     }
-            htmlTemplate += `<h2>${validTarget}</h2><p class="oddsnumber">(${formatOdds}%)</p></div>`
+            htmlTemplate += `${validTarget}</h2><p class="oddsnumber">(${formatOdds}%)</p></div>`
           }
           
           htmlTemplate += `</div> <h4>Odds for any Target:</h4><p>${oddsOfCool}%</p>`
