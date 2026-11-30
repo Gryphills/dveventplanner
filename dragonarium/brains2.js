@@ -322,14 +322,14 @@ function addSortButtons() {
 
 
 window.addEventListener('hashchange', function(e) {
-        console.log('hash shanged! ', window.location.href)
+        /*console.log('hash shanged! ', window.location.href)
         let name = window.location.href.split('#')[1]
         let lastCard = hashHistory.pop()
         if (name != lastCard.replaceAll(' ', '-')) {
                 console.log(name , ' is NOT ', lastCard.replaceAll(' ', '-'))
         } else {
                 console.log(name, ' IS ', lastCard.replaceAll(' ', '-'))
-        }
+        }*/
 });
 
 function jumpToDragon(dragonName, clickedEl = undefined) {
