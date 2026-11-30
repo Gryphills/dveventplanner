@@ -3011,10 +3011,21 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
           if (targetRequirements.length == 2) {
                 if (targetRequirements[0] == targetRequirements[1]) {
                         //console.log(pairArray[0])
-                        if (allDragonData[pairArray[0]].elements.includes(targetRequirements[0]) && allDragonData[pairArray[1]].elements.includes(targetRequirements[0])) {
-                                return true;
+                        if (pairArray) {
+                                if (allDragonData[pairArray[0]].elements.includes(targetRequirements[0]) && allDragonData[pairArray[1]].elements.includes(targetRequirements[0])) {
+                                        return true;
+                                } else {
+                                        return false;
+                                }
                         }
                         else {
+                                if (pairingElOutput.includes(targetRequirements[0]) {
+                                        let testOutput = [].concat(pairingElOutput)
+                                        testOutput.splice(testOutput.indexOf(targetRequirements[0]), 1)
+                                        if (testOutput.includes(targetRequirements[0])) {
+                                                return true;
+                                        }
+                                }
                                 return false;
                         }
                 }
