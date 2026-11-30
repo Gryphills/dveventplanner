@@ -3166,7 +3166,7 @@ function pairTemplate(pairObj) {
                                   }
                             }
                     }
-            htmlTemplate += `<p>${validTarget}</p><p class="oddsnumber">(${formatOdds}%)</p></div>`
+            htmlTemplate += `<h2>${validTarget}</h2><p class="oddsnumber">(${formatOdds}%)</p></div>`
           }
           
           htmlTemplate += `</div> <h4>Odds for any Target:</h4><p>${oddsOfCool}%</p>`
