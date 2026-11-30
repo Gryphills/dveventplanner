@@ -1199,9 +1199,9 @@ function seeOtherPossible(htmEl, elementAdded) {
                                 console.log('no adult.? ', allDragonImgs[guy], Object.keys(allDragonImgs[guy])[0])
                         }
                         otherguys += `<div class="otherpossibleguy `
-                        if (document.querySelector('#' + guy).classList.includes('breednight')) {
+                        if (document.querySelector('#' + guy).classList.contains('breednight')) {
                                 otherguys += `breednight `
-                        } else if (document.querySelector('#' + guy).classList.includes('breedday')) {
+                        } else if (document.querySelector('#' + guy).classList.contains('breedday')) {
                                 otherguys += `breedday `
                         }
                         otherguys += `"><img src="${imgsrc}" loading="lazy">
@@ -1254,7 +1254,7 @@ function seeOtherPossible(htmEl, elementAdded) {
                                 
                         }
                 }
-        } //else if (!htmEl.closest('.dragonCard').classList.includes('twospecialguys')) {
+        } //else if (!htmEl.closest('.dragonCard').classList.contains('twospecialguys')) {
           //      for (const guy of singleSpecialGuys) {
         //}*/
         if (otherguys) {
