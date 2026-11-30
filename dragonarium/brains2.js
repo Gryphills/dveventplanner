@@ -1181,8 +1181,15 @@ function seeOtherPossible(htmEl, elementAdded) {
         }
         
         let possiblediv = htmEl.querySelector('.otherss')
-        
-        objPairStuff = getOutputsAndOdds(['justOutputs', 'awaaa'], comboOutput, objPairStuff, cave)
+        if (htmEl.closest('.dragonCard').classList.contains('twospecialguys')) {
+                objPairStuff = getOutputsAndOdds(allDragonData[dragonName].combo.requirements, comboOutput, objPairStuff, cave)
+                
+        } else if (htmEl.closest('.dragonCard').classList.contains('onespecialguy')) {
+                let outputtta = [allDragonData[dragonName].combo.requirements[0]].concat(comboOutput)
+                objPairStuff = getOutputsAndOdds(['justOutputs', 'awaaa'], outputtta, objPairStuff, cave)
+        } else {
+                objPairStuff = getOutputsAndOdds(['justOutputs', 'awaaa'], comboOutput, objPairStuff, cave)
+        }
         //console.log(comboOutput, objPairStuff)
         for (const guy of Object.keys(objPairStuff.newGuys)) {
                 if (guy != dragonName) {
