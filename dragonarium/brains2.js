@@ -2578,6 +2578,9 @@ function updateTargetSearch() {
                         let sorted = [a, b].sort()
                         for (const guy of targets) {
                                 let validPair = checkTargetReq(guy, sorted, pairingOutput)
+                                if (!validPair && sorted.includes(guy)) {
+                                        validPair = true
+                                }
                                 if (validPair) {
                                         if (guysWithTwoSpecialGuys.includes(guy)) {
                                                 if (sorted == allDragonData[guy].combo.requirements.sort()) {
@@ -2614,7 +2617,8 @@ function updateTargetSearch() {
                                                 
                                       }
                                       //validPairs[`${sorted[0]}//${sorted[1]}`] = pairObj
-                                }
+                                } 
+                                        
                         }
                         if (specialPair) {
                                 specialPairs.push(`${sorted[0]}//${sorted[1]}`)
@@ -2914,7 +2918,7 @@ function sortPairIntoArray(pairObj, array, property) {
 }
 */
 
-function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "reg") {
+function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "reg", fastTime = 'reg') {
         //console.log('is this firing?', pairObj)
         let parentClone = "singleclone"
         
@@ -3034,7 +3038,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                         }
                 }
         }
-        let totalCurrent = Number(breedsOdds) //+ Number(clonePercentage)
+        let totalCurrent = Number(breedsOdds) //        + Number(clonePercentage)
         //console.log('current: ' , totalCurrent, ` (${Number(breedsOdds)} + ${Number(clonePercentage)}`)
         let leftForHybrids = 1 - Math.min((Number(totalCurrent) + Number(clonePercentage)), 0.99)
         let hybridOdds = Number(leftForHybrids) / hybrids.length
@@ -3062,22 +3066,33 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 newOdds += guyOdds
         }
         //for (
-
+        let allNewArray = Object.keys(newGuys).concat(newHybrids)
+        let allGuysObj = {
+               
+        }
         //let allGuyNames = {huh: 'what'}
         //let allOdds = 0
 
         for (const hybridd of hybrids) {
                 if (!hybridd.incubation) {hybridd.incubation = {reg: 0, fast: 0}}
-                breedMinutes += Number(hybridd.incubation.reg) * hybridOdds
+                breedMinutes += Number(hybridd.incubation[fastTime]) * hybridOdds
+                let thisGuyData = {
+                        incubation: Number(hybridd.incubation[fastTime]),
+                        odds: hybridOdds,
+                        isNew: allNewArray.includes(hybridd.name)
+                }
+                allGuysObj[hybridd.name] = thisGuyData
                 //allGuyNames[hybridd.name] = hybridOdds
                 //allOdds += hybridOdds
         }
         for (const breeddd of breeds) {
                 if (!breeddd.incubation) {breeddd.incubation = {reg: 0, fast: 0}}
-                breedMinutes += Number(breeddd.incubation.reg) * multiplierOdds
+                breedMinutes += Number(breeddd.incubation[fastTime]) * multiplierOdds
+                
                 //allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
                 //allOdds += Number(breeddd.odds.base) * multiplierOdds
         }
+        
         //if (!allGuyNames[a.name]) {
         //        allGuyNames[a.name] = 0
         //}
@@ -3110,7 +3125,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newOdds = newOdds
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
-        pairObj.allNames = allGuys
+        pairObj.allGuys = allGuysObj
         //if (b.name == "Glimmerwing" && a.name == "Earth") {
         //        console.log(pairArray, allGuyNames, allOdds, newGuys, newOdds, )
         //}
@@ -3138,9 +3153,9 @@ function checkEachTarget(targets, pairingElOutput) {
 }*/
 
 function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) {
-        if (pairArray.includes(target)) {
-                return true;
-        }
+        //if (pairArray.includes(target)) {
+        //        return true;
+        //}
 
       if (allDragonData[target].combo.requirements) {
           
