@@ -2567,8 +2567,10 @@ function updateTargetSearch() {
                                 let validPair = checkTargetReq(guy, sorted, pairingOutput)
                                 if (validPair) {
                                         if (guysWithTwoSpecialGuys.includes(guy)) {
-                                                specialPair = true;
-                                                console.log('FOUND SPECIAL PAIR FOR ', guy)
+                                                if (sorted == allDragonData[guy].combo.requirements.sort()) {
+                                                        specialPair = true;
+                                                        console.log('FOUND SPECIAL PAIR FOR ', guy)
+                                                }
                                                 
                                         }
                                       //console.log(specialGuys[0], 'and ', otherParentName, ' is a valid pair for ', dragonName)
