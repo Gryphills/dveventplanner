@@ -2514,7 +2514,7 @@ function updateTargetSearch() {
          let bDragons = []
          if (caveId == 'social') {
                 for (const socialtargetcard of Array.from(document.querySelector('#socialselected'))) {
-                        bDragons.push(socialtargetcard.dataset.dragonName
+                        bDragons.push(socialtargetcard.dataset.dragonName)
                 }
          } else {
                  bDragons.concat(haveDragonsToCheck)
