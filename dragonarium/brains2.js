@@ -2606,7 +2606,7 @@ function updateTargetSearch() {
                 //if (bDragons.indexOf(a) > -1) {
                         if (caveId != 'social') {
                                 bDragons.splice(bDragons.indexOf(a), 1)
-                                console.log('fromoveed ', a, ' from bdragons', bdragons)
+                                //console.log('fromoveed ', a, ' from bdragons', bDragons)
                         }
                 //}
                 //console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
