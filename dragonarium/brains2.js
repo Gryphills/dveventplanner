@@ -1990,6 +1990,12 @@ function slotElIntoTargetArray(cardEl, targetCardDiv) {
 function updatePossibleTargets() {
   let possibleTargets = document.querySelector('#targetcards').children;
   //let safety = 30
+  let socialSelected = []
+  if (document.querySelector('.caveselected').dataset.caveid == 'social') {
+        for (const selsocial of Array.from(document.querySelectorAll('.socialselected'))) {
+                socialSelected.push(selsocial.dataset.dragonName)
+        }
+  }
   for (const child of possibleTargets) {
     
     child.classList.remove('impossible')
@@ -1997,7 +2003,7 @@ function updatePossibleTargets() {
     let dragonName = child.dataset.dragonName;
     child.dataset.status = dragonarium[dragonName].status
           //console.log(dragonName, allDragonData[dragonName])
-    if (dragonarium[dragonName].status == 'have') {
+    if (dragonarium[dragonName].status == 'have' ) {
         child.classList.remove('shadow')
         child.classList.remove('want')
         child.classList.add('owned')
@@ -2006,8 +2012,12 @@ function updatePossibleTargets() {
           if (dragonReqs) {
             for (const req of dragonReqs) {
                     if (!playerHasElements.normal.includes(req) && elementChart.basics.includes(req)) {
-                        child.classList.add('impossible')
-                        impossible = true
+                            
+                            child.classList.add('impossible')
+                            impossible = true
+                            if (socialSelected.includes(req)) {
+                                       child.classList.add('specialsocial')
+                            }
                     }
                     if (req != "R Rift" && elementChart.basics.includes(req) && !playerHasElements.rift.includes(req)) {
                         child.classList.add('noriftallowed')
@@ -2135,6 +2145,7 @@ function setBreedingCave(buttonEl) {
                         }
                 }
         }
+        updatePossibleTargets()
 }
 
 function updateTargetCard(dragonName, statusId, statusNum) {
