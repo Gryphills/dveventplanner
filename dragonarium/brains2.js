@@ -1735,8 +1735,8 @@ function createTargetCards() {
               }
           } else if (specialguycount == 1) {
               cardEl.classList.add('onespecialguy')
-                  if (document.querySelector('#'+dragonName)) {
-                      document.querySelector('#'+dragonName).classList.add('onespecialguy')
+                  if (document.getElementById(dragonName)) {
+                      document.getElementById(dragonName).classList.add('onespecialguy')
                       singleSpecialGuys.push(dragonName)
                   } else {console.error('what? no ', dragonName)}
               
