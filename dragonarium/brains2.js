@@ -1633,8 +1633,10 @@ function searchListeners() {
                 }
                 if (!dragonName.toLowerCase().includes(e.currentTarget.value.trim().toLowerCase())) {
                     card.classList.add('filtersearch');
+                    card.classList.remove('socialsearch')
                 } else {
                     card.classList.remove('filtersearch');
+                    card.classList.remove('socialsearch')
                 }
                 //console.log(dragonName)
         } else {
