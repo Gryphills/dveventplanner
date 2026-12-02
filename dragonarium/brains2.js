@@ -1872,8 +1872,10 @@ function createTargetCards() {
 function addSocialCards() {
         let socialDiv = document.getElementById('socialtargetcards')
         for (const item of Array.from(document.querySelector('#targetcards').children)) {
-                socialDiv.after(item.cloneNode(true))
-                item.classList = 'targetcard'
+                let newclone = item.cloneNode(true)
+               // newclone.classList = 'targetcard'
+                socialDiv.after(newclone)
+                //item.classList = 'targetcard'
         }
 }
 
