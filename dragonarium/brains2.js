@@ -1873,7 +1873,7 @@ function addSocialCards() {
         let socialDiv = document.getElementById('socialtargetcards')
         for (const item of Array.from(document.querySelector('#targetcards').children)) {
                 socialDiv.after(item.cloneNode(true))
-                item.classList = 
+                item.classList = 'targetcard'
         }
 }
 
