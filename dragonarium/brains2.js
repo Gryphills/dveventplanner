@@ -2528,12 +2528,16 @@ function updateTargetSearch() {
                  bDragons = bDragons.concat(haveDragonsToCheck)
          }
           for (const a of haveDragonsToCheck) {
+                  
                 //console.log('checking ', a, '; number ', haveDragonsToCheck.indexOf(a), 'of ', haveDragonsToCheck.length, ' (', bDragons.length, ' to check against)')
                 //haveDragonsToCheck.splice(haveDragonsToCheck.indexOf(a), 1);
                 let bcheck = 0
                 let allowDoubleParent = document.querySelector('#allowdoubleparent').checked
                   //console.log('allow double parents? ', allowDoubleParent)
                 for (const b of bDragons) {
+                        if (caveId == 'social') {
+                                console.log('checking ! ', a, '//', b)
+                          }
                         if (oppositeParents.a.includes(a.replace(' Rift', '')) && oppositeParents.b[a.replace(' Rift', '')] == b.replace(' Rift', '')) {
                                 continue;
                         }
