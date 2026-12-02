@@ -1279,11 +1279,12 @@ body {
   .targetcard.socialsearch {
     display: flex !important;
   }
+  .targetcard.socialselected {
+    display:none !important;
+  }
   
 }
-.socialselected {
-  display:none !important;
-}
+
 #socialtargetsavail {
   .targetcard.social {
     display: block !important;
