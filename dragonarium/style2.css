@@ -1284,8 +1284,8 @@ body {
   
 }
 
-.targetcard.socialsearch {
-  width: auto;
+ /*.targetcard.socialsearch {
+ width: auto;
   height: 75px;
   padding: 4px;
   display: flex;
@@ -1299,4 +1299,4 @@ body {
     padding: 0px;
     margin: 0px;
   }
-}
+}*/
