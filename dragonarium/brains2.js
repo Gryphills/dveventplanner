@@ -1735,8 +1735,11 @@ function createTargetCards() {
               }
           } else if (specialguycount == 1) {
               cardEl.classList.add('onespecialguy')
-              document.querySelector('#'+dragonName).classList.add('onespecialguy')
-              singleSpecialGuys.push(dragonName)
+                  if (document.querySelector('#'+dragonName)) {
+                      document.querySelector('#'+dragonName).classList.add('onespecialguy')
+                      singleSpecialGuys.push(dragonName)
+                  } else {console.error('what? no ', dragonName)}
+              
           }
       }
       if (allDragonData[dragonName].conditions.includes('Night')) {
