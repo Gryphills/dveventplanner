@@ -2246,6 +2246,7 @@ function targetSelect(element) {
           element.classList.add('socialselected');
           let maincard = document.querySelector('#targetcards').querySelector('.' + dragonName.replaceAll(' ', ''))
           maincard.classList.add('specialsocial')
+          maincard.click()
   } else {
         
         //console.log(dragonName)
@@ -2253,6 +2254,9 @@ function targetSelect(element) {
         element.remove()
         let maincard = document.querySelector('#targetcards').querySelector('.' + dragonName.replaceAll(' ', ''))
         maincard.classList.remove('specialsocial')
+        if (document.querySelector('#socialtargetsavail').querySelector('.' + dragonName.replaceAll(' ', ''))) {
+                document.querySelector('#socialtargetsavail').querySelector('.' + dragonName.replaceAll(' ', '')).click()
+        }
   }
   //updateTargetSearch()
 }
