@@ -698,6 +698,8 @@ body {
   border: 3px solid #584e3f;
   margin-bottom: 4px;
   border-radius: 6px;
+  height: fit-content;
+  overflow-y: hidden;
   .selected {
     display:none;
   }
