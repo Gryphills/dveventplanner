@@ -1266,3 +1266,20 @@ body {
   border-radius: 50px;
   background: radial-gradient(#ffffff80,#ffffff4f, #ffffff05, #442a5f00);
 }
+
+.targetcard.socialsearch {
+  width: auto;
+  height: 75px;
+  padding: 4px;
+  display: flex;
+  .itemimage {
+    max-width: 50px;
+    max-height: 50px;
+    display: inline-block;
+    margin: 1px;
+  }
+  h2 {
+    padding: 0px;
+    margin: 0px;
+  }
+}
