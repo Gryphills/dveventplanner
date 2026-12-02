@@ -3123,8 +3123,11 @@ function checkEachTarget(targets, pairingElOutput) {
 }*/
 
 function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) {
+        if (pairArray.includes(target)) {
+                return true;
+        }
 
-  if (allDragonData[target].combo.requirements) {
+      if (allDragonData[target].combo.requirements) {
           
           let targetRequirements = [].concat(allDragonData[target].combo.requirements);
           if (targetRequirements.length == 2) {
