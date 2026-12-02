@@ -1871,12 +1871,14 @@ function createTargetCards() {
 
 function addSocialCards() {
         let socialDiv = document.getElementById('socialtargetcards')
-        for (const item of Array.from(document.querySelector('#targetcards').children)) {
+        let cardarray = Array.from(document.querySelector('#targetcards').children)
+        cardarray.sort(sortAlphabetically)
+        for (const item of cardarray) {
                 let newclone = item.cloneNode(true)
                 newclone.classList.remove('impossible')
                 newclone.classList.add('social')
                 socialDiv.appendChild(newclone)
-                //item.classList = 'targetcard'
+                //item.classList = 'targetcard'sortAlphabetically
         }
 }
 
@@ -2031,7 +2033,7 @@ function updatePossibleTargets() {
 function showTargetsWith(el, keyword) {  
    let cards 
    if (el.closest('.tab').id == "multiparents") {
-        cards = document.querySelector('#targetcards').querySelectorAll(`.${keyword}`)
+        cards = document.querySelector('#multiparents').querySelectorAll(`.${keyword}`)
    } else {
         cards = el.closest('.tab').querySelectorAll(`.${keyword}`)
    }
@@ -2830,6 +2832,12 @@ function sortingPairObj(a, b) {
                 return b.targetsMet.length - a.targetsMet.length
         }
         
+}
+
+function sortAlphabetically(a, b) {
+  if (a.dataset.dragonName > b.dataset.dragonName) {
+    return 1
+  } else return -1
 }
 
 function sortingNewOdds(a, b) {
