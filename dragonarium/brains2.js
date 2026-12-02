@@ -1611,7 +1611,7 @@ function searchListeners() {
       let cardHolder = input.closest('.tab').querySelector('#'+key);
       let elArray = []
       if (key == 'targetcards') {
-        elArray = Array.from(cardHolder.querySelectorAll('.targetcard'))
+        elArray = Array.from(cardHolder.closest('.tab').querySelectorAll('.targetcard'))
       } else {
         elArray =  Array.from(cardHolder.children)
       }
