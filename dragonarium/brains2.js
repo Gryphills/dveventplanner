@@ -2222,7 +2222,7 @@ function targetSelect(element) {
           }
           element.classList.add('selected');
           
-  } else if (element.closest('#socialtargetcards')) {
+  } else if (element.closest('.targetcards').id == 'socialtargetcards') {
           swapDiv = document.querySelector('#socialtargetsavail')
           let copyEl = element.cloneNode(true)
           if (element.classList.contains('favourite')) {
@@ -2515,7 +2515,7 @@ function updateTargetSearch() {
          //let aIdx = 0
          let bDragons = []
          if (caveId == 'social') {
-                for (const socialtargetcard of Array.from(document.querySelector('#socialselected'))) {
+                for (const socialtargetcard of Array.from(document.querySelectorAll('.socialselected'))) {
                         bDragons.push(socialtargetcard.dataset.dragonName)
                 }
          } else {
