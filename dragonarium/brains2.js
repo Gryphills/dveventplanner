@@ -2527,6 +2527,9 @@ function updateTargetSearch() {
          } else {
                  bDragons = bDragons.concat(haveDragonsToCheck)
          }
+        if (caveId == 'social') {
+                console.log('checking pairs! ',bDragons, '//', haveDragonsToCheck,)
+          }
           for (const a of haveDragonsToCheck) {
                   
                 //console.log('checking ', a, '; number ', haveDragonsToCheck.indexOf(a), 'of ', haveDragonsToCheck.length, ' (', bDragons.length, ' to check against)')
@@ -2535,9 +2538,7 @@ function updateTargetSearch() {
                 let allowDoubleParent = document.querySelector('#allowdoubleparent').checked
                   //console.log('allow double parents? ', allowDoubleParent)
                 for (const b of bDragons) {
-                        if (caveId == 'social') {
-                                console.log('checking ! ', a, '//', b)
-                          }
+                        
                         if (oppositeParents.a.includes(a.replace(' Rift', '')) && oppositeParents.b[a.replace(' Rift', '')] == b.replace(' Rift', '')) {
                                 continue;
                         }
