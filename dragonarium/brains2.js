@@ -2099,6 +2099,9 @@ function setBreedingCave(buttonEl) {
         if (caveId == "rift") {
                 document.getElementById('currentcavetitle').textContent = "Rift Breeding Cave"
                 document.getElementById('socialstuff').classList.add('hidden')
+                for (const carddd of Array.from(targetCardDiv.querySelectorAll('.specialsocial'))) {
+                        carddd.classList.remove('specialsocial')
+                }
                 for (const norifttargetcard of Array.from(targetCardDiv.querySelectorAll('.noriftallowed'))) {
                         norifttargetcard.classList.add('filternorift')
                 }
@@ -2208,8 +2211,8 @@ function updateTargetCard(dragonName, statusId, statusNum) {
 
 function targetSelect(element) {
   let swapDiv;
+  let dragonName = element.dataset.dragonName;
   if (element.closest('.targets-selected')) {
-          let dragonName = element.dataset.dragonName;
           //console.log(dragonName)
           let baseTarget = element.closest('.targets-selected').previousElementSibling.querySelector('.' + dragonName.replaceAll(' ', '')).classList.remove('selected');
           element.remove()
@@ -2241,11 +2244,15 @@ function targetSelect(element) {
             swapDiv.appendChild(copyEl);
           }
           element.classList.add('socialselected');
+          let maincard = document.querySelector('#targetcards').querySelector('.' + dragonName.replaceAll(' ', ''))
+          maincard.classList.add('specialsocial')
   } else {
-        let dragonName = element.dataset.dragonName;
+        
         //console.log(dragonName)
         let baseTarget = document.querySelector('#socialtargetcards').querySelector('.' + dragonName.replaceAll(' ', '')).classList.remove('socialselected');
         element.remove()
+        let maincard = document.querySelector('#targetcards').querySelector('.' + dragonName.replaceAll(' ', ''))
+        maincard.classList.remove('specialsocial')
   }
   //updateTargetSearch()
 }
@@ -2596,12 +2603,13 @@ function updateTargetSearch() {
                                 //console.log('marked as special pair!')
                         }
                 }
-                if (bDragons.indexOf(a) > -1) {
-                        
-                        bDragons.splice(bDragons.indexOf(a), 1)
-                        console.log('fromoveed ', a, ' from bdragons', bdragons)
-                }
-                console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
+                //if (bDragons.indexOf(a) > -1) {
+                        if (caveId != 'social') {
+                                bDragons.splice(bDragons.indexOf(a), 1)
+                                console.log('fromoveed ', a, ' from bdragons', bdragons)
+                        }
+                //}
+                //console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
           }
           console.log('checked ', checked, ' pairs phew!', haveDragonsToCheck.length)
                 
