@@ -2306,7 +2306,7 @@ function highestNewOdds() {
           let safety = 50
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
-          let topRegPairs = [allPairs[0]]
+          /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
           let iterate = 1
           while (allPairs[iterate].newOdds == topRegPairs[0].newOdds && safety > 0) {
@@ -2320,18 +2320,20 @@ function highestNewOdds() {
                 topRiftPairs.push(allPairs[iterate])
                 iterate += 1
                 safety -= 1
-          }
+          }*/
         //console.log(topRegPairs, topRiftPairs)
         let newguyhtml = `<div class="button" onclick="highestNewOdds()">Get Pairs With Best Odds for New Dragons</div>
-            <h3>Pairs with the Highest Odds for new dragons:</h3><div style="display:flex;"><div><img loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp">`
-        for (const pair of topRegPairs) {
+            <h3>Pairs with the Highest Odds for new dragons:</h3><div><img loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp"><details style="width:100%;"><summary style="font-weight:bold;font-size:larger;> Regular Breeding Cave Pairs</summary>`
+        for (let i=0;i>15;i++) {
+                let pair = allPairs[i]
                 newguyhtml += pairTemplate(pair)
         }
-        newguyhtml += `</div><div>`
-        for (const pair of topRiftPairs) {
+        newguyhtml += `</details><img loading="lazy" src="https://i.postimg.cc/wv4kbsVW/Rift-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;> Rift Breeding Cave Pairs</summary>`
+        for (let i=0;i>15;i++) {
+                let pair = riftPairs[i]
                 newguyhtml += pairTemplate(pair)
         }
-        newguyhtml += `</div></div>`
+        newguyhtml += `</details></div>`
         document.getElementById('biggestnewguyodds').innerHTML = newguyhtml
 }
 
@@ -3193,7 +3195,7 @@ function pairTemplate(pairObj) {
   
  
   if (newGuysMinusTargets.length > 0) {
-          htmlTemplate += `<h5 style="margin-bottom:0px;">Odds of getting a new dragon:</h5><p>${formatNewOdds}%</p>`
+          htmlTemplate += `<h5 style="margin-bottom:0px;margin-top:0px;">Odds of getting a new dragon:</h5><p>${formatNewOdds}%</p>`
           htmlTemplate += `<div class="otherss">`
           for (const newGuy of newGuysMinusTargets) {
                   //console.log(newGuy, pairObj.newGuys[newGuy])
