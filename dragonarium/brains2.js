@@ -1873,7 +1873,8 @@ function addSocialCards() {
         let socialDiv = document.getElementById('socialtargetcards')
         for (const item of Array.from(document.querySelector('#targetcards').children)) {
                 let newclone = item.cloneNode(true)
-               // newclone.classList = 'targetcard'
+                newclone.classList.remove('impossible')
+                newclone.classList.add('social')
                 socialDiv.after(newclone)
                 //item.classList = 'targetcard'
         }
@@ -2200,7 +2201,7 @@ function targetSelect(element) {
           let baseTarget = element.closest('.targets-selected').previousElementSibling.querySelector('.' + dragonName.replaceAll(' ', '')).classList.remove('selected');
           element.remove()
     //swapDiv = element.closest('.targets-selected').previousElementSibling;
-  } else {
+  } else if (element.closest('#targetcards')) {
           swapDiv = element.closest('.targetcards').nextElementSibling;
           let copyEl = element.cloneNode(true)
           if (element.classList.contains('favourite')) {
@@ -2213,6 +2214,25 @@ function targetSelect(element) {
             swapDiv.appendChild(copyEl);
           }
           element.classList.add('selected');
+          
+  } else if (element.closest('#socialtargetcards')) {
+          swapDiv = document.querySelector('#socialtargetsavail')
+          let copyEl = element.cloneNode(true)
+          if (element.classList.contains('favourite')) {
+            if (swapDiv.children.length > 0) {
+              swapDiv.firstElementChild.before(copyEl);
+            } else {
+              swapDiv.appendChild(copyEl);
+            }
+          } else {
+            swapDiv.appendChild(copyEl);
+          }
+          element.classList.add('socialselected');
+  } else {
+        let dragonName = element.dataset.dragonName;
+        //console.log(dragonName)
+        let baseTarget = document.querySelector('#socialtargetcards').querySelector('.' + dragonName.replaceAll(' ', '')).classList.remove('socialselected');
+        element.remove()
   }
   //updateTargetSearch()
 }
@@ -2486,7 +2506,14 @@ function updateTargetSearch() {
          let checked = 0
          let stopp = []
          //let aIdx = 0
-         let bDragons = [].concat(haveDragonsToCheck)
+         let bDragons = []
+         if (caveId == 'social') {
+                for (const socialtargetcard of Array.from(document.querySelector('#socialselected'))) {
+                        bDragons.push(socialtargetcard.dataset.dragonName
+                }
+         } else {
+                 bDragons.concat(haveDragonsToCheck)
+         }
           for (const a of haveDragonsToCheck) {
                 //console.log('checking ', a, '; number ', haveDragonsToCheck.indexOf(a), 'of ', haveDragonsToCheck.length, ' (', bDragons.length, ' to check against)')
                 //haveDragonsToCheck.splice(haveDragonsToCheck.indexOf(a), 1);
@@ -2551,8 +2578,9 @@ function updateTargetSearch() {
                                 //console.log('marked as special pair!')
                         }
                 }
-                
-                bDragons.splice(bDragons.indexOf(a), 1)
+                if (bDragons.indexOf(a)) {
+                        bDragons.splice(bDragons.indexOf(a), 1)
+                }
                 //console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
           }
           console.log('checked ', checked, ' pairs phew!', haveDragonsToCheck.length)
