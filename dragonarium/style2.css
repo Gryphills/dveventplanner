@@ -852,6 +852,9 @@ body {
 .filterunavail {
   display:none !important;
 }
+.unavailtarget {
+  display:none !important;
+}
 .filtershadow {
   display:none !important;
 }
