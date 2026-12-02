@@ -1636,11 +1636,12 @@ function searchListeners() {
                     card.classList.remove('socialsearch')
                 } else {
                     card.classList.remove('filtersearch');
-                    card.classList.remove('socialsearch')
+                    card.classList.add('socialsearch')
                 }
                 //console.log(dragonName)
         } else {
                 card.classList.remove('filtersearch');
+                card.classList.remove('socialsearch')
         }
       }
     })
