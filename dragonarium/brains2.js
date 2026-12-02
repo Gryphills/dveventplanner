@@ -1610,11 +1610,11 @@ function searchListeners() {
         //console.log(e.currentTarget.value);
       let cardHolder = input.closest('.tab').querySelector('#'+key);
       let elArray = []
-      if (key == 'targetcards') {
-        elArray = Array.from(cardHolder.closest('.tab').querySelectorAll('.targetcard'))
-      } else {
+      //if (key == 'targetcards') {
+      //  elArray = Array.from(cardHolder.closest('.tab').querySelectorAll('.targetcard'))
+      //} else {
         elArray =  Array.from(cardHolder.children)
-      }
+      //}
             //console.log(key, cardHolder)
       for (const card of elArray) {
         if (e.currentTarget.value && e.currentTarget.value != ' ') {
@@ -1653,13 +1653,16 @@ function createTargetCards() {
   let lastWantCard;
   let lastInitCard;
   for (const dragonName of allDragonNames) {
-    if (allDragonData[dragonName].limited != 'Y') {
+    
       if (!allDragonImgs[dragonName]) {
               console.log(':( no img for ', dragonName)
               continue;
       }
       let elementsClasses = ''
       let elementsEls = ``
+      if (allDragonData[dragonName].limited == 'Y') {
+              elementsClasses += 'unavailtarget '
+      }
             for (const internalEl of allDragonData[dragonName].elements) {
                 elementsEls += `<img loading="lazy" src="${elementIcons[internalEl.substring(2)]}" class="minielicon">`;
                     elementsClasses += ' ' + internalEl.substring(2) + ' '
@@ -1869,7 +1872,7 @@ function createTargetCards() {
         }
         
       }*/
-    }
+    //}
   }
   updatePossibleTargets()
   addSocialCards()
@@ -1882,11 +1885,14 @@ function addSocialCards() {
         for (const item of cardarray) {
                 let newclone = item.cloneNode(true)
                 newclone.classList.remove('impossible')
+                newclone.classList.remove('unavailtarget')
                 newclone.classList.add('social')
                 socialDiv.appendChild(newclone)
                 //item.classList = 'targetcard'sortAlphabetically
         }
 }
+
+
 
 /*
 //@DEPRECATE
