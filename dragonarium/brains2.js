@@ -2246,7 +2246,7 @@ function targetSelect(element) {
           element.classList.add('socialselected');
           let maincard = document.querySelector('#targetcards').querySelector('.' + dragonName.replaceAll(' ', ''))
           maincard.classList.add('specialsocial')
-          if (!maincard.classList.includes('selected')) {
+          if (!maincard.classList.contains('selected')) {
                   maincard.click()
           }
   } else {
