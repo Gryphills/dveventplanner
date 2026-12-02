@@ -2378,7 +2378,7 @@ function highestNewOdds() {
 
 
 function updateTargetSearch() {
-  try {
+  //try {
           let caveId = "reg"
           if (document.querySelector('#tabbutton-mpf').classList.contains("open")) {
                   caveId = document.getElementById('multiparents').querySelector('.caveselected').dataset.caveid
@@ -2508,7 +2508,7 @@ function updateTargetSearch() {
         if (guysWithTwoSpecialGuys.length < targets.length) {
                 console.log('we have regular targets!')
         }
-         
+         console.log('cave is ', caveId)
         
          let checked = 0
          let stopp = []
@@ -2808,7 +2808,7 @@ function updateTargetSearch() {
           if (document.getElementById('mpfloading').querySelector('p')) {
                   document.getElementById('mpfloading').querySelector('p').textContent = ""
           }
-  } catch (e) {
+ /* } catch (e) {
           console.error(e)
           if (document.getElementById('mpfloading').querySelector('p')) {
                 document.getElementById('mpfloading').querySelector('p').textContent = "Something went wrong :(!"
@@ -2818,7 +2818,7 @@ function updateTargetSearch() {
                   p.style.fontStyle = 'bold'
                 document.getElementById('mpfloading').appendChild(p)
           }
-  }
+  }*/
           //document.getElementById('mpfloading').classList.add('hidden')
 }
 
