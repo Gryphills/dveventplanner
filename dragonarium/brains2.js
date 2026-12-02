@@ -1610,7 +1610,7 @@ function searchListeners() {
         //console.log(e.currentTarget.value);
       let cardHolder = input.closest('.tab').querySelector('#'+key);
       let elArray = []
-      if (key == 'multiparent') {
+      if (key == 'multiparents') {
         elArray = Array.from(cardHolder.querySelectorAll('.targetcard'))
       } else {
         elArray =  Array.from(cardHolder.children)
