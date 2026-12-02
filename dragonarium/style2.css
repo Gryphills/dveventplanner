@@ -1233,8 +1233,13 @@ body {
   content: "⧗";
 }
 .specialsocial {
+  
   display:block !important;
 }
+.specialsocial.selected {
+  display:none !important;
+}
+
 .bestodds {
   border: 4px solid #442a5f;
   box-shadow: inset 0px 0px 20px #442a5f;
