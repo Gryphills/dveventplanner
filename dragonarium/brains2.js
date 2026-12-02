@@ -1875,7 +1875,7 @@ function addSocialCards() {
                 let newclone = item.cloneNode(true)
                 newclone.classList.remove('impossible')
                 newclone.classList.add('social')
-                socialDiv.after(newclone)
+                socialDiv.appendChild(newclone)
                 //item.classList = 'targetcard'
         }
 }
