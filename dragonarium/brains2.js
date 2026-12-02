@@ -1642,7 +1642,7 @@ function searchListeners() {
 
 
 function createTargetCards() {
-  let targetCardDiv = document.querySelector('.targetcards');
+  let targetCardDiv = document.querySelector('#targetcards');
   let lastFavCard;
   let lastWantCard;
   let lastInitCard;
