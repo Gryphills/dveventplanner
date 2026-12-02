@@ -1866,7 +1866,7 @@ function createTargetCards() {
     }
   }
   updatePossibleTargets()
-  //addSocialCards()
+  addSocialCards()
 }
 
 function addSocialCards() {
