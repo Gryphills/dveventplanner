@@ -2133,6 +2133,7 @@ function setBreedingCave(buttonEl) {
         
         let targetCardDiv = document.querySelector('.targetdragons')
         if (caveId == "rift") {
+                document.getElementById('targetcards').classList.remove('socialcaveselected')
                 document.getElementById('currentcavetitle').textContent = "Rift Breeding Cave"
                 document.getElementById('socialstuff').classList.add('hidden')
                 for (const carddd of Array.from(targetCardDiv.querySelectorAll('.specialsocial'))) {
@@ -2153,9 +2154,11 @@ function setBreedingCave(buttonEl) {
                         }
                 }
         } else if (caveId == "social") {
+                document.getElementById('targetcards').classList.add('socialcaveselected')
                 document.getElementById('socialstuff').classList.remove('hidden')
                 document.getElementById('currentcavetitle').textContent = "Social Coop Breeding Cave/Island"
         } else {
+                document.getElementById('targetcards').classList.remove('socialcaveselected')
                 document.getElementById('socialstuff').classList.add('hidden')
                 document.getElementById('currentcavetitle').textContent = "Regular Breeding Cave/Island"
                 for (const norifttargetcard of Array.from(targetCardDiv.querySelectorAll('.filternorift'))) {
