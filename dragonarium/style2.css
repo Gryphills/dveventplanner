@@ -1284,6 +1284,11 @@ body {
 .socialselected {
   display:none !important;
 }
+#socialtargetsavail {
+  .targetcard.social {
+    display: block !important;
+  }
+}
  /*.targetcard.socialsearch {
  width: auto;
   height: 75px;
