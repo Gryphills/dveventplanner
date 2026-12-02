@@ -2596,10 +2596,12 @@ function updateTargetSearch() {
                                 //console.log('marked as special pair!')
                         }
                 }
-                if (bDragons.indexOf(a)) {
+                if (bDragons.indexOf(a) > -1) {
+                        
                         bDragons.splice(bDragons.indexOf(a), 1)
+                        console.log('fromoveed ', a, ' from bdragons', bdragons)
                 }
-                //console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
+                console.log('checked ', bcheck, ' dragons against ', a, '; moving to next guy!')
           }
           console.log('checked ', checked, ' pairs phew!', haveDragonsToCheck.length)
                 
