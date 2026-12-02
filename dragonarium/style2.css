@@ -1270,7 +1270,9 @@ body {
   background: radial-gradient(#ffffff80,#ffffff4f, #ffffff05, #442a5f00);
 }
 
-
+.hovercheck:hover {
+  transform:scale(1.2);
+}
 
 #socialtargetcards {
   .targetcard.social {
