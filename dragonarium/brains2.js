@@ -1609,8 +1609,14 @@ function searchListeners() {
       let key = e.currentTarget.dataset.key;
         //console.log(e.currentTarget.value);
       let cardHolder = input.closest('.tab').querySelector('#'+key);
+      let elArray = []
+      if (key == 'multiparent') {
+        elArray = Array.from(cardHolder.querySelectorAll('.targetcard'))
+      } else {
+        elArray =  Array.from(cardHolder.children)
+      }
             //console.log(key, cardHolder)
-      for (const card of Array.from(cardHolder.children)) {
+      for (const card of elArray) {
         if (e.currentTarget.value && e.currentTarget.value != ' ') {
                 let dragonName = card.dataset.dragonName
                 /*if (!dragonName) {
