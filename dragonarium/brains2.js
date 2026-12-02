@@ -1866,6 +1866,15 @@ function createTargetCards() {
     }
   }
   updatePossibleTargets()
+  //addSocialCards()
+}
+
+function addSocialCards() {
+        let socialDiv = document.getElementById('socialtargetcards')
+        for (const item of Array.from(document.querySelector('#targetcards').children)) {
+                socialDiv.after(item.cloneNode(true))
+                item.classList = 
+        }
 }
 
 /*
@@ -2834,6 +2843,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         let resultNames = []
         let hybrids = []
         let breeds = []
+        let allGuys = []
         let newGuys = {}
         let newOdds = 0
         let breedsOdds = 0
@@ -2844,7 +2854,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         //let breedcountforAverage = 0
         
         if (pairArray[0] != "justOutputs") {
-                
+                allGuys.push(pairArray[0])
                 if (a.odds[parentClone]) {
                         if (a.odds[parentClone][caveLocation]) {
                                 let getClone = Number(a.odds[parentClone][caveLocation])
@@ -2860,6 +2870,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                 }*/
                                 
                         }
+                }
+                if (b.name != a.name) {
+                        allGuys.push(pairArray[1])
                 }
                 if (b.odds[parentClone]) {
                         if (b.odds[parentClone][caveLocation]) {
@@ -2902,10 +2915,13 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                 //if (dragonarium[dragonName].status != 'have') {
                                 //        newGuys.push(dragonName)
                                 //}
-                                
+                                if (!allGuys.includes(dragonName)) {
+                                        allGuys.push(dragonName)
+                                }
                                 if (dragonData.rarity == "Hybrid") {
                                         //if (dragonName != a && dragonName != b) {
                                                 hybrids.push(dragonData)
+                                                
                                         //}
                                         if (dragonarium[dragonName].status != 'have') {
                                                 newHybrids.push(dragonName)
@@ -3011,6 +3027,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newOdds = newOdds
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
+        pairObj.allNames = allGuys
         //if (b.name == "Glimmerwing" && a.name == "Earth") {
         //        console.log(pairArray, allGuyNames, allOdds, newGuys, newOdds, )
         //}
@@ -3228,7 +3245,7 @@ function pairTemplate(pairObj) {
         } else {
         htmlTemplate += `<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)</h5>`
   }
-  htmlTemplate += `<details class="otherpossibleowned hidden" data.breeds="[]" data.hybrids="[]" data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]"> <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
+  htmlTemplate += `<details class="otherpossibleowned hidden" data.allGuys="${JSON.stringify(pairObj.allGuys)}" data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]"> <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
   htmlTemplate += `</div></div>`
   return htmlTemplate;
 }
