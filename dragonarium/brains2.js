@@ -2367,7 +2367,7 @@ function highestNewOdds() {
           }*/
         //console.log(topRegPairs, topRiftPairs)
         let newguyhtml = `<div class="button" onclick="highestNewOdds()">Get Pairs With Best Odds for New Dragons</div>
-            <h3>Pairs with the Highest Odds for new dragons:</h3><div><img style="height:200px;" loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp"><details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Regular Breeding Cave Pairs</summary>`
+            <h3>Pairs with the Highest Odds for new dragons:</h3><div><img style="width:200px;" loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp"><details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Regular Breeding Cave Pairs</summary>`
         for (i=0;i<15;i++) {
                 let pair = allPairs[i]
                 newguyhtml += pairTemplate(pair)
