@@ -2519,7 +2519,7 @@ function updateTargetSearch() {
                         bDragons.push(socialtargetcard.dataset.dragonName)
                 }
          } else {
-                 bDragons.concat(haveDragonsToCheck)
+                 bDragons = bDragons.concat(haveDragonsToCheck)
          }
           for (const a of haveDragonsToCheck) {
                 //console.log('checking ', a, '; number ', haveDragonsToCheck.indexOf(a), 'of ', haveDragonsToCheck.length, ' (', bDragons.length, ' to check against)')
