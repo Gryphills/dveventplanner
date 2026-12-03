@@ -3015,6 +3015,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         let hybrids = []
         let breeds = []
         let allGuys = []
+        let allGuysObj = {
+               
+        }
         let newGuys = {}
         let newOdds = 0
         let breedsOdds = 0
@@ -3034,6 +3037,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                 }
                                 if (!a.incubation) {a.incubation = {reg: 0, fast: 0}}
                                 breedMinutes += (Number(a.incubation.reg) * getClone)
+                                allGuysObj[a.name] = {odds: getClone, incubation: Number(a.incubation[fastTime]) * getClone}
                                 /*if (a.rarity == "Hybrid") {
                                         hybrids.push(a.name)
                                 } else {
@@ -3044,20 +3048,23 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 }
                 if (b.name != a.name) {
                         allGuys.push(pairArray[1])
-                }
-                if (b.odds[parentClone]) {
-                        if (b.odds[parentClone][caveLocation]) {
-                                let getClone = Number(b.odds[parentClone][caveLocation])
-                                if (getClone != NaN) {
-                                        clonePercentage += getClone
+                } else {
+                        if (b.odds[parentClone]) {
+                                if (b.odds[parentClone][caveLocation]) {
+                                        let getClone = Number(b.odds[parentClone][caveLocation])
+                                        if (getClone != NaN) {
+                                                clonePercentage += getClone
+                                                
+                                        }
+                                        if (!b.incubation) {b.incubation = {reg: 0, fast: 0}}
+                                        breedMinutes += (Number(b.incubation[fastTime]) * getClone)
+                                        allGuysObj[b.name] = {odds: getClone, incubation: Number(b.incubation[fastTime]) * getClone}
+                                        /*if (b.rarity == "Hybrid") {
+                                                hybrids.push(b.name)
+                                        } else {
+                                                breeds.push(b.name)
+                                        }*/
                                 }
-                                if (!b.incubation) {b.incubation = {reg: 0, fast: 0}}
-                                breedMinutes += (Number(b.incubation.reg) * getClone)
-                                /*if (b.rarity == "Hybrid") {
-                                        hybrids.push(b.name)
-                                } else {
-                                        breeds.push(b.name)
-                                }*/
                         }
                 }
                 riftassumed = false
@@ -3089,6 +3096,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                 if (!allGuys.includes(dragonName)) {
                                         allGuys.push(dragonName)
                                 }
+                                
                                 if (dragonData.rarity == "Hybrid") {
                                         //if (dragonName != a && dragonName != b) {
                                                 hybrids.push(dragonData)
@@ -3099,8 +3107,10 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                         }
                                 } else {
                                         //if (dragonName != a && dragonName != b) {
-                                                breeds.push(dragonData)
+                                        breeds.push(dragonData)
                                         //}
+                                        let thisGuyOdds = 0
+                                        
                                         if (dragonData.odds.base) {
                                                 if (Number(dragonData.odds.base) != NaN) {
                                                         
@@ -3109,15 +3119,30 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                                                 //if (dragonData.rarity == "Hybrid")
                                                                 newGuys[dragonName] = Number(dragonData.odds.base)
                                                                 breedsOdds += Number(dragonData.odds.base)
+                                                                thisGuyOdds += Number(dragonData.odds.base)
                                                         } else {
                                                            if (dragonData.odds.second) {
                                                                 breedsOdds += Number(dragonData.odds.second)
+                                                                   thisGuyOdds += Number(dragonData.odds.second)
                                                            } else {
                                                                 breedsOdds += Number(dragonData.odds.base)
+                                                                   thisGuyOdds += Number(dragonData.odds.base)
                                                            }
                                                         }
                                                 }
                                         }
+                                        if (!allGuysObj[dragonName]) {
+                                                let thisGuyData = {
+                                                        incubation :  Number(dragonData.incubation[fastTime]),
+                                                        odds: thisGuyOdds,
+                                                        isNew: allNewArray.includes(dragonName)
+                                                }
+                                                allGuysObj[dragonName] = thisGuyData
+                                        } else {
+                                                allGuysObj[dragonName].odds += thisGuyOdds
+                                                allGuysObj[dragonName].isNew = allNewArray.includes(dragonName)
+                                        }
+                                        
                                 }
                         }
                 }
@@ -3151,21 +3176,25 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         }
         //for (
         let allNewArray = Object.keys(newGuys).concat(newHybrids)
-        let allGuysObj = {
-               
-        }
+        
         //let allGuyNames = {huh: 'what'}
         //let allOdds = 0
 
         for (const hybridd of hybrids) {
                 if (!hybridd.incubation) {hybridd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(hybridd.incubation[fastTime]) * hybridOdds
-                let thisGuyData = {
-                        incubation: Number(hybridd.incubation[fastTime]),
-                        odds: hybridOdds,
-                        isNew: allNewArray.includes(hybridd.name)
+                if (!allGuysObj[hybridd.name]) {
+                        let thisGuyData = {
+                                incubation: Number(hybridd.incubation[fastTime]),
+                                odds: hybridOdds,
+                                isNew: allNewArray.includes(hybridd.name)
+                        }
+                        allGuysObj[hybridd.name] = thisGuyData
+                } else {
+                        allGuysObj[hybridd.name].incubation = Number(hybridd.incubation[fastTime]);
+                        allGuysObj[hybridd.name].odds += hybridOdds
+                        allGuysObj[hybridd.name].isNew = allNewArray.includes(hybridd.name)
                 }
-                allGuysObj[hybridd.name] = thisGuyData
                 //allGuyNames[hybridd.name] = hybridOdds
                 //allOdds += hybridOdds
         }
