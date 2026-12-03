@@ -2038,32 +2038,32 @@ function updatePossibleTargets() {
                                 }
                         }
                   }
-                  else {
-                            for (const req of dragonReqs) {
-                                    if (!playerHasElements.normal.includes(req) && elementChart.basics.includes(req)) {
-                                            
-                                            child.classList.add('impossible')
-                                            impossible = true
-                                    }
-                                    if (req != "R Rift" && elementChart.basics.includes(req) && !playerHasElements.rift.includes(req)) {
-                                        child.classList.add('noriftallowed')
-                                    }
-                                    //if (safety > 0) {
-                                    //        console.log(`is ${req} an element or a dragon?`)
-                                    //        safety -= 1;
-                                    //}
-                              if (allDragonNames.includes(req)) {
-                                if (dragonarium[req].status != 'have') {
-                                  child.classList.add('impossible')
-                                  impossible = true
-                                }
-                                if (dragonarium[req].rifted == "0" || dragonarium[req].rifted == 0 ) {
-                                        child.classList.add('noriftallowed')
-                                }
-                              }
+                  
+                    for (const req of dragonReqs) {
+                            if (!playerHasElements.normal.includes(req) && elementChart.basics.includes(req)) {
+                                    
+                                    child.classList.add('impossible')
+                                    impossible = true
                             }
+                            if (req != "R Rift" && elementChart.basics.includes(req) && !playerHasElements.rift.includes(req)) {
+                                child.classList.add('noriftallowed')
+                            }
+                            //if (safety > 0) {
+                            //        console.log(`is ${req} an element or a dragon?`)
+                            //        safety -= 1;
+                            //}
+                      if (allDragonNames.includes(req)) {
+                        if (dragonarium[req].status != 'have') {
+                          child.classList.add('impossible')
+                          impossible = true
+                        }
+                        if (dragonarium[req].rifted == "0" || dragonarium[req].rifted == 0 ) {
+                                child.classList.add('noriftallowed')
+                        }
+                      }
+                    }
                   }
-          }
+          
   
     if (impossible) {
       document.getElementById(dragonName).classList.add('impossible')
