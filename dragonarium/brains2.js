@@ -2119,8 +2119,14 @@ function updatePossibleTargets() {
 
 function showTargetsWith(el, keyword) {  
    let cards 
+   let caveid = 'reg'
    if (el.closest('.tab').id == "multiparents") {
+        caveid = document.querySelector('.caveselected').dataset.caveid
         cards = document.querySelector('#multiparents').querySelectorAll(`.${keyword}`)
+           if (keyword == "owned" && caveid == "rift") {
+                keyword = 'riftowned'
+                
+           }
    } else {
         cards = el.closest('.tab').querySelectorAll(`.${keyword}`)
    }
@@ -2140,6 +2146,7 @@ function showTargetsWith(el, keyword) {
    }
    let key = {
         owned: 'hideOwned',
+        riftowned: 'hideOwned',
         perm: 'showPerm',
         shadow: 'hideShadowCards',
         avail: 'showLimitedAvail',
@@ -2174,10 +2181,10 @@ function setBreedingCave(buttonEl) {
                 radioo.classList.remove('caveselected')
         }
         buttonEl.classList.add('caveselected')
-        for (const child of Array.from(document.querySelectorAll('.targets-selected'))) {
+        for (const child of Array.from(document.querySelector('.targets-selected').children)) {
                 child.click()
         }
-        updatePossibleTargets()
+        
         
         
         
@@ -2207,6 +2214,18 @@ function setBreedingCave(buttonEl) {
                 document.getElementById('targetcards').classList.add('socialcaveselected')
                 document.getElementById('socialstuff').classList.remove('hidden')
                 document.getElementById('currentcavetitle').textContent = "Social Coop Breeding Cave/Island"
+                for (const riftexclusive of Array.from(targetCardDiv.querySelectorAll('.Rift'))) {
+                        riftexclusive.classList.add('riftexclusion')
+                }
+                for (const norifttargetcard of Array.from(targetCardDiv.querySelectorAll('.filternorift'))) {
+                        norifttargetcard.classList.remove('filternorift')
+                }
+                if (Number(savedSettings.multiparents.hideOwned) == 0) {
+                        for (const ownedcard of Array.from(targetCardDiv.querySelectorAll('.owned'))) {
+                                ownedcard.classList.remove('filterriftowned')
+                                ownedcard.classList.add('filterowned')
+                        }
+                }
         } else {
                 document.getElementById('targetcards').classList.remove('socialcaveselected')
                 document.getElementById('socialstuff').classList.add('hidden')
@@ -2271,7 +2290,7 @@ function updateTargetCard(dragonName, statusId, statusNum) {
           }
           if (dragonarium[dragonName].status == 'have') {
             targetCard.classList.add('owned')
-            if (Number(targetCardDiv.querySelector('.showOwnedButton ').dataset.toggle) == 1) {
+            if (Number(targetCardDiv.querySelector('.showOwnedButton ').dataset.toggle) == 0) {
                  targetCard.classList.add('filterowned')
             }
             targetCard.classList.remove('want')
