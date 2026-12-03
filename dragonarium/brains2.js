@@ -3135,12 +3135,12 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                                 let thisGuyData = {
                                                         incubation :  Number(dragonData.incubation[fastTime]),
                                                         odds: thisGuyOdds,
-                                                        isNew: allNewArray.includes(dragonName)
+                                                        isNew: dragonarium[dragonName].status != 'have'
                                                 }
                                                 allGuysObj[dragonName] = thisGuyData
                                         } else {
                                                 allGuysObj[dragonName].odds += thisGuyOdds
-                                                allGuysObj[dragonName].isNew = allNewArray.includes(dragonName)
+                                                allGuysObj[dragonName].isNew = dragonarium[dragonName].status != 'have'
                                         }
                                         
                                 }
