@@ -1202,7 +1202,12 @@ body {
 
 .bestodds {
   border: 4px solid #442a5f;
-  box-shadow: inset 0px 0px 20px #442a5f;
+  box-shadow: inset 0px 0px 50px #442a5f;
+}
+
+.highestodds {
+   border: 4px solid #442a5f;
+   box-shadow: inset 0px 0px 50px #442a5f;
 }
 
 .goodOdds {
@@ -1215,6 +1220,8 @@ body {
     text-decoration: underline;
   }
 }
+
+
 
 .goodOdds::before {
   width: 150%;
