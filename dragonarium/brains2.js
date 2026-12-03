@@ -2817,7 +2817,7 @@ function updateTargetSearch() {
                                 }*/
                                // if (!pairObj.targetsMetWithOdds) { pairObj.targetsMetWithOdds = {} }
                                 //pairObj.targetsMetWithOdds[metTarget] = targetsOdds
-                                console.log(pairObj)
+                                //console.log(pairObj)
                                 if (pairObj.allGuys[metTarget].odds) {
                                         oddsOfCool += pairObj.allGuys[metTarget].odds
                                 } else {
