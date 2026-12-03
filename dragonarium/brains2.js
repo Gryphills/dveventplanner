@@ -2129,9 +2129,11 @@ function setBreedingCave(buttonEl) {
                 radioo.classList.remove('caveselected')
         }
         buttonEl.classList.add('caveselected')
-        for (const child of Array.from(document.querySelector('.targets-selected')) {
+        for (const child of Array.from(document.querySelector('.targets-selected'))) {
                 child.click()
         }
+        updatePossibleTargets()
+        
         
         
         let targetCardDiv = document.querySelector('.targetdragons')
