@@ -1294,6 +1294,9 @@ body {
   .targetcard.specialsocial {
     display: block !important;
   }
+  .targetcard.filtersearch {
+    display: none !important;
+  }
   
 }
 
