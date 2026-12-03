@@ -2320,7 +2320,8 @@ function targetSelect(element) {
                 document.querySelector('#socialtargetsavail').querySelector('.' + dragonName.replaceAll(' ', '')).click()
         }
   }
-  updateTargetSearch()
+  //updateTargetSearch()
+  updatePossibleTargets()
 }
 
 
@@ -3395,7 +3396,7 @@ function pairTemplate(pairObj) {
         } else {
         htmlTemplate += `<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)</h5>`
   }
-  htmlTemplate += `<details class="otherpossibleowned hidden" data.allGuys="${JSON.stringify(pairObj.allGuys)}" data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]"> <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
+  htmlTemplate += `<details class="otherpossibleowned hidden" data.all-guys="${JSON.stringify(pairObj.allGuys)}" data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]"> <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
   htmlTemplate += `</div></div>`
   return htmlTemplate;
 }
@@ -3403,30 +3404,32 @@ function pairTemplate(pairObj) {
 function getAllOtherResults(detailsbox) {
         if (detailsbox.childElementCount < 3) {
                 let htmlStuff = ``
-                /*for (const breed of JSON.parse(detailsbox.dataset.breeds)) {
-                        let imgsrc = allDragonImgs[breed].Adult
+                let allGuys = JSON.parse(detailsbox.dataset.allGuys)
+                for (const guy of Object.keys(allGuys)) {
+                        let dragonName = guy.charAt(0).toUpperCase() + guy.substring(1)
+                        let imgsrc = allDragonImgs[dragonName].Adult
                           if (!imgsrc) {
-                                imgsrc = allDragonImgs[breed][Object.keys(allDragonImgs[breed])[0]]
+                                imgsrc = allDragonImgs[dragonName][Object.keys(allDragonImgs[dragonName])[0]]
                           }
-                          htmlTemplate += `<div class="otherpossibleguy"><img src="${imgsrc}" loading="lazy">`
-                          let dragData = allDragonData[breed]
-                        if (JSON.parse(detailsbox.dataset.parents).includes(breed)) {
-                                let cloneOdds
-                                let cave = document.getElementById('multiparents').querySelector('.caveselected').dataset.caveid
-                                if (JSON.parse(detailsbox.dataset.parents)[0] != JSON.parse(detailsbox.dataset.parents)[1]) {
-                                        cloneOdds = dragData.odds.singleclone[cave]
-                                } else {
-                                        cloneOdds = dragData.odds.doubleclone[cave]
-                                }
+                          htmlStuff += `<div class="otherpossibleguy"><img src="${imgsrc}" loading="lazy">`
+                          //let dragData = allDragonData[breed]
+                        //if (JSON.parse(detailsbox.dataset.parents).includes(breed)) {
+                                //let cloneOdds
+                                //let cave = document.getElementById('multiparents').querySelector('.caveselected').dataset.caveid
+                               // if (JSON.parse(detailsbox.dataset.parents)[0] != JSON.parse(detailsbox.dataset.parents)[1]) {
+                                //        cloneOdds = dragData.odds.singleclone[cave]
+                                //} else {
+                                       // cloneOdds = dragData.odds.doubleclone[cave]
+                                //}
                                 
-                                htmlTemplate +=`<h5 style="margin-bottom: 0px;">${breed}</h5> <h5 style="margin-top:0px;">(${Math.round((Number(dragData.odds.base) * Number(detailsbox.dataset.multiplierOdds) + cloneOdds)*10000) /100}%)</h5></div>`
-                        } else {
-                                htmlTemplate +=`<h5 style="margin-bottom: 0px;">${breed}</h5> <h5 style="margin-top:0px;">(${Math.round(Number(dragData.odds.base) * Number(detailsbox.dataset.multiplierOdds)*10000) /100}%)</h5></div>`
-                        }
-                }*/
+                                //htmlTemplate +=`<h5 style="margin-bottom: 0px;">${breed}</h5> <h5 style="margin-top:0px;">(${Math.round((Number(dragData.odds.base) * Number(detailsbox.dataset.multiplierOdds) + cloneOdds)*10000) /100}%)</h5></div>`
+                        //} else {
+                                htmlStuff +=`<h5 style="margin-bottom: 0px;">${dragonName}</h5> <h5 style="margin-top:0px;">(${Math.round(Number(allGuys[dragName].odds)*10000) /100}%)</h5></div>`
+                       // }
+                }
                 
-                //let div = detailsbox.querySelector('.otherpossibleownedholder')
-                //div.innerHTML = htmlStuff
+                let div = detailsbox.querySelector('.otherpossibleownedholder')
+                div.innerHTML = htmlStuff
                 //let objPairStuff = getOutputsAndOdds(JSON.parse(detailsbox.dataset.parents), JSON.parse(detailsbox.dataset.comboOutput), objPairStuff, cave)
         }
 }
