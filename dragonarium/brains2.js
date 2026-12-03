@@ -2899,7 +2899,7 @@ function updateTargetSearch() {
                 for (const pair of validPairs) {
                         
                         let neededPair = 0
-                        if (pair.highestOdds) {
+                        if (pair.highestOdds || pair.topTargetOdds || pair.bestTargetCount) {
                                 neededPair = 5
                         }
                         if (!pair.specialPair) {
