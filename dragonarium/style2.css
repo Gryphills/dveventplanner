@@ -1235,10 +1235,6 @@ body {
 .availability::before {
   content: "⧗";
 }
-.specialsocial {
-  
-  display:block !important;
-}
 .specialsocial.selected {
   display:none !important;
 }
@@ -1298,6 +1294,7 @@ body {
   .targetcard.specialsocial {
     display: block !important;
   }
+  
 }
 
 
