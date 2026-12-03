@@ -2003,7 +2003,7 @@ function updatePossibleTargets() {
   let possibleTargets = document.querySelector('#targetcards').children;
   //let safety = 30
   let socialSelected = []
-        let isSocial = false
+  let isSocial = false
   if (document.querySelector('.caveselected').dataset.caveid == 'social') {
           isSocial = true
         for (const selsocial of Array.from(document.querySelectorAll('.socialselected'))) {
@@ -2026,7 +2026,6 @@ function updatePossibleTargets() {
     
     let dragonReqs = allDragonData[dragonName].combo.requirements;
           if (dragonReqs) {
-
                   if (isSocial) {
                           if (allDragonNames.includes(dragonReqs[0])) {
                                   if (allDragonNames.includes(dragonReqs[1])) {
@@ -2035,6 +2034,7 @@ function updatePossibleTargets() {
                                         } else if (socialSelected.includes(dragonReqs[1]) && dragonarium[dragonReqs[0]].status == 'have') {
                                                child.classList.add('specialsocial')
                                         }
+                                        continue;
                                   } //else {
                                       //  if (socialSelected.includes(dragonReqs[0]) || dragonarium[dragonReqs[0].status == 'have') {
                                      //           child.classList.add('specialsocial')
@@ -2044,39 +2044,69 @@ function updatePossibleTargets() {
                         
                   }
                 if (allDragonData[dragonName].limited == 'Y') {
-                        if (socialSelected.includes(dragonName)) {
+                        if (socialSelected.includes(dragonName) || dragonarium[dragonName].status == 'have') {
                                 child.classList.add('specialsocial')
                         } else {
                              child.classList.add('unavailtarget')
                         }
-                        
                 } else {
-                    for (const req of dragonReqs) {
-                            if (!playerHasElements.normal.includes(req) && elementChart.basics.includes(req)) {
-                                    child.classList.add('impossible')
-                                    impossible = true
-                            }
-                            if (req != "R Rift" && elementChart.basics.includes(req) && !playerHasElements.rift.includes(req)) {
-                                child.classList.add('noriftallowed')
-                            }
-                            //if (safety > 0) {
-                            //        console.log(`is ${req} an element or a dragon?`)
-                            //        safety -= 1;
-                            //}
-                      if (allDragonNames.includes(req)) {
-                        if (dragonarium[req].status != 'have' ) {
-                          child.classList.add('impossible')
-                          impossible = true
-                                if (socialSelected.includes(req)) {
-                                        child.classList.add('specialsocial')
+                        
+                        if (!isSocial) {
+                            for (const req of dragonReqs) {
+                                    if (!playerHasElements.normal.includes(req) && elementChart.basics.includes(req)) {
+                                            child.classList.add('impossible')
+                                            impossible = true
+                                    }
+                                    if (req != "R Rift" && elementChart.basics.includes(req) && !playerHasElements.rift.includes(req)) {
+                                        child.classList.add('noriftallowed')
+                                    }
+                                    //if (safety > 0) {
+                                    //        console.log(`is ${req} an element or a dragon?`)
+                                    //        safety -= 1;
+                                    //}
+                                if (allDragonNames.includes(req)) {
+                                if (dragonarium[req].status != 'have' ) {
+                                  child.classList.add('impossible')
+                                  impossible = true
+                                        if (socialSelected.includes(req)) {
+                                                child.classList.add('specialsocial')
+                                        }
                                 }
-                        }
-                        if (dragonarium[req].rifted == "0" || dragonarium[req].rifted == 0 ) {
-                                child.classList.add('noriftallowed')
+                                if (dragonarium[req].rifted == "0" || dragonarium[req].rifted == 0 ) {
+                                        child.classList.add('noriftallowed')
+                                }
+                              }
+                            }
+                      } else {
+                                let nosocial = true
+                        for (const socialDragon of socialSelected) {
+                                let socialEls = [].concat(allDragonData[socialDragon].elements).concat(playerHasElements.normal)
+                                let meetsSocial = true
+                                for (const req of dragonReqs) {
+                                        if (req == 'R Rift') {
+                                                meetsSocial = false
+                                                break;
+                                        }
+                                    if (!socialEls.includes(req) && elementChart.basics.includes(req)) {
+                                            child.classList.add('impossible')
+                                            meetsSocial = false
+                                            break;
+                                    }
+                                    if (allDragonNames.includes(req)) {
+                                        if (dragonarium[req].status != 'have') {
+                                          child.classList.add('impossible')
+                                                if (!socialSelected.includes(req)) {
+                                                        meetsSocial = false
+                                                }
+                                        }
+                                    }
+                            }
+                            if (meetsSocial) {
+                                   child.classList.add('specialsocial')
+                            }
                         }
                       }
-                    }
-                  }
+                }
           }
           
   
