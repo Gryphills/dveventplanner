@@ -3519,7 +3519,7 @@ function pairTemplate(pairObj) {
                                   }
                           }
                   }
-                  htmlTemplate +=`<h5 style="margin-bottom: 0px;">${newGuy}</h5> <h5 style="margin-top:0px;">(${Math.round(pairObj.newGuys[newGuy]*10000)/100}%)</h5></div>`
+                  htmlTemplate +=`<a href="#${newGuy.replaceAll(' ', '')}"><h5 style="margin-bottom: 0px;">${newGuy}</h5></a> <h5 style="margin-top:0px;">(${Math.round(pairObj.newGuys[newGuy]*10000)/100}%)</h5></div>`
                 
           }
           htmlTemplate += `</div>`
@@ -3533,7 +3533,7 @@ function pairTemplate(pairObj) {
 }
 
 function getAllOtherResults(detailsbox) {
-        if (detailsbox.childElementCount < 3) {
+        if (detailsbox.children[1].childElementCount < 3) {
                 let htmlStuff = ``
                 let allGuys = JSON.parse(detailsbox.dataset.allGuys)
                 let sortedGuys = []
@@ -3563,7 +3563,7 @@ function getAllOtherResults(detailsbox) {
                                 
                                 //htmlTemplate +=`<h5 style="margin-bottom: 0px;">${breed}</h5> <h5 style="margin-top:0px;">(${Math.round((Number(dragData.odds.base) * Number(detailsbox.dataset.multiplierOdds) + cloneOdds)*10000) /100}%)</h5></div>`
                         //} else {
-                                htmlStuff +=`<h5 style="margin-bottom: 0px;">${dragonName}</h5> <h5 style="margin-top:0px;font-weight:normal;">(${Math.round(Number(allGuys[dragonName].odds)*10000) /100}%)</h5></div>`
+                                htmlStuff +=` <a href="#${dragonName.replaceAll(' ', '')}"><h5 style="margin-bottom: 0px;">${dragonName}</h5> </a> <h5 style="margin-top:0px;font-weight:normal;">(${Math.round(Number(allGuys[dragonName].odds)*10000) /100}%)</h5></div>`
                        // }
                 }
                 
