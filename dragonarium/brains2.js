@@ -2421,6 +2421,9 @@ function highestNewOdds() {
           for (const a of haveDragonsToCheck) {
                 let bcheck = 0
                 for (const b of bDragons) {
+                        if (a == b) {
+                          continue;
+                        }
                         bcheck += 1
                         let pairingOutput = allDragonData[a].elements.concat(allDragonData[b].elements)
                         pairingOutput.push(a)
