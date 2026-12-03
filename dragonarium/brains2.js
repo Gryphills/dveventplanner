@@ -2229,7 +2229,7 @@ function setBreedingCave(buttonEl) {
 
 function updateTargetCard(dragonName, statusId, statusNum) {
   let targetCardDiv = document.querySelector('.targetdragons')
-  let targetCard = targetCardDiv.querySelector(`.${dragonName}`)
+  let targetCard = targetCardDiv.querySelector(`.${dragonName.replaceAll(' ', '')}`)
   if (!targetCard) {
         //console.log(`cant find ${dragonName} in `, targetCardDiv)
           return
