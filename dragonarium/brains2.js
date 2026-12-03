@@ -2764,6 +2764,8 @@ function updateTargetSearch() {
           //console.log('done sorting? ', validPairs)
           let highestnewoddsseen = 0
           let highestnewoddspair = 'n/a'
+          let bestTargetPair = 'n/a'
+          let bestTargetCountNum = 0
           if (validPairs.length > 0) {
                   console.log(validPairs.length, ' valid pairs found - time to score')
                   let scoredPairs = []
@@ -2831,6 +2833,10 @@ function updateTargetSearch() {
                                 highestnewoddspair = pairObj
                                 //console.log('found higher new odds! ', highestnewoddspair, ':', highestnewoddsseen)
                         }
+                        if (pairObj.targetsMet.length > Number(bestTargetCountNum)) {
+                                bestTargetCountNum = pairObj.targetsMet.length
+                                bestTargetPair = pairObj
+                        }
                         scoredPairs.push(pairObj)
                         //pairObj = applyWeighting(settingsWeights, pairObj, targets)
                         //console.log(pairObj)
@@ -2844,7 +2850,11 @@ function updateTargetSearch() {
                   console.log('highest new odds: ', highestnewoddspair, ':', highestnewoddsseen)
                   scoredPairs = scoredPairs.sort(sortingPairObj)
                   let highestIdx = scoredPairs.indexOf(highestnewoddspair)
+                  let targetcountidx = scoredPairs.indexOf(bestTargetPair)
+                  
                   scoredPairs[highestIdx].highestOdds = true;
+                  scoredPairs[0].topTargetOdds = true
+                  scoredPairs[targetcountidx].bestTargetCount= true;
                   //console.log('after sorting: ', sortedcheck)
                   validPairs = scoredPairs
                   
@@ -3426,18 +3436,31 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
 function pairTemplate(pairObj) {
  // console.log(pairObj) //WHY NO ODDS AAAAA    
   let htmlTemplate = `<div class="pairing `
-        if (pairObj.highestOdds || pairObj.bestOddsFor) {
+        if (pairObj.highestOdds || pairObj.bestOddsFor || pairObj.topTargetOdds || pairObj.bestTargetCount) {
                 if (pairObj.highestOdds) {
-                        if (pairObj.bestOddsFor) {
-                                 htmlTemplate += ` bestodds `
-                        }
-                        htmlTemplate += ` highestodds"><h3>*Highest New Dragon Odds!</h3>`
-                        if (pairObj.bestOddsFor) {
-                                 htmlTemplate += `<h3>*Best Odds for ${pairObj.bestOddsFor}!</h3>`
-                        }
+                         htmlTemplate += ` highestodds `
                 }
                 if (pairObj.bestOddsFor) {
-                        htmlTemplate += ` bestodds"><h3>*Best Odds for ${pairObj.bestOddsFor}!</h3>`
+                         htmlTemplate += ` bestodds `
+                }
+                if (pairObj.topTargetOdds) {
+                         htmlTemplate += ` toptargets `
+                }
+                if (pairObj.bestTargetCount) {
+                         htmlTemplate += ` bestTargetCount `
+                }
+                htmlTemplate += `">`
+                if (pairObj.highestOdds) {
+                         htmlTemplate += ` <h3>*Highest New Dragon Odds!</h3>`
+                }
+                if (pairObj.bestOddsFor) {
+                         htmlTemplate += `<h3>*Best Odds for ${pairObj.bestOddsFor}!</h3>`
+                }
+                if (pairObj.topTargetOdds) {
+                         htmlTemplate += `<h3>*Best Odds for getting any Target!</h3>`
+                }
+                if (pairObj.bestTargetCount) {
+                         htmlTemplate += `<h3>*Highest number of targets hit per pair (but not necessarily best odds)</h3>`
                 }
         } else {
                 htmlTemplate += `">`
