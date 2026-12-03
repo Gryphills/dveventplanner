@@ -2685,7 +2685,13 @@ function updateTargetSearch() {
                         for (const guy of targets) {
                                 let validPair = checkTargetReq(guy, sorted, pairingOutput)
                                 if (!validPair && sorted.includes(guy)) {
-                                        validPair = true
+                                        if (a != b) {
+                                                if (Number(allDragonData[guy].odds.singleclone[caveId]) != 0) {
+                                                        validPair = true
+                                                }
+                                        } else if (Number(allDragonData[guy].odds.doubleclone[caveId]) != 0) {
+                                                        validPair = true
+                                        }
                                 }
                                 if (validPair) {
                                         if (guysWithTwoSpecialGuys.includes(guy)) {
