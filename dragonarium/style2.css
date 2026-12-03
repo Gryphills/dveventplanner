@@ -1295,7 +1295,7 @@ body {
   .targetcard {
     display: none !important;
   }
-  .targetcard.socialspecial {
+  .targetcard.specialsocial {
     display: block !important;
   }
 }
