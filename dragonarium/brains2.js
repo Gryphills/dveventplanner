@@ -2762,12 +2762,12 @@ function updateTargetSearch() {
                 }
           }
           //console.log('done sorting? ', validPairs)
-        
+          let highestnewoddsseen = 0
+          let highestnewoddspair = 'n/a'
           if (validPairs.length > 0) {
                   console.log(validPairs.length, ' valid pairs found - time to score')
                   let scoredPairs = []
-                  let highestnewoddsseen = 0
-                  let highestnewoddspair = 'n/a'
+                  
                   for (const pair of validPairs) {
                           let pairObj = pair
                           if (!pairObj.multiplierOdds) {
@@ -2824,12 +2824,13 @@ function updateTargetSearch() {
                                         console.log('no odds for ', metTarget, '!!! was this a mistake?')
                                 }
                         }
+                        
+                        pairObj.oddsOfCool = oddsOfCool
                         if (Number(pairObj.newOdds) > Number(highestnewoddsseen)) {
                                 highestnewoddsseen = Number(pairObj.newOdds)
-                                highestnewoddspair = [pairObj.parentLeft, pairObj.parentRight].sort()
-                                console.log('found higher new odds! ', highestnewoddspair, ':', highestnewoddsseen)
+                                highestnewoddspair = pairObj
+                                //console.log('found higher new odds! ', highestnewoddspair, ':', highestnewoddsseen)
                         }
-                        pairObj.oddsOfCool = oddsOfCool
                         scoredPairs.push(pairObj)
                         //pairObj = applyWeighting(settingsWeights, pairObj, targets)
                         //console.log(pairObj)
@@ -2842,8 +2843,11 @@ function updateTargetSearch() {
                   }
                   console.log('highest new odds: ', highestnewoddspair, ':', highestnewoddsseen)
                   scoredPairs = scoredPairs.sort(sortingPairObj)
+                  let highestIdx = scoredPairs.indexOf(highestnewoddspair)
+                  scoredPairs[highestIdx].highestOdds = true;
                   //console.log('after sorting: ', sortedcheck)
                   validPairs = scoredPairs
+                  
           } //else {console.log('no valid pairs? tf?')}
         
         
@@ -2885,6 +2889,9 @@ function updateTargetSearch() {
                 for (const pair of validPairs) {
                         
                         let neededPair = 0
+                        if (pair.highestOdds) {
+                                neededPair = 5
+                        }
                         if (!pair.specialPair) {
                                 if (pair.bestOddsFor) {
                                         neededPair = 5
@@ -3419,8 +3426,19 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
 function pairTemplate(pairObj) {
  // console.log(pairObj) //WHY NO ODDS AAAAA    
   let htmlTemplate = `<div class="pairing `
-        if (pairObj.bestOddsFor) {
-                htmlTemplate += ` bestodds"><h3>*Best Odds for ${pairObj.bestOddsFor}!</h3>`
+        if (pairObj.highestOdds || pairObj.bestOddsFor) {
+                if (pairObj.highestOdds) {
+                        if (pairObj.bestOddsFor) {
+                                 htmlTemplate += ` bestodds `
+                        }
+                        htmlTemplate += ` highestodds"><h3>*Highest New Dragon Odds!</h3>`
+                        if (pairObj.bestOddsFor) {
+                                 htmlTemplate += `<h3>*Best Odds for ${pairObj.bestOddsFor}!</h3>`
+                        }
+                }
+                if (pairObj.bestOddsFor) {
+                        htmlTemplate += ` bestodds"><h3>*Best Odds for ${pairObj.bestOddsFor}!</h3>`
+                }
         } else {
                 htmlTemplate += `">`
         }
