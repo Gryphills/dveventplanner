@@ -838,12 +838,7 @@ body {
 .filtersearch {
   display:none !important;
 }
-.filterperm {
-  display:none !important;
-}
-.filterowned {
-  display:none !important;
-}
+
 .filterriftowned {
   display:none !important;
 }
@@ -1299,11 +1294,16 @@ body {
     box-shadow: inset 0 0 40px white;
   }
   .targetcard.specialsocial.selected {
+    display:none !important;
+  }
+}
+
+.filterperm {
   display:none !important;
 }
+.filterowned {
+  display:none !important;
 }
-
-
 
  /*.targetcard.socialsearch {
  width: auto;
