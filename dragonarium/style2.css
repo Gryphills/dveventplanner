@@ -831,39 +831,7 @@ body {
   }
 }
 
-.filterevolve {
-  display:none !important;
-}
 
-.filtersearch {
-  display:none !important;
-}
-
-.filterriftowned {
-  display:none !important;
-}
-.filterunavail {
-  display:none !important;
-}
-.unavailtarget {
-  display:none !important;
-}
-.filtershadow {
-  display:none !important;
-}
-.filteravail {
-  display:none !important;
-}
-.filtertwospecialguys {
-  display:none !important;
-}
-.riftexclusion {
-  display:none !important;
-}
-
-.filternorift{
-  display:none !important;
-}
 /*.filters-active {
   .dragonCard {
     display:none;
@@ -1282,10 +1250,10 @@ body {
 
 .targetcards.socialcaveselected {
   .targetcard {
-    display: none !important;
+    display: none;
   }
   .targetcard.specialsocial {
-    display: block !important;
+    display: flex;
   }
   .targetcard.filtersearch {
     display: none !important;
@@ -1308,6 +1276,39 @@ body {
   display:none !important;
 }
 .filterowned {
+  display:none !important;
+}
+.filterevolve {
+  display:none !important;
+}
+
+.filtersearch {
+  display:none !important;
+}
+
+.filterriftowned {
+  display:none !important;
+}
+.filterunavail {
+  display:none !important;
+}
+.unavailtarget {
+  display:none !important;
+}
+.filtershadow {
+  display:none !important;
+}
+.filteravail {
+  display:none !important;
+}
+.filtertwospecialguys {
+  display:none !important;
+}
+.riftexclusion {
+  display:none !important;
+}
+
+.filternorift{
   display:none !important;
 }
 
