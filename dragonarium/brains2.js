@@ -2023,9 +2023,7 @@ function updatePossibleTargets() {
         child.classList.remove('want')
         child.classList.add('owned')
     }
-    if (allDragonData[dragonName].limited == 'Y') {
-        child.classList.add('unavailtarget')
-    }
+    
     let dragonReqs = allDragonData[dragonName].combo.requirements;
           if (dragonReqs) {
 
@@ -2045,14 +2043,18 @@ function updatePossibleTargets() {
                           }
                         
                   }
-                  
+                if (allDragonData[dragonName].limited == 'Y') {
+                        if (socialSelected.includes(dragonName)) {
+                                child.classList.add('specialsocial')
+                        } else {
+                             child.classList.add('unavailtarget')
+                        }
+                        
+                } else {
                     for (const req of dragonReqs) {
                             if (!playerHasElements.normal.includes(req) && elementChart.basics.includes(req)) {
-                                    
                                     child.classList.add('impossible')
                                     impossible = true
-                            } else {
-                                    child.classList.add('specialsocial')
                             }
                             if (req != "R Rift" && elementChart.basics.includes(req) && !playerHasElements.rift.includes(req)) {
                                 child.classList.add('noriftallowed')
