@@ -2320,7 +2320,7 @@ function targetSelect(element) {
                 document.querySelector('#socialtargetsavail').querySelector('.' + dragonName.replaceAll(' ', '')).click()
         }
   }
-  //updateTargetSearch()
+  updateTargetSearch()
 }
 
 
