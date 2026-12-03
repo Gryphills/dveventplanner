@@ -3459,7 +3459,7 @@ function pairTemplate(pairObj) {
         } else {
         htmlTemplate += `<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)</h5>`
   }
-  htmlTemplate += `<details class="otherpossibleowned hidden" data-all-guys=\'${JSON.stringify(pairObj.allGuys)}\'>` //data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]">
+  htmlTemplate += `<details class="otherpossibleowned hidden" onclick="getAllOtherResults(this)" data-all-guys=\'${JSON.stringify(pairObj.allGuys)}\'>` //data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]">
  htmlTemplate += ` <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
   htmlTemplate += `</div></div>`
   return htmlTemplate;
@@ -3488,7 +3488,7 @@ function getAllOtherResults(detailsbox) {
                                 
                                 //htmlTemplate +=`<h5 style="margin-bottom: 0px;">${breed}</h5> <h5 style="margin-top:0px;">(${Math.round((Number(dragData.odds.base) * Number(detailsbox.dataset.multiplierOdds) + cloneOdds)*10000) /100}%)</h5></div>`
                         //} else {
-                                htmlStuff +=`<h5 style="margin-bottom: 0px;">${dragonName}</h5> <h5 style="margin-top:0px;">(${Math.round(Number(allGuys[dragName].odds)*10000) /100}%)</h5></div>`
+                                htmlStuff +=`<h5 style="margin-bottom: 0px;">${dragonName}</h5> <h5 style="margin-top:0px;">(${Math.round(Number(allGuys[dragonName].odds)*10000) /100}%)</h5></div>`
                        // }
                 }
                 
