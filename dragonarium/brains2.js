@@ -2786,6 +2786,7 @@ function updateTargetSearch() {
                                 }*/
                                // if (!pairObj.targetsMetWithOdds) { pairObj.targetsMetWithOdds = {} }
                                 //pairObj.targetsMetWithOdds[metTarget] = targetsOdds
+                                console.log(pairObj)
                                 oddsOfCool += pairObj.allGuys[metTarget].odds
                         }
                         pairObj.oddsOfCool = oddsOfCool
