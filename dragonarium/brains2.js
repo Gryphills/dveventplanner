@@ -2753,7 +2753,7 @@ function updateTargetSearch() {
                         pair.score = ((outputEls.length * 2) + pair.targetsMet.length) / 3*/
                         let oddsOfCool = 0;
                         for (const metTarget of pairObj.targetsMet) {
-                                let targetData = allDragonData[metTarget]
+                                /*let targetData = allDragonData[metTarget]
                                 let targetsOdds = 0
                                 let clonestatus = ''
 
@@ -2783,9 +2783,10 @@ function updateTargetSearch() {
                                 } else {
                                         targetsOdds += Number(pairObj.hybridOdds)
                                         oddsOfCool += targetsOdds
-                                }
-                                if (!pairObj.targetsMetWithOdds) { pairObj.targetsMetWithOdds = {} }
-                                pairObj.targetsMetWithOdds[metTarget] = targetsOdds
+                                }*/
+                               // if (!pairObj.targetsMetWithOdds) { pairObj.targetsMetWithOdds = {} }
+                                //pairObj.targetsMetWithOdds[metTarget] = targetsOdds
+                                oddsOfCool += pairObj.allGuys[metTarget].odds
                         }
                         pairObj.oddsOfCool = oddsOfCool
                         scoredPairs.push(pairObj)
@@ -2814,7 +2815,6 @@ function updateTargetSearch() {
                 let innerHtmlStuff = ''
                 let top4 = 4
                 for (const targett of Object.keys(bestTargetOdds)){
-                        
                         if (bestTargetOdds[targett].soloNum) {
                                 if (validPairs.includes(bestTargetOdds[targett].pairObjs[0])) {
                                         //console.log('found pair, altering!')
@@ -3429,7 +3429,8 @@ function pairTemplate(pairObj) {
         } else {
         htmlTemplate += `<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)</h5>`
   }
-  htmlTemplate += `<details class="otherpossibleowned hidden" data.all-guys='${JSON.stringify(pairObj.allGuys)}' data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]"> <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
+  htmlTemplate += `<details class="otherpossibleowned hidden" data.all-guys=\'${JSON.stringify(pairObj.allGuys)}\'>` //data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]">
+ htmlTemplate += ` <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
   htmlTemplate += `</div></div>`
   return htmlTemplate;
 }
