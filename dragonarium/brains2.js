@@ -3071,7 +3071,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                 }
                                 if (!a.incubation) {a.incubation = {reg: 0, fast: 0}}
                                 breedMinutes += (Number(a.incubation.reg) * getClone)
-                                allGuysObj[a.name] = {odds: getClone, incubation: Number(a.incubation[fastTime]) * getClone}
+                                allGuysObj[a.name] = {clone: getClone, incubation: Number(a.incubation[fastTime]) * getClone}
                                 /*if (a.rarity == "Hybrid") {
                                         hybrids.push(a.name)
                                 } else {
@@ -3092,7 +3092,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                         }
                                         if (!b.incubation) {b.incubation = {reg: 0, fast: 0}}
                                         breedMinutes += (Number(b.incubation[fastTime]) * getClone)
-                                        allGuysObj[b.name] = {odds: getClone, incubation: Number(b.incubation[fastTime]) * getClone}
+                                        allGuysObj[b.name] = {clone: getClone, incubation: Number(b.incubation[fastTime]) * getClone}
                                         /*if (b.rarity == "Hybrid") {
                                                 hybrids.push(b.name)
                                         } else {
@@ -3168,12 +3168,12 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                                         if (!allGuysObj[dragonName]) {
                                                 let thisGuyData = {
                                                         incubation :  Number(dragonData.incubation[fastTime]),
-                                                        odds: thisGuyOdds,
+                                                        baseodds: thisGuyOdds,
                                                         isNew: dragonarium[dragonName].status != 'have'
                                                 }
                                                 allGuysObj[dragonName] = thisGuyData
                                         } else {
-                                                allGuysObj[dragonName].odds += thisGuyOdds
+                                                allGuysObj[dragonName].baseodds = thisGuyOdds
                                                 allGuysObj[dragonName].isNew = dragonarium[dragonName].status != 'have'
                                         }
                                         
@@ -3208,6 +3208,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 newGuys[guyy] = guyOdds
                 newOdds += guyOdds
         }
+        for (const guyy of allGuys) {
+                
+        }
         //for (
         let allNewArray = Object.keys(newGuys).concat(newHybrids)
         
@@ -3226,7 +3229,10 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                         allGuysObj[hybridd.name] = thisGuyData
                 } else {
                         allGuysObj[hybridd.name].incubation = Number(hybridd.incubation[fastTime]);
-                        allGuysObj[hybridd.name].odds += hybridOdds
+                        allGuysObj[hybridd.name].odds = hybridOdds
+                        if (allGuysObj[hybridd.name].clone) {
+                                allGuysObj[hybridd.name].odds += allGuysObj[hybridd.name].clone
+                        }
                         allGuysObj[hybridd.name].isNew = allNewArray.includes(hybridd.name)
                 }
                 if (Number(dragonarium[hybridd.name].rifted == 0)) {
@@ -3238,7 +3244,20 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         for (const breeddd of breeds) {
                 if (!breeddd.incubation) {breeddd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(breeddd.incubation[fastTime]) * multiplierOdds
-                
+                /*if (!allGuysObj[dragonName]) {
+                        let thisGuyData = {
+                                incubation :  Number(dragonData.incubation[fastTime]),
+                                odds: allDragonData[,
+                                isNew: dragonarium[dragonName].status != 'have'
+                        }
+                        allGuysObj[dragonName] = thisGuyData
+                } else {*/
+                allGuysObj[breeddd.name].odds = Number(allGuysObj[breeddd.name].baseodds) * multiplierOdds
+                if (allGuysObj[breeddd.name].clone) {
+                        Number(allGuysObj[hybridd.name].odds) += Number(allGuysObj[breeddd.name].clone)
+                }
+                allGuysObj[breeddd.name].isNew = dragonarium[breeddd.name].status != 'have'
+                //}
                 //allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
                 //allOdds += Number(breeddd.odds.base) * multiplierOdds
         }
