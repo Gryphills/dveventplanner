@@ -2766,6 +2766,8 @@ function updateTargetSearch() {
           if (validPairs.length > 0) {
                   console.log(validPairs.length, ' valid pairs found - time to score')
                   let scoredPairs = []
+                  let highestnewoddsseen = 0
+                  let highestnewoddspair = 'n/a'
                   for (const pair of validPairs) {
                           let pairObj = pair
                           if (!pairObj.multiplierOdds) {
@@ -2822,6 +2824,11 @@ function updateTargetSearch() {
                                         console.log('no odds for ', metTarget, '!!! was this a mistake?')
                                 }
                         }
+                        if (Number(pairObj.newOdds) > Number(highestnewoddsseen)) {
+                                highestnewoddsseen = Number(pairObj.newOdds)
+                                highestnewoddspair = [pairObj.parentLeft, pairObj.parentRight].sort()
+                                console.log('found higher new odds! ', highestnewoddspair, ':', highestnewoddsseen)
+                        }
                         pairObj.oddsOfCool = oddsOfCool
                         scoredPairs.push(pairObj)
                         //pairObj = applyWeighting(settingsWeights, pairObj, targets)
@@ -2833,6 +2840,7 @@ function updateTargetSearch() {
                         //scoredPairs = sortPairIntoArray(pairObj, scoredPairs, "oddsOfCool")
                         
                   }
+                  console.log('highest new odds: ', highestnewoddspair, ':', highestnewoddsseen)
                   scoredPairs = scoredPairs.sort(sortingPairObj)
                   //console.log('after sorting: ', sortedcheck)
                   validPairs = scoredPairs
@@ -2992,7 +3000,6 @@ function sortingPairObj(a, b) {
                 }
                 return b.targetsMet.length - a.targetsMet.length
         }
-        
 }
 
 function sortAlphabetically(a, b) {
