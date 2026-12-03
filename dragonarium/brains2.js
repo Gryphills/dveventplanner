@@ -3208,15 +3208,18 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 newGuys[guyy] = guyOdds
                 newOdds += guyOdds
         }
-        for (const guyy of allGuys) {
-                
-        }
+        /*for (const guyy of allGuys) {
+                if (guyy.baseodds != NaN) {
+                        let guyOdds = newGuys[guyy] * multiplierOdds
+                }
+        }*/
         //for (
         let allNewArray = Object.keys(newGuys).concat(newHybrids)
         
         //let allGuyNames = {huh: 'what'}
         //let allOdds = 0
 
+        let newOddsNew = 0
         for (const hybridd of hybrids) {
                 if (!hybridd.incubation) {hybridd.incubation = {reg: 0, fast: 0}}
                 breedMinutes += Number(hybridd.incubation[fastTime]) * hybridOdds
@@ -3235,6 +3238,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                         }
                         allGuysObj[hybridd.name].isNew = allNewArray.includes(hybridd.name)
                 }
+                if (dragonarium[hybridd.name].status != 'have') {
+                        newOddsNew += hybridOdds;
+                }
                 if (Number(dragonarium[hybridd.name].rifted == 0)) {
                         
                 }
@@ -3252,11 +3258,16 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                         }
                         allGuysObj[dragonName] = thisGuyData
                 } else {*/
-                allGuysObj[breeddd.name].odds = Number(allGuysObj[breeddd.name].baseodds) * multiplierOdds
+                let thisGuysOdds = 0
+                thisGuysOdds += Number(allGuysObj[breeddd.name].baseodds) * Number(multiplierOdds)
                 if (allGuysObj[breeddd.name].clone) {
-                        allGuysObj[breeddd.name].odds += Number(allGuysObj[breeddd.name].clone)
+                        thisGuysOdds += Number(allGuysObj[breeddd.name].clone)
                 }
+                allGuysObj[breeddd.name].odds = thisGuysOdds
                 allGuysObj[breeddd.name].isNew = dragonarium[breeddd.name].status != 'have'
+                if (dragonarium[breeddd.name].status != 'have') {
+                        newOddsNew += thisGuysOdds;
+                }
                 //}
                 //allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
                 //allOdds += Number(breeddd.odds.base) * multiplierOdds
@@ -3286,12 +3297,12 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         let breedAverage = breedMinutes / (hybrids.length + breeds.length + 2) //100
         //console.log(breedAverage)
         
-        
+        console.log('newoddsold: ', newOdds, '; newoddsnew: ', newOddsNew, '; ', newOdds = newOddsNew
         pairObj.hybridOdds = hybridOdds
         pairObj.multiplierOdds = multiplierOdds //(1 - Math.min((hybridOdds + Number(clonePercentage)), 0.99))/Number(totalCurrent)
         pairObj.breeds = breeds
         pairObj.hybrids = hybrids
-        pairObj.newOdds = newOdds
+        pairObj.newOdds = newOddsNew
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
         pairObj.allGuys = allGuysObj
