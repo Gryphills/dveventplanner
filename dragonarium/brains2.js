@@ -3377,7 +3377,7 @@ function pairTemplate(pairObj) {
             //    formatOdds = Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
             //}
             
-            formatOdds = Math.round(Number(pairObj.targetsMetWithOdds[validTarget])*100000) / 1000
+            formatOdds = Math.round(Number(pairObj.allGuys[validTarget].odds)*100000) / 1000
             if (formatOdds == 0) {
                 formatOdds = "??"
             }
