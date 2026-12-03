@@ -3254,7 +3254,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 } else {*/
                 allGuysObj[breeddd.name].odds = Number(allGuysObj[breeddd.name].baseodds) * multiplierOdds
                 if (allGuysObj[breeddd.name].clone) {
-                        Number(allGuysObj[hybridd.name].odds) += Number(allGuysObj[breeddd.name].clone)
+                        Number(allGuysObj[breeddd.name].odds) += Number(allGuysObj[breeddd.name].clone)
                 }
                 allGuysObj[breeddd.name].isNew = dragonarium[breeddd.name].status != 'have'
                 //}
