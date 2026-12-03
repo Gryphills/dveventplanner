@@ -2028,15 +2028,22 @@ function updatePossibleTargets() {
     }
     let dragonReqs = allDragonData[dragonName].combo.requirements;
           if (dragonReqs) {
-                  if (allDragonNames.includes(dragonReqs[0]) && allDragonNames.includes(dragonReqs[1])) {
-                          //is twospecialguys
-                        if (isSocial) {
-                                if (socialSelected.includes(dragonReqs[0]) && dragonarium[dragonReqs[1]].status == 'have') {
-                                       child.classList.add('specialsocial')
-                                } else if (socialSelected.includes(dragonReqs[1]) && dragonarium[dragonReqs[0]].status == 'have') {
-                                       child.classList.add('specialsocial')
-                                }
-                        }
+
+                  if (isSocial) {
+                          if (allDragonNames.includes(dragonReqs[0])) {
+                                  if (allDragonNames.includes(dragonReqs[1])) {
+                                        if (socialSelected.includes(dragonReqs[0]) && dragonarium[dragonReqs[1]].status == 'have') {
+                                               child.classList.add('specialsocial')
+                                        } else if (socialSelected.includes(dragonReqs[1]) && dragonarium[dragonReqs[0]].status == 'have') {
+                                               child.classList.add('specialsocial')
+                                        }
+                                  } //else {
+                                      //  if (socialSelected.includes(dragonReqs[0]) || dragonarium[dragonReqs[0].status == 'have') {
+                                     //           child.classList.add('specialsocial')
+                                     //   }
+                                 // }
+                          }
+                        
                   }
                   
                     for (const req of dragonReqs) {
@@ -2044,6 +2051,8 @@ function updatePossibleTargets() {
                                     
                                     child.classList.add('impossible')
                                     impossible = true
+                            } else {
+                                    child.classList.add('specialsocial')
                             }
                             if (req != "R Rift" && elementChart.basics.includes(req) && !playerHasElements.rift.includes(req)) {
                                 child.classList.add('noriftallowed')
@@ -2053,9 +2062,12 @@ function updatePossibleTargets() {
                             //        safety -= 1;
                             //}
                       if (allDragonNames.includes(req)) {
-                        if (dragonarium[req].status != 'have') {
+                        if (dragonarium[req].status != 'have' ) {
                           child.classList.add('impossible')
                           impossible = true
+                                if (socialSelected.includes(req)) {
+                                        child.classList.add('specialsocial')
+                                }
                         }
                         if (dragonarium[req].rifted == "0" || dragonarium[req].rifted == 0 ) {
                                 child.classList.add('noriftallowed')
