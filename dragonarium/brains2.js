@@ -2077,6 +2077,7 @@ function updatePossibleTargets() {
                       }
                     }
                   }
+          }
           
   
     if (impossible) {
