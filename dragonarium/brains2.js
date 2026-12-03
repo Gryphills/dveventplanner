@@ -2496,12 +2496,16 @@ function highestNewOdds() {
             <h3>Pairs with the Highest Odds for new dragons:</h3><div><img style="width:200px;" loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp"><details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Regular Breeding Cave Pairs</summary>`
         for (i=0;i<15;i++) {
                 let pair = allPairs[i]
+                if (!pair) {break;}
                 newguyhtml += pairTemplate(pair)
         }
-        newguyhtml += `</details><img loading="lazy" style="height:200px;" src="https://i.postimg.cc/wv4kbsVW/Rift-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Rift Breeding Cave Pairs</summary>`
-        for (i=0;i<15;i++) {
-                let pair = riftPairs[i]
-                newguyhtml += pairTemplate(pair)
+        if (riftPairs.length > 0) {
+                newguyhtml += `</details><img loading="lazy" style="height:200px;" src="https://i.postimg.cc/wv4kbsVW/Rift-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Rift Breeding Cave Pairs</summary>`
+                for (i=0;i<15;i++) {
+                        let pair = riftPairs[i]
+                        if (!pair) {break;}
+                        newguyhtml += pairTemplate(pair)
+                }
         }
         newguyhtml += `</details></div>`
         document.getElementById('biggestnewguyodds').innerHTML = newguyhtml
