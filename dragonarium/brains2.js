@@ -3477,8 +3477,16 @@ function getAllOtherResults(detailsbox) {
         if (detailsbox.childElementCount < 3) {
                 let htmlStuff = ``
                 let allGuys = JSON.parse(detailsbox.dataset.allGuys)
+                let sortedGuys = []
                 for (const guy of Object.keys(allGuys)) {
                         let dragonName = guy.charAt(0).toUpperCase() + guy.substring(1)
+                        allGuys[guy].name = dragonName;
+                        sortedGuys.push(allGuys[guy])
+                }
+                sortedGuys.sort(sortbyJustOdds)
+                
+                for (const guy of sortedGuys) {
+                        let dragonName = guy.name
                         let imgsrc = allDragonImgs[dragonName].Adult
                           if (!imgsrc) {
                                 imgsrc = allDragonImgs[dragonName][Object.keys(allDragonImgs[dragonName])[0]]
@@ -3504,6 +3512,10 @@ function getAllOtherResults(detailsbox) {
                 div.innerHTML = htmlStuff
                 //let objPairStuff = getOutputsAndOdds(JSON.parse(detailsbox.dataset.parents), JSON.parse(detailsbox.dataset.comboOutput), objPairStuff, cave)
         }
+}
+
+function sortbyJustOdds(a, b) {
+        return Number(b.odds) - Number(a.odds)
 }
 
 function parentTemplate(parent) {
