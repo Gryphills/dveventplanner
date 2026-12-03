@@ -1290,6 +1290,18 @@ body {
     display: block !important;
   }
 }
+
+.targetcards.socialcaveselected {
+  .targetcard {
+    display: none !important;
+  }
+  .targetcard.socialspecial {
+    display: block !important;
+  }
+}
+
+
+
  /*.targetcard.socialsearch {
  width: auto;
   height: 75px;
