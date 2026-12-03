@@ -1296,6 +1296,12 @@ body {
   .targetcard.specialsocial.selected {
     display:none !important;
   }
+  .targetcard.filterowned {
+     display:none !important;
+  }
+  .targetcard.filterperm {
+     display:none !important;
+  }
 }
 
 .filterperm {
