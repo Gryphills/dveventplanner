@@ -3018,6 +3018,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         let allGuysObj = {
                
         }
+        let traitedOdds = 0
         let newGuys = {}
         let newOdds = 0
         let breedsOdds = 0
@@ -3194,6 +3195,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                         allGuysObj[hybridd.name].incubation = Number(hybridd.incubation[fastTime]);
                         allGuysObj[hybridd.name].odds += hybridOdds
                         allGuysObj[hybridd.name].isNew = allNewArray.includes(hybridd.name)
+                }
+                if (Number(dragonarium[hybridd.name].rifted == 0)) {
+                        
                 }
                 //allGuyNames[hybridd.name] = hybridOdds
                 //allOdds += hybridOdds
@@ -3459,7 +3463,7 @@ function pairTemplate(pairObj) {
         } else {
         htmlTemplate += `<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)</h5>`
   }
-  htmlTemplate += `<details class="otherpossibleowned hidden" onclick="getAllOtherResults(this)" data-all-guys=\'${JSON.stringify(pairObj.allGuys)}\'>` //data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]">
+  htmlTemplate += `<details class="otherpossibleowned " onclick="getAllOtherResults(this)" data-all-guys=\'${JSON.stringify(pairObj.allGuys)}\'>` //data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]">
  htmlTemplate += ` <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
   htmlTemplate += `</div></div>`
   return htmlTemplate;
@@ -3488,7 +3492,7 @@ function getAllOtherResults(detailsbox) {
                                 
                                 //htmlTemplate +=`<h5 style="margin-bottom: 0px;">${breed}</h5> <h5 style="margin-top:0px;">(${Math.round((Number(dragData.odds.base) * Number(detailsbox.dataset.multiplierOdds) + cloneOdds)*10000) /100}%)</h5></div>`
                         //} else {
-                                htmlStuff +=`<h5 style="margin-bottom: 0px;">${dragonName}</h5> <h5 style="margin-top:0px;">(${Math.round(Number(allGuys[dragonName].odds)*10000) /100}%)</h5></div>`
+                                htmlStuff +=`<h5 style="margin-bottom: 0px;">${dragonName}</h5> <h5 style="margin-top:0px;font-weight:normal;">(${Math.round(Number(allGuys[dragonName].odds)*10000) /100}%)</h5></div>`
                        // }
                 }
                 
