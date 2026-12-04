@@ -3089,12 +3089,13 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         //let breedcountforAverage = 0
         
         if (pairArray[0] != "justOutputs") {
-                allGuys.push(pairArray[0])
+                
                 if (a.odds[parentClone]) {
                         if (a.odds[parentClone][caveLocation]) {
                                 let getClone = Number(a.odds[parentClone][caveLocation])
                                 if (getClone != NaN) {
                                         clonePercentage += getClone
+                                        allGuys.push(pairArray[0])
                                 }
                                 if (!a.incubation) {a.incubation = {reg: 0, fast: 0}}
                                 breedMinutes += (Number(a.incubation.reg) * getClone)
@@ -3108,14 +3109,12 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                         }
                 }
                 if (b.name != a.name) {
-                        allGuys.push(pairArray[1])
-                } else {
                         if (b.odds[parentClone]) {
                                 if (b.odds[parentClone][caveLocation]) {
                                         let getClone = Number(b.odds[parentClone][caveLocation])
                                         if (getClone != NaN) {
                                                 clonePercentage += getClone
-                                                
+                                                allGuys.push(pairArray[1])
                                         }
                                         if (!b.incubation) {b.incubation = {reg: 0, fast: 0}}
                                         breedMinutes += (Number(b.incubation[fastTime]) * getClone)
