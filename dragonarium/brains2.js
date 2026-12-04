@@ -3457,7 +3457,7 @@ function pairTemplate(pairObj) {
 
                 htmlTemplate += `" style="padding-top: ${25*headerCount}px;">`        
 
-                htmlTemplate += ` <div class='titleheader' style="margin-top: -${(25*headerCount) - 6}px>`
+                htmlTemplate += ` <div class='titleheader' style="margin-top: -${(25*headerCount) - 6}px;">`
                 
                 if (pairObj.highestOdds) {
                          htmlTemplate += ` <h3 id="highestnewodds">*Highest New Dragon Odds!</h3>`
