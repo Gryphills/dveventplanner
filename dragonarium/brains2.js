@@ -3296,6 +3296,12 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 //allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
                 //allOdds += Number(breeddd.odds.base) * multiplierOdds
         }
+        if (!allGuysObj[a.name].odds) {
+                allGuysObj[a.name].odds = allGuysObj[a.name].clone
+        }
+        if (!allGuysObj[b.name].odds) {
+                allGuysObj[b.name].odds = allGuysObj[b.name].clone
+        }
         
         //if (!allGuyNames[a.name]) {
         //        allGuyNames[a.name] = 0
@@ -3524,7 +3530,7 @@ function pairTemplate(pairObj) {
                         additionalClasses += ' goodOdds '
                 }
             }
-            htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}"><a style="text-decoration: none;color: #442a5f;" href="${validTarget.replaceAll(' ', '')}"><h2>`
+            htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}"><a style="text-decoration: none;color: #442a5f;" href="#${validTarget.replaceAll(' ', '')}"><h2>`
                     if (allDragonData[validTarget].combo) {
                             if (allDragonData[validTarget].combo.special) {
                                   if (allDragonData[validTarget].combo.special.includes('align')) {
