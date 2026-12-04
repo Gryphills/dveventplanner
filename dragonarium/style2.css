@@ -908,6 +908,9 @@ body {
   .titleheader {
     position: absolute;
     margin-top: -17px;
+    h3 {
+      margin: 1px;
+    }
   }
 }
 .highestodds {
@@ -917,6 +920,9 @@ body {
   .titleheader {
     position: absolute;
     margin-top: -17px;
+    h3 {
+      margin: 1px;
+    }
   }
 }
 .bestTargetCount {
@@ -926,6 +932,9 @@ body {
   .titleheader {
     position: absolute;
     margin-top: -17px;
+    h3 {
+      margin: 1px;
+    }
   }
 }
 .toptargets {
@@ -935,6 +944,9 @@ body {
   .titleheader {
     position: absolute;
     margin-top: -17px;
+    h3 {
+      margin: 1px;
+    }
   }
 }
 
