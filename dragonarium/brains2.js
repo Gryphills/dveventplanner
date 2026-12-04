@@ -3296,11 +3296,15 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 //allGuyNames[breeddd.name] = Number(breeddd.odds.base) * multiplierOdds //TEST NEEDS TO COME BACK FOR SECONDS ALERT ALERT
                 //allOdds += Number(breeddd.odds.base) * multiplierOdds
         }
-        if (!allGuysObj[a.name].odds) {
-                allGuysObj[a.name].odds = allGuysObj[a.name].clone
+        if (allGuysObj[a.name]) {
+                if (!allGuysObj[a.name].odds) {
+                        allGuysObj[a.name].odds = allGuysObj[a.name].clone
+                }
         }
-        if (!allGuysObj[b.name].odds) {
-                allGuysObj[b.name].odds = allGuysObj[b.name].clone
+        if (allGuysObj[b.name]) {
+                if (!allGuysObj[b.name].odds) {
+                        allGuysObj[b.name].odds = allGuysObj[b.name].clone
+                }
         }
         
         //if (!allGuyNames[a.name]) {
