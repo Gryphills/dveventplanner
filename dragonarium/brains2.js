@@ -3300,12 +3300,12 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 if (!allGuysObj[a.name].odds) {
                         allGuysObj[a.name].odds = allGuysObj[a.name].clone
                 }
-        }
+        }else {console.log('no allguys ', a.name)
         if (allGuysObj[b.name]) {
                 if (!allGuysObj[b.name].odds) {
                         allGuysObj[b.name].odds = allGuysObj[b.name].clone
                 }
-        }
+        } else {console.log('no allguys ', b.name)
         
         //if (!allGuyNames[a.name]) {
         //        allGuyNames[a.name] = 0
