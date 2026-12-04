@@ -3327,7 +3327,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         let breedAverage = breedMinutes / (hybrids.length + breeds.length + 2) //100
         //console.log(breedAverage)
         
-        console.log('newoddsold: ', newOdds, '; newoddsnew: ', newOddsNew, '; ', newOdds == newOddsNew)
+        //console.log('newoddsold: ', newOdds, '; newoddsnew: ', newOddsNew, '; ', newOdds == newOddsNew)
         pairObj.hybridOdds = hybridOdds
         pairObj.multiplierOdds = multiplierOdds //(1 - Math.min((hybridOdds + Number(clonePercentage)), 0.99))/Number(totalCurrent)
         pairObj.breeds = breeds
