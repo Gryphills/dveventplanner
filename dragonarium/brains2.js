@@ -2819,14 +2819,15 @@ function updateTargetSearch() {
                                 }*/
                                // if (!pairObj.targetsMetWithOdds) { pairObj.targetsMetWithOdds = {} }
                                 //pairObj.targetsMetWithOdds[metTarget] = targetsOdds
-                                console.log(pairObj.allGuys, metTarget)
+                                
                                 if (pairObj.allGuys[metTarget]) {
+                                        //console.log(pairObj.allGuys[metTarget], metTarget)
                                         if (pairObj.allGuys[metTarget].odds) {
                                                 oddsOfCool += pairObj.allGuys[metTarget].odds
                                         } else {
                                                 console.log('no odds for ', metTarget, '!!! was this a mistake?')
                                         }
-                                } else {console.log('what do you MEAN theres no ', metTarget)}
+                                } else {console.log('what do you MEAN theres no ', metTarget, pairObj.parentRight, pairObj.parentLeft, pairObj.targetsMet)}
                         }
                         
                         pairObj.oddsOfCool = oddsOfCool
