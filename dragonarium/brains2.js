@@ -3449,7 +3449,7 @@ function pairTemplate(pairObj) {
                 if (pairObj.bestTargetCount) {
                          htmlTemplate += ` bestTargetCount `
                 }
-                htmlTemplate += `">`
+                htmlTemplate += `"> <div class='titleheader'>`
                 if (pairObj.highestOdds) {
                          htmlTemplate += ` <h3 id="highestnewodds">*Highest New Dragon Odds!</h3>`
                 }
@@ -3460,8 +3460,9 @@ function pairTemplate(pairObj) {
                          htmlTemplate += `<h3 id="besttargetodds">*Best Odds for Any Target!</h3>`
                 }
                 if (pairObj.bestTargetCount) {
-                         htmlTemplate += `<h3 id="highesttargetcount">*Highest Target Count per Pair <span style="font-style: italic;">(but not necessarily best odds)</span></h3>`
+                         htmlTemplate += `<h3 id="highesttargetcount">*Highest Target Count</h3>`
                 }
+                htmlTemplate += '</div>
         } else {
                 htmlTemplate += `">`
         }
