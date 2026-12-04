@@ -3462,7 +3462,7 @@ function pairTemplate(pairObj) {
                 if (pairObj.bestTargetCount) {
                          htmlTemplate += `<h3 id="highesttargetcount">*Highest Target Count</h3>`
                 }
-                htmlTemplate += '</div>
+                htmlTemplate += '</div>'
         } else {
                 htmlTemplate += `">`
         }
