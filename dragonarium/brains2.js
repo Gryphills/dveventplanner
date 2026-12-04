@@ -3514,11 +3514,13 @@ function pairTemplate(pairObj) {
             //} else if (targetData.odds.base) {
             //    formatOdds = Number(targetData.odds.base) * Number(pairObj.multiplierOdds)
             //}
-            
-            formatOdds = Math.round(Number(pairObj.allGuys[validTarget].odds)*100000) / 1000
-            if (formatOdds == 0) {
+            if (!pairObj.allGuys[validTarget]) {console.log("AAAA wtf", validTarget)} else {
+                    formatOdds = Math.round(Number(pairObj.allGuys[validTarget].odds)*100000) / 1000
+            }
+            if (formatOdds == 0 || !formatOdds) {
                 formatOdds = "??"
             }
+                    
             let additionalClasses = ''
             //console.log(targetData.odds, pairObj)
             if (allDragonData[validTarget].conditions != "") {
