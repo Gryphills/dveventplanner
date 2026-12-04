@@ -3437,27 +3437,37 @@ function pairTemplate(pairObj) {
  // console.log(pairObj) //WHY NO ODDS AAAAA    
   let htmlTemplate = `<div class="pairing `
         if (pairObj.highestOdds || pairObj.bestOddsFor || pairObj.topTargetOdds || pairObj.bestTargetCount) {
+                let headerCount =  0
                 if (pairObj.highestOdds) {
                          htmlTemplate += ` highestodds `
+                         headerCount += 1
                 }
                 if (pairObj.bestOddsFor) {
                          htmlTemplate += ` bestodds `
+                         headerCount += 1
                 }
                 if (pairObj.topTargetOdds) {
                          htmlTemplate += ` toptargets `
+                         headerCount += 1
                 }
                 if (pairObj.bestTargetCount) {
                          htmlTemplate += ` bestTargetCount `
+                         headerCount += 1
                 }
-                htmlTemplate += `"> <div class='titleheader'>`
+
+                htmlTemplate += `" style="padding-top: ${25*headerCount}px;">`        
+
+                htmlTemplate += ` <div class='titleheader' style="margin-top: -${(25*headerCount) - 6}px>`
+                
                 if (pairObj.highestOdds) {
                          htmlTemplate += ` <h3 id="highestnewodds">*Highest New Dragon Odds!</h3>`
+                        
                 }
                 if (pairObj.bestOddsFor) {
                          htmlTemplate += `<h3 >*Best Odds for ${pairObj.bestOddsFor}!</h3>`
                 }
                 if (pairObj.topTargetOdds) {
-                         htmlTemplate += `<h3 id="besttargetodds">*Best Odds for Any Target!</h3>`
+                         htmlTemplate += `<h2 id="besttargetodds">*Best Odds for Any Target!</h2>`
                 }
                 if (pairObj.bestTargetCount) {
                          htmlTemplate += `<h3 id="highesttargetcount">*Highest Target Count</h3>`
@@ -3514,7 +3524,7 @@ function pairTemplate(pairObj) {
                         additionalClasses += ' goodOdds '
                 }
             }
-            htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}"><h2>`
+            htmlTemplate += `<div class="possibletarget ${additionalClasses}"><img loading="lazy" src="${allDragonImgs[validTarget].Adult}"><a style="text-decoration: none;color: #442a5f;" href="${validTarget.replaceAll(' ', '')}"><h2>`
                     if (allDragonData[validTarget].combo) {
                             if (allDragonData[validTarget].combo.special) {
                                   if (allDragonData[validTarget].combo.special.includes('align')) {
@@ -3532,7 +3542,7 @@ function pairTemplate(pairObj) {
                                   }
                             }
                     }
-            htmlTemplate += `${validTarget}</h2><p class="oddsnumber">(${formatOdds}%)</p></div>`
+            htmlTemplate += `${validTarget}</h2></a><p class="oddsnumber">(${formatOdds}%)</p></div>`
           }
           
           htmlTemplate += `</div> <h4>Odds for any Target:</h4><p>${oddsOfCool}%</p>`
@@ -3568,7 +3578,7 @@ function pairTemplate(pairObj) {
                                   }
                           }
                   }
-                  htmlTemplate +=`<a href="#${newGuy.replaceAll(' ', '')}"><h5 style="margin-bottom: 0px;">${newGuy}</h5></a> <h5 style="margin-top:0px;">(${Math.round(pairObj.newGuys[newGuy]*10000)/100}%)</h5></div>`
+                  htmlTemplate +=`<a style="text-decoration: none;color: #442a5f;" href="#${newGuy.replaceAll(' ', '')}"><h5 style="color: #442a5f; margin-bottom: 0px;">${newGuy}</h5></a> <h5 style="margin-top:0px;">(${Math.round(pairObj.newGuys[newGuy]*10000)/100}%)</h5></div>`
                 
           }
           htmlTemplate += `</div>`
@@ -3612,7 +3622,7 @@ function getAllOtherResults(detailsbox) {
                                 
                                 //htmlTemplate +=`<h5 style="margin-bottom: 0px;">${breed}</h5> <h5 style="margin-top:0px;">(${Math.round((Number(dragData.odds.base) * Number(detailsbox.dataset.multiplierOdds) + cloneOdds)*10000) /100}%)</h5></div>`
                         //} else {
-                                htmlStuff +=` <a href="#${dragonName.replaceAll(' ', '')}"><h5 style="margin-bottom: 0px;">${dragonName}</h5> </a> <h5 style="margin-top:0px;font-weight:normal;">(${Math.round(Number(allGuys[dragonName].odds)*10000) /100}%)</h5></div>`
+                                htmlStuff +=` <a style="text-decoration: none;color: #442a5f;" href="#${dragonName.replaceAll(' ', '')}"><h5 style="margin-bottom: 0px;">${dragonName}</h5> </a> <h5 style="margin-top:0px;font-weight:normal;">(${Math.round(Number(allGuys[dragonName].odds)*10000) /100}%)</h5></div>`
                        // }
                 }
                 
