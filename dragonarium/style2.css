@@ -1362,6 +1362,15 @@ body {
 .deco {
   width: 200px;
   position: relative;
+  .minibutton {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+  }
+  .eventprice {
+    margin-bottom: 12px;
+    margin-top: 6px;
+  }
   h4 {
     margin: 6px;
   }
@@ -1382,13 +1391,20 @@ body {
     cursor: pointer;
     margin: 1px;
     border-radius: 6px;
-    width: fit-content;
     display: inline-block;
+    align-self: end;
+    margin-bottom: 4px;
+    height: fit-content;
+    min-width: 8%;
   }
   input {
     background-color: #cac5f0;
     border: 2px solid #442a5f;
     color: #442a5f;
+    width: 55%;
+    padding: 6px;
+    border-radius: 6px;
+    margin: 4px;
   }
 }
 
