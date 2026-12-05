@@ -4099,9 +4099,9 @@ function eventMarketItemTemplate(data) {
         console.log(data)
         let decoHtml = `<div class="item deco"> 
         <div class="minibuttons"> 
-                <div class="minibutton">Want</div>
-                <div class="minibutton">Maybe</div>
-                <div class="minibutton">Shadow</div>
+                <div class="minibutton">!</div>
+                <div class="minibutton">?</div>
+                <div class="minibutton">X</div>
         </div>
         <div class="itemimage">  
            <img src="${data.img}"> 
@@ -4110,11 +4110,11 @@ function eventMarketItemTemplate(data) {
         if (data["size"]) {
                 decoHtml += `<p>${data.size}</p>`
         }
-        if (!data.limited) {
+        if (!data.isLimited) {
                 decoHtml += `PERMANENT<br>
                   (Regular price: <span class="${data.permCurrency}currency">${data.permPrice}</span>)<br>`
         }
-        decoHtml += `<div class="eventprice">${data.eventPrice}</div>`
+        decoHtml += `<div class="eventprice"><p>${data.eventPrice}</p></div>`
         if (data.dragonCap) {
                  decoHtml += `<div>Dragon Capacity: ${data.dragonCap}<br>
                          Coin Capacity: <span class="coinscurrency">${data.dcCap}</span></div>`
