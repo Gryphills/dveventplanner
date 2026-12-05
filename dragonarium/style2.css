@@ -1361,10 +1361,17 @@ body {
 
 .deco {
   width: 200px;
+  h4 {
+    margin: 6px;
+  }
   .itemimage {
+    padding: 4px;
     max-width: 125px;
     max-height: 100px;
   }
+}
+.eventpurchasenumber  {
+  display:flex;
 }
 
  /*.targetcard.socialsearch {
