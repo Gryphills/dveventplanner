@@ -4097,28 +4097,20 @@ function eventMarketItemTemplate(data) {
         }
         decoHtml += `<br>
         <div class="eventpurchasenumber plannercount">
-                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${price})">-</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.price})">-</div>
                 <label>Spending Planner: 
                         <input type="number" class="plannercount" min=0 value=0>
                 </label>
-                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${price})">+</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.price})">+</div>
         </div>
         <div class="eventpurchasenumber purchasedcount">
-                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${price})">-</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.price})">-</div>
                 <label>Purchased: 
                         <input type="number" class="purchasedcount" min=0 value=0>
                 </label>
-                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${price})">+</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.price})">+</div>
         </div>
-        <div class="gettooltip">
-                <label>Current Event Currency:
-                        <input id="currentEventCurrency" type="number" min=0 value=0>
-                </label>
-                <div class="tooltip">
-                        Enter what you currently have, so you can use this tool to plan your purchases! <br>
-                        If you have already purchased any of the items, use the buttons beside them to move their count to "purchased"
-                </div>
-        </div>`
+        `
         decoHtml += `</div>`
         return decoHtml;
 }
