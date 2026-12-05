@@ -4086,7 +4086,7 @@ function eventMarketItemTemplate(data) {
         if (data.size) {
                 decoHtml += `<p>${data.size}</p>`
         }
-        if (!limited) {
+        if (!data.limited) {
                 decoHtml += `PERMANENT<br>
                   (Regular price: <span class="${data.permCurrency}currency">${data.permPrice}</span>)<br>`
         }
