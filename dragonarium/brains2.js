@@ -3473,15 +3473,14 @@ function pairTemplate(pairObj) {
                 
                 if (pairObj.highestOdds) {
                          htmlTemplate += ` <h3 id="highestnewodds">*Highest New Dragon Odds!</h3>`
-                        
                 }
                 if (pairObj.bestOddsFor) {
-                         htmlTemplate += `<h3 >*Best Odds for ${pairObj.bestOddsFor}!</h3>`
+                         htmlTemplate += `<h3>*Best Odds for ${pairObj.bestOddsFor}!</h3>`
                 }
-                if (pairObj.topTargetOdds) {
-                         htmlTemplate += `<h2 id="besttargetodds">*Best Odds for Any Target!</h2>`
-                }
-                if (pairObj.bestTargetCount) {
+                //if (pairObj.topTargetOdds) {
+                //         htmlTemplate += `<h2 id="besttargetodds">*Best Odds for Any Target!</h2>`
+                //}
+                if (pairObj.bestTargetCount && pairObj.targetsMet > 1) {
                          htmlTemplate += `<h3 id="highesttargetcount">*Highest Target Count</h3>`
                 }
                 htmlTemplate += '</div>'
