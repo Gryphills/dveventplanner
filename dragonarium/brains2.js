@@ -4002,7 +4002,7 @@ function getSettings() {
                 }
         }
         dragonarium.savedSettings = retrievedSettings;
-        if (!dragonarium.runicCaves) {
+        if (dragonarium.runicCaves) {
                 for (const guy of dragonarium.runicCaves) {
                         document.getElementById(guy).querySelector('.runicbutton').click()
                 }
