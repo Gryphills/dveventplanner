@@ -2521,7 +2521,7 @@ function highestNewOdds(caveId = 'n/a') {
           let safety = 50
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
-          runicPairs.sort(sortingNewOdds)
+          runicPairs.sort(sortingRunicOdds)
           /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
           let iterate = 1
@@ -3087,14 +3087,13 @@ function sortAlphabetically(a, b) {
 }
 
 function sortingNewOdds(a, b) {
-        if (a.runicOdds) {
-                return b.runicOdds - a.runicOdds
-        }
         //if  (b.newOdds - a.newOdds != 0) {
         return b.newOdds - a.newOdds
         //}
 }
-
+function sortingRunicOdds(a, b) {
+                return b.runicOdds - a.runicOdds
+}
 
 /*//@DEPRECATE
 function sortPairIntoArray(pairObj, array, property) {
