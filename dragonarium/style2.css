@@ -1359,6 +1359,14 @@ body {
   display:none !important;
 }
 
+.deco {
+  width: 200px;
+  .itemimage {
+    max-width: 125px;
+    max-height: 100px;
+  }
+}
+
  /*.targetcard.socialsearch {
  width: auto;
   height: 75px;
