@@ -2144,9 +2144,17 @@ function showTargetsWith(el, keyword) {
    if (el.closest('.tab').id == "multiparents") {
         caveid = document.querySelector('.caveselected').dataset.caveid
         cards = document.querySelector('#multiparents').querySelectorAll(`.${keyword}`)
-           if (keyword == "owned" && caveid == "rift") {
-                keyword = 'riftowned'
-                
+           if (keyword == "owned") {
+                   if (caveid == "rift") {
+                        keyword = 'riftowned'
+                        for (const card of Array.from(cards)) {
+                                card.classList.remove(`filterowned`)
+                        }
+                   } else {
+                           for (const card of Array.from(cards)) {
+                                card.classList.remove(`filterriftowned`)
+                        }
+                   }
            }
    } else {
         cards = el.closest('.tab').querySelectorAll(`.${keyword}`)
