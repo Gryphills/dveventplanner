@@ -954,7 +954,7 @@ function buildDragonCard(name, data) {
             if (data.rarity == "Gemstone") {
                 cardhtml +=`<div class='leftmini'> <img loading="lazy" src='https://i.postimg.cc/jd5nqSb4/Gem-template.webp'> <div class="tooltip">Earns Gems</div></div>`
             }
-     cardhtml +=`<div class="leftmini hidden desat" onclick="runiccave(this)"><img loading="lazy" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp" width="50px"><div class="tooltip">Acquired in Runic Breeding Cave</div></div> `       
+     cardhtml +=`<div class="leftmini runicbutton desat" onclick="runiccave(this)"><img loading="lazy" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp" width="50px"><div class="tooltip">Acquired in Runic Breeding Cave</div></div> `       
     cardhtml +=`</div>`
     
     cardhtml +=`<h2 class="itemname">${name} Dragon</h2>`
@@ -1124,7 +1124,7 @@ function buildDragonCard(name, data) {
 
 
 function runiccave(element) {
-        let dragonName = element.closest('.dragoncard').id
+        let dragonName = element.closest('.dragonCard').id
         if (element.classList.contains('desat')) {
                 element.classList.remove('desat')
                 if (!dragonarium.runicCaves) {dragonarium.runicCaves = []}
@@ -3973,6 +3973,11 @@ function getSettings() {
                 }
         }
         dragonarium.savedSettings = retrievedSettings;
+        if (!dragonarium.runicCaves) {
+                for (const guy of dragonarium.runicCaves) {
+                        document.getElementById(guy).querySelector('.runicbutton').click()
+                }
+        }
 }
 
 function calculateParentsPressed() {
