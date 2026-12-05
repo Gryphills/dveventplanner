@@ -954,7 +954,7 @@ function buildDragonCard(name, data) {
             if (data.rarity == "Gemstone") {
                 cardhtml +=`<div class='leftmini'> <img loading="lazy" src='https://i.postimg.cc/jd5nqSb4/Gem-template.webp'> <div class="tooltip">Earns Gems</div></div>`
             }
-     cardhtml +=`<div class="leftmini hidden" onclick="runiccave(this)"><img loading="lazy" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp" width="50px"></div> `       
+     cardhtml +=`<div class="leftmini hidden desat" onclick="runiccave(this)"><img loading="lazy" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp" width="50px"><div class="tooltip">Acquired in Runic Breeding Cave</div></div> `       
     cardhtml +=`</div>`
     
     cardhtml +=`<h2 class="itemname">${name} Dragon</h2>`
@@ -1120,6 +1120,25 @@ function buildDragonCard(name, data) {
     //console.log(cardhtml, cardDiv, cardEl)
     return cardEl;
 
+}
+
+
+function runiccave(element) {
+        let dragonName = element.closest('.dragoncard').id
+        if (element.classList.contains('desat')) {
+                element.classList.remove('desat')
+                if (!dragonarium.runicCaves) {dragonarium.runicCaves = []}
+                if (!dragonarium.runicCaves.includes(dragonName)) {
+                        dragonarium.runicCaves.push(dragonName)
+                }
+        } else {
+                element.classList.add('desat')
+                if (!dragonarium.runicCaves) {dragonarium.runicCaves = []}
+                if (dragonarium.runicCaves.includes(dragonName)) {
+                        dragonarium.runicCaves.slice(dragonarium.runicCaves.indexOf(dragonName), 1)
+                }
+        }
+        saveData()
 }
 
 function seeOtherPossible(htmEl, elementAdded) {
