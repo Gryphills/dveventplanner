@@ -2540,14 +2540,14 @@ function highestNewOdds(caveId = 'n/a') {
           }*/
         //console.log(topRegPairs, topRiftPairs)
         let newguyhtml = `<div class="button" onclick="highestNewOdds()">Get Pairs With Best Odds for New Dragons</div>
-            <h3>Pairs with the Highest Odds for new dragons:</h3><div><img style="width:100px;" loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp"><details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Regular Breeding Cave Pairs</summary>`
+            <h3>Pairs with the Highest Odds for new dragons:</h3><div><details style="width:100%;"><summary class="regcave" style="font-weight:bold;font-size:larger;"> Regular Breeding Cave Pairs:</summary>`
         for (i=0;i<15;i++) {
                 let pair = allPairs[i]
                 if (!pair) {break;}
                 newguyhtml += pairTemplate(pair)
         }
         if (riftPairs.length > 0) {
-                newguyhtml += `</details><img loading="lazy" style="height:100px;" src="https://i.postimg.cc/wv4kbsVW/Rift-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Rift Breeding Cave Pairs</summary>`
+                newguyhtml += `</details> <details style="width:100%;"><summary class="riftcave" style="font-weight:bold;font-size:larger;"> Rift Breeding Cave Pairs:</summary>`
                 for (i=0;i<15;i++) {
                         let pair = riftPairs[i]
                         if (!pair) {break;}
@@ -2555,7 +2555,7 @@ function highestNewOdds(caveId = 'n/a') {
                 }
         }
         if (runicPairs.length > 0) {
-                newguyhtml += `</details><img loading="lazy" style="height:100px;" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Runic Breeding Cave Pairs</summary>`
+                newguyhtml += `</details> <details style="width:100%;"><summary class="runiccave" style="font-weight:bold;font-size:larger;"> Runic Breeding Cave Pairs:</summary>`
                 for (i=0;i<7;i++) {
                         let pair = runicPairs[i]
                         if (!pair) {break;}
