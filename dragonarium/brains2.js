@@ -2150,6 +2150,7 @@ function showTargetsWith(el, keyword) {
                         for (const card of Array.from(cards)) {
                                 card.classList.remove(`filterowned`)
                         }
+                        cards = document.querySelector('#multiparents').querySelectorAll(`.riftowned`)
                    } else {
                            for (const card of Array.from(cards)) {
                                 card.classList.remove(`filterriftowned`)
