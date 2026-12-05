@@ -1361,6 +1361,7 @@ body {
 
 .deco {
   width: 200px;
+  position: relative;
   h4 {
     margin: 6px;
   }
