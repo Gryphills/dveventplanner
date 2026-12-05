@@ -236,27 +236,30 @@ Download DragonVale:
         </div>
       <div class="tab" id="eventsTab" style="display:none;">
         <h2>Event Planning:</h2>
-        <div class='button' style="width: fit-content;" onclick="loadEventMarket('branchesofvaledrasil')">chrismars</div>
-        <div class="gettooltip">
+        <div class='button' style="width: fit-content;" onclick="fetchEventMarket('branchesofvaledrasil')">chrismars</div>
+        <div style="display:flex; flex-wrap: wrap;">
+          <div id='eventrecapcard'>
+            
+          </div>
+          <div id="purchaseplans">
+        </div>
+        <div class="eventcurrencyinput">
                 <label>Current Event Currency:
                         <input id="currentEventCurrency" type="number" min=0 value=0>
-                </label>
-                <div class="tooltip">
+                </label> <br>
+                <div>
                         Enter what you currently have, so you can use this tool to plan your purchases! <br>
                         If you have already purchased any of the items, use the buttons beside them to move their count to "purchased"
                 </div>
         </div>
-        <div id='eventrecapcard'></div>
+        
         <div id='eventdataholder'></div>
         
       </div>
     </div>
   </div>
 
-  <div style='display:hidden' id="chrismarsdata">
 
-    
-  </div>
 
     <div style="display:none; width: 25%; text-align: left; margin: 10px;">
         <div style="text-align:center;">
