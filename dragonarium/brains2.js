@@ -2522,7 +2522,7 @@ function highestNewOdds(caveId = 'n/a') {
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
           runicPairs.sort(sortingRunicOdds)
-         console.log(runicPairs[0])
+          console.log(runicPairs[0])
           /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
           let iterate = 1
@@ -2560,7 +2560,7 @@ function highestNewOdds(caveId = 'n/a') {
                         let pair = runicPairs[i]
                         if (!pair) {break;}
                         let thisHtml = pairTemplate(pair)
-                        thisHtml.split('</p><div class="otherss">')[0] + '</div></div>'
+                        thisHtml.split('<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)')[0].split('</p><div class="otherss">')[0] + '<p>Whaa?</p></div></div>'
                         newguyhtml += thisHtml
                 }
         }
