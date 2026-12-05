@@ -1388,6 +1388,8 @@ body {
     border: 2px solid #442a5f;
     color: #442a5f;
     padding: 12px;
+    margin:auto;
+    margin-bottom: 20px;
     input {
       background-color: #cac5f0;
       border: 2px solid #442a5f;
@@ -1397,6 +1399,9 @@ body {
       border-radius: 6px;
       margin: 4px;
     }
+  div {
+    font-weight:normal;
+  }
 }
 
 .eventpurchasenumber  {
