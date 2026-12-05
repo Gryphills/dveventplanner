@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body style="background-color:rgb(249, 240, 225);">
+ 
 <div style="background-color: rgb(249, 240, 225); padding: 5px; min-height: 80vh; text-align: center;">
-  <h1 style="position: absolute;top: 0px;margin-top: 0px;" id="backtotop"></h1>
+  <p class="topinfo" style="display:block; padding: " id="lastupdated"></p>
+  
   <a class="gobackupbutton" href="#backtotop">🢕</a>
   <div class='oopsie' style="height:fit-content;">
     <p>Yuh oh! If you see this, the script isn't working properly,<br>which might mean this page is actively getting updated.<br>Try again in a minute or so!<br>(If this message is still here after a while, message me - I may not have realized oop)</p>
   </div>
-  <p class="topinfo" style="display:block;" id="lastupdated"></p>
+ 
   <h2 class="topinfo hidden" style="color: #cac5f0 ; margin: 4px; margin-top:0px; background-color: #442a5f;padding: 12px;">!!Currently Tinkering - Things may/may not work atm!!</h2>
   <div style="display:grid; grid-template-columns: 50% 50%; grid-template-rows: auto auto; text-align:center;">
       <div class="topinfo button importdatabutton" style="justify-self: right; margin-right:8px; min-width: 40%;" onclick="importdatabuttonClicked(this)">Import Data</div>
@@ -28,12 +30,13 @@
       </div>
       
   </div>
-
-  <div class='button' style="width:fit-content;margin:auto; font-size:medium;font-weight:normal;margin-bottom: 25px; padding: 6px; padding-left: 16px;  padding-right: 16px;" 
+  
+  <div class='button' style="width:fit-content;margin:auto; font-size:medium;font-weight:normal; padding: 6px; padding-left: 16px;  padding-right: 16px;" 
     onclick="showExperimentalButton(this)">
           Show Experimental Settings/Buttons
   </div>
-
+  <h1 style="line-height:0px;margin:0px;" id="backtotop"></h1>
+<br>
    
   <details class="topinfo hidden" style="min-width: 50%; margin-bottom: 4px; max-width: 80%;">
     <summary style="text-align:center;font-weight:bold; ">Fixed stuff:</summary>
@@ -70,6 +73,7 @@
 Download DragonVale:
 </p></div>
  </div>
+  
     <div id="tab-buttons" class="tab-buttons">
         <div  class="tab-button hidden">Breeding Tester</div>
         <div id="tabbutton-mpf" data-key="multiparents" style="grid-row: 1 / span 1; grid-column: 2 / span 2;" class="tab-button mpf">Multi-Parent Finder</div>
