@@ -1376,10 +1376,29 @@ body {
   }
   .itemimage {
     padding: 4px;
+    margin-top: 6px;
     max-width: 125px;
     max-height: 100px;
   }
 }
+
+.currentEventCurrency {
+    font-weight: bold;
+    background-color: #cac5f0;
+    border: 2px solid #442a5f;
+    color: #442a5f;
+    padding: 12px;
+    input {
+      background-color: #cac5f0;
+      border: 2px solid #442a5f;
+      color: #442a5f;
+      width: 55%;
+      padding: 6px;
+      border-radius: 6px;
+      margin: 4px;
+    }
+}
+
 .eventpurchasenumber  {
   display:flex;
   .purchasebutton {
