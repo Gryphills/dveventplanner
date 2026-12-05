@@ -4060,8 +4060,14 @@ function getScriptUpdateDate() {
 
 
 
-
-
+function loadEventMarket(marketJson) {
+        let eventHtml = ''
+        for (const item of Object.keys(marketJson)) {
+                let html = eventMarketItemTemplate(marketJson[item])
+                eventHtml += html
+        }
+        document.getElementById('eventdataholder').innerHTML = html
+}
 
 
 
@@ -4114,6 +4120,25 @@ function eventMarketItemTemplate(data) {
                 </div>
         </div>`
         decoHtml += `</div>`
+        return decoHtml;
+}
+
+function fetchEventMarket(eventName) {
+        
+const requestedEvent = new Request(`https://gryphills.github.io/dveventplanner/eventmarkets/${eventName}.JSON`);
+
+window
+  .fetch(myRequest)
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+    return response.text();
+  })
+  .then((response) => {
+          loadEventMarket(JSON.parse(response))
+  //console.log(response)
+  });
 }
 
 
