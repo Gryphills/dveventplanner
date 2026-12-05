@@ -2522,6 +2522,7 @@ function highestNewOdds(caveId = 'n/a') {
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
           runicPairs.sort(sortingRunicOdds)
+         console.log(runicPairs[0])
           /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
           let iterate = 1
@@ -3508,7 +3509,7 @@ function checkTargetReq(target, pairArray, pairingElOutput, riftassumed = true) 
 
 
 
-function pairTemplate(pairObj) {
+function pairTemplate(pairObj, highestTargetCount = 0) {
  // console.log(pairObj) //WHY NO ODDS AAAAA    
   let htmlTemplate = `<div class="pairing `
         if (pairObj.highestOdds || pairObj.bestOddsFor || pairObj.topTargetOdds || pairObj.bestTargetCount) {
