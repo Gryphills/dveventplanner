@@ -2448,14 +2448,18 @@ function applyWeighting(settingsWeights, pairObj, targets) {
           </div>
           */
 
-function highestNewOdds() {
-        
+function highestNewOdds(caveId = 'n/a') {
+          
           let haveDragonNodes = haveDiv.children;
           let haveDragonsToCheck = []
 
           let allPairs = []
           let riftPairs = []
-          
+          let runicPairs = []
+          if (!dragonarium.runicCaves) {
+                dragonarium.runicCaves = []
+          }
+         
           for (const child of haveDragonNodes) {
                   if (child.classList.contains('dragonCard')) {
                   //console.log(child)
@@ -2493,7 +2497,18 @@ function highestNewOdds() {
                         if (Number(dragonarium[a].rifted) == 1 && Number(dragonarium[b].rifted) == 1) {
                                 riftPairs.push(results)
                         }
+                        let newRunicOdds = 0
+                        for (const guyName of Object.keys(results.allGuys)) {
+                                if (!dragonarium.runicCaves.includes(guyName)) {
+                                        newRunicOdds += results.allGuys[guyName].odds
+                                }
+                        }
+                        
                         allPairs.push(results)
+                        if (newRunicOdds > 0) {
+                                results.newOdds = newRunicOdds
+                                runicPairs.push(results)
+                        }
                         /*if (Number(results.newOdds) > Number(bestOdds.odds)) {
                                 bestOdds.odds = Number(results.newOdds);
                                 bestOdds.pairObjs = [results]
@@ -2506,6 +2521,7 @@ function highestNewOdds() {
           let safety = 50
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
+          runicPairs.sort(sortingNewOdds)
           /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
           let iterate = 1
@@ -2523,16 +2539,24 @@ function highestNewOdds() {
           }*/
         //console.log(topRegPairs, topRiftPairs)
         let newguyhtml = `<div class="button" onclick="highestNewOdds()">Get Pairs With Best Odds for New Dragons</div>
-            <h3>Pairs with the Highest Odds for new dragons:</h3><div><img style="width:200px;" loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp"><details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Regular Breeding Cave Pairs</summary>`
+            <h3>Pairs with the Highest Odds for new dragons:</h3><div><img style="width:100px;" loading="lazy" src="https://i.postimg.cc/0j6Cg2Wp/Breeding-Cave2015.webp"><details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Regular Breeding Cave Pairs</summary>`
         for (i=0;i<15;i++) {
                 let pair = allPairs[i]
                 if (!pair) {break;}
                 newguyhtml += pairTemplate(pair)
         }
         if (riftPairs.length > 0) {
-                newguyhtml += `</details><img loading="lazy" style="height:200px;" src="https://i.postimg.cc/wv4kbsVW/Rift-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Rift Breeding Cave Pairs</summary>`
+                newguyhtml += `</details><img loading="lazy" style="height:100px;" src="https://i.postimg.cc/wv4kbsVW/Rift-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Rift Breeding Cave Pairs</summary>`
                 for (i=0;i<15;i++) {
                         let pair = riftPairs[i]
+                        if (!pair) {break;}
+                        newguyhtml += pairTemplate(pair)
+                }
+        }
+        if (riftPairs.length > 0) {
+                newguyhtml += `</details><img loading="lazy" style="height:100px;" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp"> <details style="width:100%;"><summary style="font-weight:bold;font-size:larger;"> Rift Breeding Cave Pairs</summary>`
+                for (i=0;i<15;i++) {
+                        let pair = runicPairs[i]
                         if (!pair) {break;}
                         newguyhtml += pairTemplate(pair)
                 }
@@ -2552,6 +2576,8 @@ function updateTargetSearch() {
                         caveId = "reg"
                   }
           }
+          let newRunicGuys = []
+          if (!dragonarium.runicCaves) { dragonarium.runicCaves = [] }
           let targetCardDiv = document.querySelector('.targets-selected');
           let possiblepairdiv = document.querySelector('.pairsholder')
           let settingsWeights = getPairingWeights()
@@ -3116,6 +3142,8 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         let riftassumed = true
 
         let breedMinutes = 0
+        let newRunicGuys = []
+        if (!dragonarium.runicCaves) { dragonarium.runicCaves = [] }
         //let breedcountforAverage = 0
         
         if (pairArray[0] != "justOutputs") {
