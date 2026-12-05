@@ -4066,7 +4066,7 @@ function loadEventMarket(marketJson) {
                 let html = eventMarketItemTemplate(marketJson[item])
                 eventHtml += html
         }
-        document.getElementById('eventdataholder').innerHTML = html
+        document.getElementById('eventdataholder').innerHTML = eventHtml
 }
 
 
