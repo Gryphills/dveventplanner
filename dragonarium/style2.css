@@ -1382,7 +1382,7 @@ body {
   }
 }
 
-.currentEventCurrency {
+.eventcurrencyinput {
     font-weight: bold;
     background-color: #cac5f0;
     border: 2px solid #442a5f;
@@ -1401,6 +1401,9 @@ body {
 
 .eventpurchasenumber  {
   display:flex;
+  .minibuttons {
+    height: fit-content;
+  }
   .purchasebutton {
     font-weight: bold;
     background-color: #cac5f0;
