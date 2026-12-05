@@ -969,7 +969,7 @@ function buildDragonCard(name, data) {
             if (data.rarity == "Gemstone") {
                 cardhtml +=`<div class='leftmini'> <img loading="lazy" src='https://i.postimg.cc/jd5nqSb4/Gem-template.webp'> <div class="tooltip">Earns Gems</div></div>`
             }
-     cardhtml +=`<div class="leftmini runicbutton desat" onclick="runiccave(this)"><img loading="lazy" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp" width="50px"><div class="tooltip">Acquired in Runic Breeding Cave</div></div> `       
+     cardhtml +=`<div class="leftmini runicbutton desat experimental hidden" onclick="runiccave(this)"><img loading="lazy" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp" width="50px"><div class="tooltip">Acquired in Runic Breeding Cave</div></div> `       
     cardhtml +=`</div>`
     
     cardhtml +=`<h2 class="itemname">${name} Dragon</h2>`
