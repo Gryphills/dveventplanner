@@ -930,6 +930,8 @@ function buildDragonCard(name, data) {
         <div class="minibutton havec" data-toggle=0 onclick="haveCard(this)" >✔<div class="tooltip">Acquired</div></div>
         <div class="minibutton shadowc" data-toggle=0 onclick="shadowCard(this)" >🗡<div class="tooltip">Shadow Realm</div></div>
         <div class="minibutton rifttrait" onclick="riftTraitButton(this)" data-toggle=0><div class="tooltip">Rift Version Acquired</div></div>
+        <br><br>
+        
     </div>`
         
     cardhtml +=`<div class="leftminiicons">`
@@ -952,7 +954,7 @@ function buildDragonCard(name, data) {
             if (data.rarity == "Gemstone") {
                 cardhtml +=`<div class='leftmini'> <img loading="lazy" src='https://i.postimg.cc/jd5nqSb4/Gem-template.webp'> <div class="tooltip">Earns Gems</div></div>`
             }
-        
+     cardhtml +=`<div class="leftmini hidden" onclick="runiccave(this)"><img loading="lazy" src="https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp" width="50px"></div> `       
     cardhtml +=`</div>`
     
     cardhtml +=`<h2 class="itemname">${name} Dragon</h2>`
