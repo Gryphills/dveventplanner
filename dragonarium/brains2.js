@@ -4082,11 +4082,13 @@ function getScriptUpdateDate() {
 
 
 function loadEventMarket(marketJson) {
-        let eventHtml = ''
+        let eventHtml = '<div style="display:flex; flex-wrap: wrap;">'
         for (const item of Object.keys(marketJson)) {
+                console.log(item)
                 let html = eventMarketItemTemplate(marketJson[item])
                 eventHtml += html
         }
+        eventHtml += '</div>'
         document.getElementById('eventdataholder').innerHTML = eventHtml
 }
 
@@ -4094,6 +4096,7 @@ function loadEventMarket(marketJson) {
 
 ///DECO PAGE
 function eventMarketItemTemplate(data) {
+        console.log(data)
         let decoHtml = `<div class="item deco"> 
         <div class="minibuttons"> 
                 <div class="minibutton">Want</div>
@@ -4103,8 +4106,8 @@ function eventMarketItemTemplate(data) {
         <div class="itemimage">  
            <img src="${data.img}"> 
         </div>
-        <h4>${data.name}</h4>`
-        if (data.size) {
+        <h4>${data["name"]}</h4>`
+        if (data["size"]) {
                 decoHtml += `<p>${data.size}</p>`
         }
         if (!data.limited) {
