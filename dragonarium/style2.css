@@ -1220,19 +1220,24 @@ body {
       border-radius:6px;
       text-align:center;
       height: min-content;
+      transform: translateX(0px) scale(1);
 }
 .button:hover {
-      margin-left:3px;
+      transform: translateX(2px) scale(1.01);
+      /*margin-left:3px;
       margin-right:3px;
       margin-top: 3px;
-      /*min-width: 19%;
+      min-width: 19%;
       border: 4px solid #442a5f;*/
 }
 .button:click {
       background-color: #442a5f;
       color: #cac5f0;
-      
       /*border: 6px solid #442a5f;*/
+}
+.button.toggled {
+  background-color: #442a5f;
+  color: #cac5f0;
 }
 
 .importdatadiv {
