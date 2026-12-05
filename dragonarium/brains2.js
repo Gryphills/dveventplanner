@@ -4144,7 +4144,7 @@ function fetchEventMarket(eventName) {
 const requestedEvent = new Request(`https://gryphills.github.io/dveventplanner/eventmarkets/${eventName}.JSON`);
 
 window
-  .fetch(myRequest)
+  .fetch(requestedEvent)
   .then((response) => {
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);
