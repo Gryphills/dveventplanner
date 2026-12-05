@@ -2506,7 +2506,7 @@ function highestNewOdds(caveId = 'n/a') {
                         
                         allPairs.push(results)
                         if (newRunicOdds > 0) {
-                                results.newOdds = newRunicOdds
+                                results.runicOdds = newRunicOdds
                                 runicPairs.push(results)
                         }
                         /*if (Number(results.newOdds) > Number(bestOdds.odds)) {
@@ -3087,10 +3087,14 @@ function sortAlphabetically(a, b) {
 }
 
 function sortingNewOdds(a, b) {
-        if  (b.newOdds - a.newOdds != 0) {
-                return b.newOdds - a.newOdds
+        if (a.runicOdds) {
+                return b.runicOdds - a.runicOdds
         }
+        //if  (b.newOdds - a.newOdds != 0) {
+        return b.newOdds - a.newOdds
+        //}
 }
+
 
 /*//@DEPRECATE
 function sortPairIntoArray(pairObj, array, property) {
