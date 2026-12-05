@@ -332,6 +332,21 @@ window.addEventListener('hashchange', function(e) {
         }*/
 });
 
+function showExperimentalButton(el) {
+        let experiments = Array.from(document.querySelectorAll('.experimental'));
+        if (el.classList.contains('toggled')) {
+                for (const experiment of experiments) {
+                        experiment.classList.add('hidden')
+                }
+                el.classList.remove('toggled');
+        } else {
+                for (const experiment of experiments) {
+                        experiment.classList.remove('hidden')
+                }
+                el.classList.add('toggled');
+        }
+}
+
 function jumpToDragon(dragonName, clickedEl = undefined) {
         /*if (clickedEl) {
                 let back = clickedEl.closest('dragonCard')
