@@ -1373,6 +1373,23 @@ body {
 }
 .eventpurchasenumber  {
   display:flex;
+  .purchasebutton {
+    font-weight: bold;
+    background-color: #cac5f0;
+    border: 2px solid #442a5f;
+    color: #442a5f;
+    padding: 5px;
+    cursor: pointer;
+    margin: 1px;
+    border-radius: 6px;
+    width: fit-content;
+    display: inline-block;
+  }
+  input {
+    background-color: #cac5f0;
+    border: 2px solid #442a5f;
+    color: #442a5f;
+  }
 }
 
  /*.targetcard.socialsearch {
