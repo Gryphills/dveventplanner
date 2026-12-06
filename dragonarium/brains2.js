@@ -3109,7 +3109,15 @@ function sortingNewOdds(a, b) {
         //}
 }
 function sortingRunicOdds(a, b) {
+        if (b.runicOdds - a.runicOdds > 1 || b.runicOdds - a.runicOdds == 0) {
+                if  (b.newOdds - a.newOdds != 0) {
+                        return b.newOdds - a.newOdds
+                } else {
+                        return b.newGuys.length - a.newGuys.length
+                }
+        } else {
                 return b.runicOdds - a.runicOdds
+        }
 }
 
 /*//@DEPRECATE
