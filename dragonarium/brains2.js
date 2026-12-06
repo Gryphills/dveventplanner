@@ -4266,7 +4266,7 @@ function eventMarketItemTemplate(data) {
         if (isdragon) {
                  decoHtml += `<div class='marketbuttons'>
                                         <div  onclick="marketbutton(this, 'bredReg', ${data.name})">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
-                                        <div onclick="marketbutton(this, 'bredRift', ${data.name})"><img width="22px" src="https://i.postimg.cc/dt1ZQVYx/riftbuttonpurple.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
+                                        <div onclick="marketbutton(this, 'bredRift', ${data.name})"><img width="30px" src="https://i.postimg.cc/dt1ZQVYx/riftbuttonpurple.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
                                         
                                 </div>`
                 //<div onclick="marketbutton(this, 'bought', ${data.name})">🫐<div class="tooltip">Bought during Event</div></div>
