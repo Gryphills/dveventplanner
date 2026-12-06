@@ -2538,6 +2538,7 @@ function highestNewOdds(caveId = 'n/a') {
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
           runicPairs.sort(sortingNewOdds)
+          console.log(runicPairs[0], runicPairs[1])
           runicPairs.sort(sortingRunicOdds)
           //console.log(runicPairs[0])
           /*let topRegPairs = [allPairs[0]]
