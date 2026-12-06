@@ -734,8 +734,9 @@ body {
 }
 
 .multiparentcards {
-  background-color: #b8ad9b;
-  border: 3px solid #584e3f;
+  /*background-color: #b8ad9b;
+  border: 3px solid #584e3f;*/
+  border: 3px solid #442a5f;
   padding: 15px;
   border-radius: 8px;
   max-width: 90%;
@@ -743,6 +744,25 @@ body {
   margin:auto;
   margin-top:20px;
   margin-bottom:20px;
+  background-image: url('https://static.wikia.nocookie.net/dragonvale/images/5/5e/InkstoneBackground.jpg');
+  background-size: cover;
+  background-blend-mode: soft-light;
+  background-color: #dcd7cd;
+}
+
+.settingsbox {
+  border: 3px solid #442a5f;
+  padding: 15px;
+  border-radius: 8px;
+  max-width: 90%;
+  width: 1200px;
+  margin:auto;
+  margin-top:20px;
+  margin-bottom:20px;
+  background-image: url('https://static.wikia.nocookie.net/dragonvale/images/5/5e/InkstoneBackground.jpg');
+  background-size: cover;
+  background-blend-mode: soft-light;
+  background-color: #dcd7cd;
 }
 
 .targetcards {
