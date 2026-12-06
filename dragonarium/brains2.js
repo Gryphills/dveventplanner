@@ -4197,14 +4197,18 @@ function purchaseCount(htmEl, amount, price, countType) {
         let newAmount = 0
 
         if (!eventMarket[decoName]) {eventMarket[decoName] = {}}
-        
-        if (eventMarket[decoName][countType]) {
-                eventMarket[decoName][countType] = Number(eventMarket[decoName][countType]) + Number(amount)
-        } else {
-                eventMarket[decoName][countType] = Number(amount)
-        }
-        htmEl.parentElement.querySelector('input').value = Number(eventMarket[decoName][countType])
 
+        if (htmEl.classList.contains('purchasebutton')) {
+        
+                if (eventMarket[decoName][countType]) {
+                        eventMarket[decoName][countType] = Number(eventMarket[decoName][countType]) + Number(amount)
+                } else {
+                        eventMarket[decoName][countType] = Number(amount)
+                }
+                htmEl.parentElement.querySelector('input').value = Number(eventMarket[decoName][countType])
+        } else {
+                eventMarket[decoName][countType] = Number(htmEl.value)
+        }
         console.log(eventMarket)
         
         /*if (eventMarket[decoName]) {
@@ -4262,24 +4266,24 @@ function eventMarketItemTemplate(data) {
         if (isdragon) {
                  decoHtml += `<div class='marketbuttons'>
                                         <div  onclick="marketbutton(this, 'bredReg', ${data.name})">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
-                                        <div onclick="marketbutton(this, 'bredRift', ${data.name})"><img width="22px" src="https://i.postimg.cc/52mNDKFd/riftportal.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
+                                        <div onclick="marketbutton(this, 'bredRift', ${data.name})"><img width="22px" src="https://i.postimg.cc/dt1ZQVYx/riftbuttonpurple.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
                                         
                                 </div>`
                 //<div onclick="marketbutton(this, 'bought', ${data.name})">🫐<div class="tooltip">Bought during Event</div></div>
         }
          decoHtml += `<div class="eventpurchasenumber plannercount">
-                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.eventPrice}, 'planner')">-</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'planner')">-</div>
                 <label>Spending Planner: 
-                        <input type="number" class="plannercount" min=0 value=0>
+                        <input type="number" class="plannercount" min=0 value=0 oninput="purchaseCount(this, 0, '${data.eventPrice}', 'bought')">
                 </label>
-                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.eventPrice}, 'planner')">+</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'planner')">+</div>
         </div>
         <div class="eventpurchasenumber purchasedcount">
-                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.eventPrice}, 'bought')">-</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'bought')">-</div>
                 <label>Purchased: 
-                        <input type="number" class="purchasedcount" min=0 value=0>
+                        <input type="number" class="purchasedcount" min=0 value=0 oninput="purchaseCount(this, 0, '${data.eventPrice}', 'bought')">
                 </label>
-                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.eventPrice}, 'bought')">+</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'bought')">+</div>
         </div>
         `
         
