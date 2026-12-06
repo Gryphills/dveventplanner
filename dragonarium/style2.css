@@ -16,6 +16,10 @@ body {
     display: inline-block;
     width: fit-content;
   }
+  details {
+    margin: 12px;
+    margin-top: 90px;
+  }
   summary {
     position: relative;
     width:fit-content;
