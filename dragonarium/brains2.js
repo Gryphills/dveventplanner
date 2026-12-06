@@ -54,6 +54,7 @@ if (!eventObj.dragonarium) {
 }
 let dragonarium = eventObj.dragonarium
 
+
 function saveData() {
   eventObj.dragonarium = dragonarium;
   localStorage.setItem("dvEvents", JSON.stringify(eventObj));
@@ -4123,10 +4124,10 @@ function getScriptUpdateDate() {
             let repos = JSON.parse(this.responseText);
         
             repos.forEach((repo)=>{
-              console.log(repo.name)
+              //console.log(repo.name)
               if (repo.name == 'dveventplanner')
               {
-                console.log(repo)
+                //console.log(repo)
                 var lastPushed = new Date(repo.pushed_at);
                 //var day = lastUpdated.getUTCDate();
                 //var month = lastUpdated.getUTCMonth();
@@ -4144,7 +4145,20 @@ function getScriptUpdateDate() {
 
 
 
-function loadEventMarket(marketJson) {
+
+
+////////////////////DECO PAGE/////////////////////////////
+
+let eventMarket = {}
+
+function saveEventMarket() {
+        let currentEventName = document.getElementById('eventdataholder').dataset.loadedEvent
+        eventObj[currentEventName] = eventMarket
+        saveData()
+}
+
+
+function loadEventMarket(marketJson, eventName) {
         let eventHtml = '<div style="display:flex; flex-wrap: wrap;">'
         for (const item of Object.keys(marketJson)) {
                 console.log(item)
@@ -4153,15 +4167,49 @@ function loadEventMarket(marketJson) {
         }
         eventHtml += '</div>'
         document.getElementById('eventdataholder').innerHTML = eventHtml
+        document.getElementById('eventdataholder').dataset.loadedEvent = eventName
+        if (eventObj[eventName]) {
+                eventMarket = eventObj[eventName]
+        } else {
+                eventMArket = {}
+        }
+        
 }
 
 
+function purchaseCount(htmEl, amount, price, countType) {
+        let currentEvent = document.getElementById('eventdataholder').dataset.loadedEvent
+        let decoName = htmEl.closest('.deco').id.substring(6)
 
-///DECO PAGE
+        if (!eventMarket[decoName]) {eventMarket[decoName] = {}}
+        
+        if (eventMarket[decoName][countType]) {
+                eventMarket[decoName][countType] = Number(eventMarket[decoName][countType]) + Number(amount)
+        } else {
+                eventMarket[decoName][countType] = Number(amount)
+        }
+
+        console.log(eventMarket)
+        /*if (eventMarket[decoName]) {
+                eventMarket[decoName] = Number(eventMarket[decoName]) + Number(amount)
+                
+        }*/
+        
+}
+
 function eventMarketItemTemplate(data) {
-        console.log(data)
-        let decoHtml = `<div class="item deco"> 
-        <div class="minibuttons"> 
+        let decoHtml = `<div class="item deco`
+        let isdragon = false
+        if (allDragonNames.includes(data.name)) {
+                decoHtml += ` dragondeco `
+                isdragon = true;
+                if (dragonarium(data.name).status == 'have') {
+                        decoHtml += ` have `
+                }
+        }
+        //console.log(data)
+        decoHtml += `" id="event-${data.name}"> 
+        <div class="minibuttons hidden"> 
                 <div class="minibutton">!</div>
                 <div class="minibutton">?</div>
                 <div class="minibutton">X</div>
@@ -4174,30 +4222,37 @@ function eventMarketItemTemplate(data) {
                 decoHtml += `<p>${data.size}</p>`
         }
         if (!data.isLimited) {
-                decoHtml += `PERMANENT<br>
-                  (Regular price: <span class="${data.permCurrency}currency">${data.permPrice}</span>)<br>`
+                decoHtml += `<p>PERMANENT<br>
+                  (Regular price: <span class="${data.permCurrency}currency">${data.permPrice.trim()}</span>)</p>`
         }
-        decoHtml += `<div class="eventprice"><p>${data.eventPrice}</p></div>`
+        decoHtml += `<div class="eventprice" style="padding:0px;"><p>${data.eventPrice.trim()}</p></div>`
         if (data.dragonCap) {
-                 decoHtml += `<div>Dragon Capacity: ${data.dragonCap}<br>
-                         Coin Capacity: <span class="coinscurrency">${data.dcCap}</span></div>`
+                 decoHtml += `<div style="margin-bottom:6px;">Dragon Capacity: ${data.dragonCap.trim()}<br>
+                         Coin Capacity: <span class="coinscurrency">${data.dcCap.trim()}</span></div>`
         }
         decoHtml += `<br>
         <div class="eventpurchasenumber plannercount">
-                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.price})">-</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.eventPrice}, 'planner')">-</div>
                 <label>Spending Planner: 
                         <input type="number" class="plannercount" min=0 value=0>
                 </label>
-                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.price})">+</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.eventPrice}, 'planner')">+</div>
         </div>
         <div class="eventpurchasenumber purchasedcount">
-                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.price})">-</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.eventPrice}, 'bought')">-</div>
                 <label>Purchased: 
                         <input type="number" class="purchasedcount" min=0 value=0>
                 </label>
-                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.price})">+</div>
+                <div class="purchasebutton" onclick="purchaseCount(this, 1, ${data.eventPrice}, 'bought')">+</div>
         </div>
         `
+        if (isdragon) {
+                `<div class='marketbuttons'>
+                        <div onclick="marketbutton(this, 'bredReg', ${data.name})">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
+                        <div onclick="marketbutton(this, 'bredReg', ${data.name})"><img width="22px" src="https://i.postimg.cc/52mNDKFd/riftportal.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
+                        <div onclick="marketbutton(this, 'bredReg', ${data.name})">🫐<div class="tooltip">Bought during Event</div></div>
+                </div>`
+        }
         decoHtml += `</div>`
         return decoHtml;
 }
@@ -4215,7 +4270,7 @@ window
     return response.text();
   })
   .then((response) => {
-          loadEventMarket(JSON.parse(response))
+          loadEventMarket(JSON.parse(response), eventName)
   //console.log(response)
   });
 }
