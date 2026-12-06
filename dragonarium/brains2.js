@@ -4224,6 +4224,7 @@ function eventMarketItemTemplate(data) {
                         decoHtml += ` have `
                 }
                 data.isLimited = allDragonData[data.name].limited
+                data.img = allDragonImgs[data.name].Adult
         }
         //console.log(data)
         decoHtml += `" id="event-${data.name}"> 
