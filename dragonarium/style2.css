@@ -1474,7 +1474,7 @@ body {
     padding: 5px;
     cursor: pointer;
     margin: 1px;
-    border-radius: 6px;
+    border-radius: 10px;
     display: inline-block;
     align-self: end;
     margin-bottom: 4px;
@@ -1489,6 +1489,29 @@ body {
     padding: 6px;
     border-radius: 6px;
     margin: 4px;
+  }
+}
+
+.deco {
+  p {
+    margin: 6px;
+  }
+}
+
+.marketbuttons {
+  display:flex;
+  div {
+    font-size: 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid #442a5f;
+    line-height: 30px;
+    background-color: #bcb8f5;
+  }
+  
+  .toggled {
+    color: #bcb8f5;
+    background-color: #442a5f;
   }
 }
 
