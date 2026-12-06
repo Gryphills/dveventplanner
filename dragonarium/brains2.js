@@ -4236,7 +4236,7 @@ function eventMarketItemTemplate(data) {
                          Coin Capacity: <span class="coinscurrency">${data.dcCap.trim()}</span></div>`
         }
         decoHtml += `</div><div>`
-                if (isdragon) {
+        if (isdragon) {
                  decoHtml += `<div class='marketbuttons'>
                                         <div onclick="marketbutton(this, 'bredReg', ${data.name})">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
                                         <div onclick="marketbutton(this, 'bredReg', ${data.name})"><img width="22px" src="https://i.postimg.cc/52mNDKFd/riftportal.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
