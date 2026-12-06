@@ -4197,17 +4197,13 @@ function purchaseCount(htmEl, amount, price, countType) {
         
 }
 
-function marketButton() {
-        console.log('todo')
-}
-
 function eventMarketItemTemplate(data) {
         let decoHtml = `<div class="item deco`
         let isdragon = false
         if (allDragonNames.includes(data.name)) {
                 decoHtml += ` dragondeco `
                 isdragon = true;
-                if (dragonarium(data.name).status == 'have') {
+                if (dragonarium[data.name].status == 'have') {
                         decoHtml += ` have `
                 }
         }
@@ -4222,7 +4218,11 @@ function eventMarketItemTemplate(data) {
         <div class="itemimage">  
            <img src="${data.img}"> 
         </div>
-        <h4>${data["name"]}</h4>`
+        <h4>${data["name"]}`
+        if (isdragon) {
+                decoHtml += ` Dragon`
+        }
+         decoHtml += `</h4>`
         if (data["size"]) {
                 decoHtml += `<p>${data.size}</p>`
         }
@@ -4238,10 +4238,11 @@ function eventMarketItemTemplate(data) {
         decoHtml += `</div><div>`
         if (isdragon) {
                  decoHtml += `<div class='marketbuttons'>
-                                        <div onclick="marketbutton(this, 'bredReg', ${data.name})">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
-                                        <div onclick="marketbutton(this, 'bredReg', ${data.name})"><img width="22px" src="https://i.postimg.cc/52mNDKFd/riftportal.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
-                                        <div onclick="marketbutton(this, 'bredReg', ${data.name})">🫐<div class="tooltip">Bought during Event</div></div>
+                                        <div  onclick="marketbutton(this, 'bredReg', ${data.name})">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
+                                        <div onclick="marketbutton(this, 'bredRift', ${data.name})"><img width="22px" src="https://i.postimg.cc/52mNDKFd/riftportal.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
+                                        
                                 </div>`
+                //<div onclick="marketbutton(this, 'bought', ${data.name})">🫐<div class="tooltip">Bought during Event</div></div>
         }
          decoHtml += `<div class="eventpurchasenumber plannercount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, ${data.eventPrice}, 'planner')">-</div>
@@ -4261,6 +4262,22 @@ function eventMarketItemTemplate(data) {
         
         decoHtml += `</div></div>`
         return decoHtml;
+}
+
+function marketbutton(htmEl, key, dragonName) {
+        let isToggled = 0
+        if (htmEl.classList.contains('toggled')) {
+                htmEl.classList.remove('toggled');
+        } else {
+                htmEl.classList.add('toggled');
+                isToggled = 1;
+        }
+        if (!eventMarket[dragonName]) {  eventMarket[dragonName] = {}  }
+        eventMarket[dragonName][key] = isToggled;
+}
+
+function updateRecapCard() {
+        //eventMarket
 }
 
 function fetchEventMarket(eventName) {
