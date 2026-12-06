@@ -2538,7 +2538,7 @@ function highestNewOdds(caveId = 'n/a') {
           allPairs.sort(sortingNewOdds)
           riftPairs.sort(sortingNewOdds)
           runicPairs.sort(sortingRunicOdds)
-          console.log(runicPairs[0])
+          //console.log(runicPairs[0])
           /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
           let iterate = 1
@@ -2576,7 +2576,11 @@ function highestNewOdds(caveId = 'n/a') {
                         let pair = runicPairs[i]
                         if (!pair) {break;}
                         let thisHtml = pairTemplate(pair)
-                        thisHtml.split('<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)')[0].split('</p><div class="otherss">')[0] + '<p>Whaa?</p></div></div>'
+                        //console.log(thisHtml)
+                        
+                        thisHtml = thisHtml.split('<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)')[0].split('</p><div class="otherss">')[0] 
+                        thisHtml += `<h5 style="margin-bottom:0px;margin-top:0px;">Odds of getting an uncollected egg for the Runic Caves:</h5><p>${Math.round(Number(pair.runicOdds)*10000)/100}%</p>`
+                        thisHtml += '</div></div>'
                         newguyhtml += thisHtml
                 }
         }
@@ -3687,7 +3691,7 @@ function pairTemplate(pairObj, highestTargetCount = 0) {
         htmlTemplate += `<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)</h5>`
   }
   htmlTemplate += `<details class="otherpossibleowned " onclick="getAllOtherResults(this)" data-all-guys=\'${JSON.stringify(pairObj.allGuys)}\'>` //data.multiplier-odds="${pairObj.multiplierOdds}" data.hybrid-odds="${pairObj.hybridOdds}" onclick="getAllOtherResults(this)" data.combo-output="${JSON.stringify(pairObj.elOutput)}" data-parents="[${pairObj.parentLeft}, ${pairObj.parentRight}]">
- htmlTemplate += ` <summary> See all other possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
+ htmlTemplate += ` <summary> See all possible results: </summary> <div class="otherpossibleownedholder otherss"> </div> </details>`
   htmlTemplate += `</div></div>`
   return htmlTemplate;
 }
