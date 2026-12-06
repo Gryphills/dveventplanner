@@ -4218,6 +4218,7 @@ function eventMarketItemTemplate(data) {
                 if (dragonarium[data.name].status == 'have') {
                         decoHtml += ` have `
                 }
+                data.isLimited = allDragonData[data.name].limited
         }
         //console.log(data)
         decoHtml += `" id="event-${data.name}"> 
@@ -4239,8 +4240,12 @@ function eventMarketItemTemplate(data) {
                 decoHtml += `<p>${data.size}</p>`
         }
         if (!data.isLimited) {
-                decoHtml += `<p>PERMANENT<br>
-                  (Regular price: <span class="${data.permCurrency}currency">${data.permPrice.trim()}</span>)</p>`
+                decoHtml += `<p>PERMANENT<br>`
+                        if (data.permPrice) {
+                          decoHtml += `(Regular price: <span class="${data.permCurrency}currency">${data.permPrice.trim()}</span>)</p>`
+                        } else {
+                                decoHtml += `??`
+                        }
         }
         decoHtml += `<div class="eventprice" style="padding:0px;"><p>${data.eventPrice.trim()}</p></div>`
         if (data.dragonCap) {
