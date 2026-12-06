@@ -4193,6 +4193,7 @@ function loadEventMarket(marketJson, eventName) {
 function purchaseCount(htmEl, amount, price, countType) {
         let currentEvent = document.getElementById('eventdataholder').dataset.loadedEvent
         let decoName = htmEl.closest('.deco').id.substring(6)
+        let newAmount = 0
 
         if (!eventMarket[decoName]) {eventMarket[decoName] = {}}
         
@@ -4201,8 +4202,10 @@ function purchaseCount(htmEl, amount, price, countType) {
         } else {
                 eventMarket[decoName][countType] = Number(amount)
         }
+        htmEl.parentElement.querySelector('input').value = Number(eventMarket[decoName][countType])
 
         console.log(eventMarket)
+        
         /*if (eventMarket[decoName]) {
                 eventMarket[decoName] = Number(eventMarket[decoName]) + Number(amount)
                 
