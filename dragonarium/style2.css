@@ -446,6 +446,27 @@ body {
     height:40px;
 }*/
 
+.gemscurrency::before {
+  content: '';
+  background-image:url('https://i.postimg.cc/jd5nqSb4/Gem-template.webp');
+  vertical-align: center;
+  display: inline-block;
+  height: 18px;
+  width: 18px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.coinscurrency::before {
+  content: '';
+  background-image:url('https://i.postimg.cc/X7JBNYbL/Coin-template.webp');
+  vertical-align: center;
+  display: inline-block;
+  height: 18px;
+  width: 18px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
 .multi {
   /*position: absolute;
   width: 45%;
