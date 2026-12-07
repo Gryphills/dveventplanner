@@ -4196,18 +4196,18 @@ function purchaseCount(htmEl, amount, price, countType) {
         let decoName = htmEl.closest('.deco').id.substring(6)
         let newAmount = 0
 
-        if (!eventMarket[decoName]) {eventMarket[decoName] = {}}
+        if (!eventMarket.decos[decoName]) {eventMarket[decoName] = {}}
 
         if (htmEl.classList.contains('purchasebutton')) {
         
-                if (eventMarket[decoName][countType]) {
-                        eventMarket[decoName][countType] = Number(eventMarket[decoName][countType]) + Number(amount)
+                if (eventMarket.decos[decoName][countType]) {
+                        eventMarket.decos[decoName][countType] = Number(eventMarket.decos[decoName][countType]) + Number(amount)
                 } else {
-                        eventMarket[decoName][countType] = Number(amount)
+                        eventMarket.decos[decoName][countType] = Number(amount)
                 }
-                htmEl.parentElement.querySelector('input').value = Number(eventMarket[decoName][countType])
+                htmEl.parentElement.querySelector('input').value = Number(eventMarket.decos[decoName][countType])
         } else {
-                eventMarket[decoName][countType] = Number(htmEl.value)
+                eventMarket.decos[decoName][countType] = Number(htmEl.value)
         }
         console.log(eventMarket)
         
@@ -4299,8 +4299,13 @@ function marketbutton(htmEl, key, dragonName) {
                 htmEl.classList.add('toggled');
                 isToggled = 1;
         }
-        if (!eventMarket[dragonName]) {  eventMarket[dragonName] = {}  }
-        eventMarket[dragonName][key] = isToggled;
+        if (!eventMarket[key]) {  eventMarket[key] = []  }
+        if (!eventMarket[key].includes(dragonName)) {
+                eventMarket[key].push(dragonName)
+        } else {
+                eventMarket[key].splice(eventMarket[key].indexOf(dragonName), 1)
+        }
+        console.log(eventMarket)
 }
 
 function updateRecapCard() {
