@@ -1598,10 +1598,23 @@ p.eventprice {
   font-size:large;
 }
 
+.eventplannerrecap {
+  @media (min-width: 800px) {
+    position: sticky;
+    height: fit-content;
+    top: 0px;
+  }
+}
+
 #eventdataholder {
   padding-left: 5%;
   padding-right: 5%;
   justify-content:center;
+  @media (min-width: 800px) {
+    padding-left: 3%;
+    padding-right: 0%;
+    max-width: 60%;
+  }
 }
  /*.targetcard.socialsearch {
  width: auto;
