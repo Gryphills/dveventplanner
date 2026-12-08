@@ -4291,7 +4291,7 @@ function eventMarketItemTemplate(data) {
         </div>
         <div>
         <div class="itemimage">  
-           <img src="${data.img}"> 
+           <img loading="lazy" src="${data.img}"> 
         </div>
         <h4>${data["name"]}`
         if (isdragon) {
@@ -4382,7 +4382,7 @@ function marketbutton(htmEl, key) {
         
         //saveEventMarket()
         updateRecapCard()
-        //console.log(eventMarket)
+        console.log(eventMarket)
 }
 
 
