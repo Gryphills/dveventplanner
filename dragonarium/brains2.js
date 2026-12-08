@@ -4292,12 +4292,13 @@ function eventMarketItemTemplate(data) {
                                 decoHtml += `??`
                         }
         }
-        decoHtml += `<div class="eventprice" style="padding:0px;"><p>${data.eventPrice.trim()}</p></div>`
+        
         if (data.dragonCap) {
                  decoHtml += `<div style="margin-bottom:6px;">Dragon Capacity: ${data.dragonCap.trim()}<br>
                          Coin Capacity: <span class="coinscurrency">${data.dcCap.trim()}</span></div>`
         }
         decoHtml += `</div><div>`
+        decoHtml += `<div class="eventprice" style="padding:0px;"><p>${data.eventPrice.trim()}</p></div>`
         if (isdragon) {
                  decoHtml += `<div class='marketbuttons'>
                                         <div ` 
