@@ -1593,6 +1593,11 @@ p.eventprice {
   }
 }
 
+#calculatedtotalplans {
+  text-align:right;
+  font-size:large;
+}
+
  /*.targetcard.socialsearch {
  width: auto;
   height: 75px;
