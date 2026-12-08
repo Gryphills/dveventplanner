@@ -4440,7 +4440,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
 
   //then dragonImg:
   let newImg = new Image()
-  newImg.crossOrigin = "*";
+  newImg.crossOrigin = "Anonymous";
         //document.getElementById.after(newImg)
   newImg.src = dragonImg;
 
