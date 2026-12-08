@@ -4196,7 +4196,7 @@ function loadEventMarket(marketJson, eventName) {
 function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
         let newItem = document.createElement('div')
         newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', ''))}</span></p>`
-        newItem.classList.add(`plans-${decoName.replaceAll(' ', '')}`)
+        newItem.classList.add(`plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)
         document.getElementById('purchaseplans').appendChild(newItem)
         console.log(newItem)
 }
@@ -4225,8 +4225,8 @@ function purchaseCount(htmEl, amount, price, countType) {
                         purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
                         //document.getElementById('purchaseplans')
                 } else {
-                        let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)
-                        itemPlan.children[1].innerHTML = `${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', '')) * newAmount}</span>`
+                        let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)
+                        itemPlan.children[1].innerHTML = `${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', '').replaceAll(':', '')) * newAmount}</span>`
                         //itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
                 }
                 
