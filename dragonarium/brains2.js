@@ -4303,18 +4303,20 @@ function eventMarketItemTemplate(data) {
                                 </div>`
                 //<div onclick="marketbutton(this, 'bought', ${data.name})">🫐<div class="tooltip">Bought during Event</div></div>
         }
-         decoHtml += `<div class="eventpurchasenumber plannercount">
+         decoHtml += `<p style="text-align:center;font-weight:bold;">Spending Planner:</p>
+            <div class="eventpurchasenumber plannercount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'planner')">-</div>
-                <label>Spending Planner: 
+                
                         <p type="number" class="plannercount countNum">0</p>
-                </label>
+
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'planner')">+</div>
         </div>
+        <p style="text-align:center; font-weight:bold;">Purchased:</p>
         <div class="eventpurchasenumber purchasedcount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'bought')">-</div>
-                <label>Purchased: 
+                
                         <p class="purchasedcount countNum">0</p>
-                </label>
+
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'bought')">+</div>
         </div>
         `
