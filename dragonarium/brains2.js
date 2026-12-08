@@ -4424,7 +4424,18 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
   ctx.fillStyle = '#292929';
   ctx.fill();
   ctx.stroke();
-  ctx.save();
+  ctx.beginPath()
+    ctx.font = "19px Lexend";
+    ctx.fillStyle = 'white'
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+    ctx.textAlign = "center";
+    ctx.fillText(dragonName, 65+x, 146+y, 145);
+    ctx.shadowColor = "transparent";
+        
+  console.log('square should be drawn now!')
 
   //then dragonImg:
   let newImg = new Image()
@@ -4479,21 +4490,13 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
     }
     //now we draw da clippy
-    ctx.beginPath()
-    ctx.font = "19px Lexend";
-    ctx.fillStyle = 'white'
-    ctx.shadowColor = "black";
-    ctx.shadowBlur = 3;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 1;
-    ctx.textAlign = "center";
-    ctx.fillText(dragonName, 65+x, 146+y, 145);
-    ctx.shadowColor = "transparent";
+    ctx.save();
     ctx.roundRect(9 + x, 9 + y, 112, 112, 8)
     ctx.rect(10 + x, 10 + y,  x + ok[0], y + ok[1])
     ctx.clip()
     ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
     ctx.restore()
+     console.log('image drawn!')
   }
 }
 
@@ -4528,6 +4531,7 @@ function updateRecapCard() {
   let boughtDragonRows = getDragonMarketThings('bredReg')
   let riftDragonRows = getDragonMarketThings('bredRift')
   let bredDragonRows = getDragonMarketThings('bredReg')
+  console.log(bredDragonRows)
   //let eggDragonRows = 
   //let marketDecoRows = getDragonMarketThings(
 
@@ -4552,6 +4556,7 @@ function updateRecapCard() {
         let currentGuyIdx = 0
         let yoffset = 55 + (bredDragonRows.indexOf(row) * 167)
         for (const dragonName of row) {
+                console.log('drawing ', dragonName)
                 drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 142)), yoffset, allDragonImgs[dragonName].Adult, dragonName)
         }
   }
