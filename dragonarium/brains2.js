@@ -4195,7 +4195,7 @@ function loadEventMarket(marketJson, eventName) {
 
 function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
         let newItem = document.createElement('div')
-        newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventcurrency">${Number(price.replaceAll(',', ''))}</span></p>`
+        newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', ''))}</span></p>`
         newItem.classList.add(`plans-${decoName.replaceAll(' ', '')}`)
         document.getElementById('purchaseplans').appendChild(newItem)
         console.log(newItem)
@@ -4210,7 +4210,6 @@ function purchaseCount(htmEl, amount, price, countType) {
         if (!eventMarket.decos[decoName]) {eventMarket.decos[decoName] = {}}
 
         if (htmEl.classList.contains('purchasebutton')) {
-        
                 if (eventMarket.decos[decoName][countType]) {
                         newAmount = Number(eventMarket.decos[decoName][countType]) + Number(amount)
                         
@@ -4218,21 +4217,21 @@ function purchaseCount(htmEl, amount, price, countType) {
                         newAmount = Number(amount)
                 }
                 htmEl.parentElement.querySelector('input').value = Number(eventMarket.decos[decoName][countType])
-        } else {
-                newAmount = Number(htmEl.value)
-        }
+        } //else {
+          //      newAmount = Number(htmEl.value)
+        //}
         if (newAmount > 0) {
                 if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)) {
                         purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
                         //document.getElementById('purchaseplans')
                 } else {
                         let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)
-                        itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) - `
+                        itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) `
                         itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
                 }
                 
         } else {
-                
+                newAmount = 0
                 document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`).remove()
         }
         let totalPrice = 0
@@ -4241,6 +4240,8 @@ function purchaseCount(htmEl, amount, price, countType) {
         }
         document.getElementById('calculatedtotalplans').textContent = totalPrice
         eventMarket.decos[decoName][countType] = newAmount
+        htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
+        
 
         /*if (eventMarket[decoName]) {
                 eventMarket[decoName] = Number(eventMarket[decoName]) + Number(amount)
@@ -4305,14 +4306,14 @@ function eventMarketItemTemplate(data) {
          decoHtml += `<div class="eventpurchasenumber plannercount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'planner')">-</div>
                 <label>Spending Planner: 
-                        <input type="number" class="plannercount" min=0 onchange="purchaseCount(this, -1, '${data.eventPrice}', 'bought')">
+                        <p type="number" class="plannercount countNum">0</p>
                 </label>
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'planner')">+</div>
         </div>
         <div class="eventpurchasenumber purchasedcount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'bought')">-</div>
                 <label>Purchased: 
-                        <input type="number" class="purchasedcount" min=0 onchange="purchaseCount(this, 0, '${data.eventPrice}', 'bought')">
+                        <p class="purchasedcount countNum">0</p>
                 </label>
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'bought')">+</div>
         </div>
