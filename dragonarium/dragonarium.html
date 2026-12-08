@@ -274,9 +274,9 @@ Download DragonVale:
         <div style="display:flex; flex-wrap: wrap; justify-content: center;">
           
           <div class="eventplannerrecap">
-            <div style="display:flex">
-              <div class="button toggled" onclick="plannerRecap('plannertabdiv', 'eventrecapcard')">Spending Planner</div>
-              <div class="button" onclick="plannerRecap('eventrecapcard','plannertabdiv')">Event Recap</div>
+            <div style="display:flex; justify-content:center;">
+              <div class="button toggled" style="width:45%;" onclick="plannerRecap('plannertabdiv', 'eventrecapcard')">Spending Planner</div>
+              <div class="button" style="width:45%;" onclick="plannerRecap('eventrecapcard','plannertabdiv')">Event Recap</div>
             </div>
           <div id="plannertabdiv">
                   <div class="eventcurrencyinput hidden">
@@ -297,7 +297,7 @@ Download DragonVale:
               </div>
             </div>
 
-          <div id='eventrecapcard'>
+          <div id='eventrecapcard' class="hidden">
             <h3>Branches of Valedrasil</h3>
             <p>Event Recap!</p>
             <h4>New Event Dragons:</h4>
