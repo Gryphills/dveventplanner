@@ -1552,16 +1552,24 @@ body {
 }
 
 #purchaseplans {
-  img {
-    max-width: 65px;
-    max-height: 65px;
-    vertical-align: center;
+  div {
+    display: flex;
+    justify-content: space-between;
   }
+  img {
+    max-width: 45px;
+    max-height: 45px;
+    vertical-align: center;
+    display: inline-block;
+    margin-right: 10px;
+    
+  }
+  line-height: 45px;
   text-align: left;
   .eventprice {
     text-align: right;
     display: inline-block;
-    justify-self: right;
+    padding-left: 15px;
   }
 }
 
