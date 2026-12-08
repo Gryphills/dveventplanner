@@ -4495,7 +4495,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     //now we draw da clippy
     ctx.save();
     ctx.roundRect(9 + x, 9 + y, 112, 112, 8)
-    ctx.rect(10 + x, 10 + y,  x + ok[0], y + ok[1])
+    ctx.rect(x-10, y-10,  x + ok[0], y + ok[1])
     ctx.clip()
     ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
     ctx.restore()
@@ -4584,6 +4584,44 @@ function updateRecapCard() {
   //canvas.style.transform = 'translate(15%, 15%)'
         
   //addDeco(ctx, 0, 0, 'https://i.postimg.cc/J4WjkgQj/The-Crystal-Castle.webp', 6)
+}
+
+function checkTranspPixels(newImg, offset, newsizex, newsizey) {
+  //console.log(offset)
+  var canvas = document.createElement('canvas');
+  canvas.width = 111;
+  canvas.height = 111;
+  let ctx = canvas.getContext('2d')
+  ctx.drawImage(newImg, -13, -11 + offset, newsizex, newsizey)
+  let topRightTrans = -1
+  let sideLeftTrans = -1
+  let scalingOk = true
+  for (i=0;i<110;i++) {
+    if (isPixelTransparent(110 - i, 0, ctx)) {
+      topRightTrans = 110 - i;
+      //break;
+    }
+    if (isPixelTransparent(0, 109 - i, ctx)) {
+      if (i > 50) {
+        scalingOk = false
+      }
+      sideLeftTrans = 109 - i;
+    }
+    if (topRightTrans != -1 && sideLeftTrans != -1) {
+      //console.log(topRightTrans, sideLeftTrans, scalingOk);
+      break;
+    }
+  }
+  return [topRightTrans, sideLeftTrans, scalingOk]
+}
+
+
+function isPixelTransparent(x, y, ctx) {
+  let pixelData = ctx.getImageData(x, y, 1, 1).data;
+  if (pixelData[3] < 190) {
+    return true
+  }
+  return false
 }
 
 
