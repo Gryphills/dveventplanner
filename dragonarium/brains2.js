@@ -4195,7 +4195,7 @@ function loadEventMarket(marketJson, eventName) {
 
 function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
         let newItem = document.createElement('div')
-        newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventcurrency" style="padding-left: 30px;">${Number(price.replaceAll(',', ''))}</span></p>`
+        newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventcurrency">${Number(price.replaceAll(',', ''))}</span></p>`
         newItem.classList.add(`plans-${decoName.replaceAll(' ', '')}`)
         document.getElementById('purchaseplans').appendChild(newItem)
         console.log(newItem)
