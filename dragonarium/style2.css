@@ -52,6 +52,10 @@ body {
     background-image: url("https://i.postimg.cc/hjZ037r2/Runic-Breeding-Cave.webp");
   }
 }
+.eventcurrency::before {
+    font-weight: bold;
+    content: '🫐';
+}
 
 .eventprice {
   font-weight: bold;
