@@ -4226,8 +4226,8 @@ function purchaseCount(htmEl, amount, price, countType) {
                         //document.getElementById('purchaseplans')
                 } else {
                         let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)
-                        itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) `
-                        itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
+                        itemPlan.children[1].innerHTML = `${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', '')) * newAmount}</span>`
+                        //itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
                 }
                 
         } else {
