@@ -4221,7 +4221,7 @@ function purchaseCount(htmEl, amount, price, countType) {
           //      newAmount = Number(htmEl.value)
         //}
         if (newAmount > 0) {
-                if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)) {
+                if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)) {
                         purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
                         //document.getElementById('purchaseplans')
                 } else {
@@ -4232,7 +4232,7 @@ function purchaseCount(htmEl, amount, price, countType) {
                 
         } else {
                 newAmount = 0
-                document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`).remove()
+                document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`).remove()
         }
         let totalPrice = 0
         for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventcurrency'))) {
