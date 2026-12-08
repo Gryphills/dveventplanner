@@ -6,7 +6,7 @@
 "Illusion: Melted Snow":{"name":"Illusion: Melted Snow","isLimited":true,"size":"1 x 1","permPrice":"n/a","eventPrice":"225","img":"https://i.postimg.cc/T2brhGgB/Illusion-Melted-Snow.webp"},
 "Illusion: Lava":{"name":"Illusion: Lava","isLimited":true,"size":"1 x 1","permPrice":"n/a","eventPrice":"225","img":"https://i.postimg.cc/PfDmNhYB/Illusion-Lava.webp"},
 "Illusion: Snow":{"name":"Illusion: Snow","isLimited":true,"size":"1 x 1","permPrice":"n/a","eventPrice":"225","img":"https://i.postimg.cc/2jW43mnR/Illusion-Snow.webp"},
-"Firewalk":{"name":"Firewalk","isLimited":true,"size":"","permPrice":"n/a","eventPrice":"1,350\n(Unlock Cost)","img":"https://i.postimg.cc/G3Dk9rvC/Firewalk.webp"},
+"Firewalk":{"name":"Firewalk","isLimited":true,"size":"","permPrice":"n/a","eventPrice":"1,350", "img":"https://i.postimg.cc/G3Dk9rvC/Firewalk.webp"},
 "Frozen Volcano":{"name":"Frozen Volcano","isLimited":true,"size":"5 x 5","permPrice":"n/a","eventPrice":"1,900","img":"https://i.postimg.cc/FFSj1m0Q/Frozen-Volcano.webp"},
 "Wonderland Habitat":{"name":"Wonderland Habitat","isLimited":false,"size":"6 X 6","permPrice":"1,000","permCurrency":"gems","dragonCap":"5","dcCap":"4,000,000","eventPrice":"3,400","img":"https://i.postimg.cc/7PzgbDSD/Wonderland-Habitat.webp"},
 "Snowy Firs":{"name":"Snowy Firs","isLimited":true,"size":"2 x 2","eventPrice":"1,700","img":"https://i.postimg.cc/pVjDyxKv/Snowy-Firs.webp"},
