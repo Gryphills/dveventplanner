@@ -4434,16 +4434,14 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
   newImg.onload = function(e) {
     let size = {x: newImg.width, y: newImg.height};
     let ratio = size.x / size.y
-    
     let newsize = {offset: 0, x: 0, y: 0}
     let newSizeMultiplier = 175
-
+          
     if (size.x < size.y) {
       //tall img
       if (ratio > 0.93) {
-        console.log('squarish!', ratio)
+        //console.log('squarish!', ratio)
         newSizeMultiplier = 145
-        
       }
       newsize.smallerSize = 'x'
       newsize.y = newSizeMultiplier
@@ -4453,7 +4451,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       //wide img 
       ratio = size.y / size.x
       if (ratio > 0.93) {
-        console.log('squarish!', ratio)
+        //console.log('squarish!', ratio)
         newSizeMultiplier = 145
       }
       newsize.smallerSize = 'y'
@@ -4461,12 +4459,10 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       newsize.y = newSizeMultiplier * ratio
       if (newsize.y < 130) {
         newsize.offset = (130 - newsize.y) / 2
-        console.log(newsize.y, newsize.offset)
+        //console.log(newsize.y, newsize.offset)
       }
-
     }
     ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
-
     let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
     if (!ok[2]) {
       if (newsize.smallerSize == 'x') {
@@ -4478,14 +4474,12 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       }
       if (newsize.y < 130) {
         newsize.offset = (130 - newsize.y) / 2
-        console.log(newsize.y, newsize.offset)
+        //console.log(newsize.y, newsize.offset)
       }
       ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
     }
-    
     //now we draw da clippy
     ctx.beginPath()
-
     ctx.font = "19px Lexend";
     ctx.fillStyle = 'white'
     ctx.shadowColor = "black";
@@ -4494,7 +4488,6 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.shadowOffsetY = 1;
     ctx.textAlign = "center";
     ctx.fillText(dragonName, 65+x, 146+y, 145);
-    
     ctx.shadowColor = "transparent";
     ctx.roundRect(9 + x, 9 + y, 112, 112, 8)
     ctx.rect(10 + x, 10 + y,  x + ok[0], y + ok[1])
@@ -4502,6 +4495,61 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
     ctx.restore()
   }
+}
+
+function prepRecapCard() {
+  let canvas = document.getElementById('canvass');
+  let ctx = canvas.getContext('2d');
+  //let dragonArray = ['one', 'two', 'three', 'four', 'five', 'siiiix']
+  //recapOrder('a', 'o', {boughtDragons: dragonArray, bredDragons: dragonArray, eggDragons: ['ee', 'aa'], decos: ["oooooo", 'aa', 'e', 't', 'y', 'uu', 'ooo']})
+  let boughtDragonRows = []
+  let bredDragonRows = []
+  let eggDragonRows = []
+  //let dragonRows = []
+  let currentRow = []
+  let lastRowCount = 0
+  for (const dragonBought of dragonArray) {
+    currentRow.push(dragonBought)
+    if (currentRow.length > 3) {
+      dragonRows.push(currentRow)
+      lastRowCount = currentRow.length
+      currentRow = []
+    }
+    //dragonArray.shift()
+  }
+  if (currentRow.length > 0) {
+    dragonRows.push(currentRow)
+    lastRowCount = currentRow.length
+  }
+  let dragonRowCount = dragonRows.length;
+  console.log(dragonRows.shift(), lastRowCount)
+        //800px wide is prolly ok actually?
+        //maybe 750px? or 900
+  let rowCountOffsetStarts = [0, 235, 164, 93, 22]
+  let decoRowCountOffsetStarts = [0, ]
+        
+  //Add +142 to the number for each subsequent dragon start
+  //margin between is 12, 22 on the sides for 4
+  //for 3: 93 on sides/to start
+        
+  drawDragonCube(ctx, 0, 0, 'https://i.postimg.cc/tT0rpDH7/Fubuki-Dragon-Adult.webp', 'aa!')
+  ctx.beginPath()
+  ctx.roundRect(122, 222, 104, 104, 6)
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#3e3f3e';
+  ctx.fillStyle = '#626262';
+  ctx.fill();
+  ctx.stroke();
+  //then the inenner guy:
+  ctx.beginPath()
+  ctx.roundRect(127, 227, 94, 94, 6)
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#191919';
+  ctx.fillStyle = '#292929';
+  ctx.fill();
+  //canvas.style.scale = 1.5
+  //canvas.style.transform = 'translate(15%, 15%)'
+  addDeco(ctx, 0, 0, 'https://i.postimg.cc/J4WjkgQj/The-Crystal-Castle.webp', 6)
 }
 
 
