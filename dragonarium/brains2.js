@@ -4544,7 +4544,7 @@ function updateRecapCard() {
         //800px wide is prolly ok actually?
         //maybe 750px? or 900
 
-  let rowCountOffsetStarts = [0, 22, 93, 164, 235]
+  let rowCountOffsetStarts = [0, 235, 164, 93, 22]
   //let 
   //let decoRowCountOffsetStarts = [0, 22, ]
         
