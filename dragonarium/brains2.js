@@ -4440,7 +4440,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
 
   //then dragonImg:
   let newImg = new Image()
-  newImg.crossOrigin = "Use-Credentials";
+  //newImg.crossOrigin = "Use-Credentials";
+        //document.getElementById.after(newImg)
   newImg.src = dragonImg;
 
   newImg.onload = function(e) {
@@ -4499,6 +4500,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
     ctx.restore()
      console.log('image drawn!')
+          //newImg.remove()
   }
 }
 
