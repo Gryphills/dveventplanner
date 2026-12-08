@@ -4175,7 +4175,7 @@ function saveEventMarket() {
 function loadEventMarket(marketJson, eventName) {
         let eventHtml = '<div style="display:flex; flex-wrap: wrap;">'
         for (const item of Object.keys(marketJson)) {
-                console.log(item)
+                //console.log(item)
                 let html = eventMarketItemTemplate(marketJson[item])
                 eventHtml += html
         }
@@ -4223,7 +4223,7 @@ function purchaseCount(htmEl, amount, price, countType) {
         }
         if (newAmount > 0) {
                 if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)) {
-                        purchasePlanTemplate(newAmount, price, decoName, htmEl)
+                        purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
                         //document.getElementById('purchaseplans')
                 } else {
                         let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)
@@ -4311,7 +4311,7 @@ function eventMarketItemTemplate(data) {
         <div class="eventpurchasenumber purchasedcount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'bought')">-</div>
                 <label>Purchased: 
-                        <input type="number" class="purchasedcount" min=0 value=0 oninput="purchaseCount(this, 0, '${data.eventPrice}', 'bought')">
+                        <input type="number" class="purchasedcount" min=0 onchange="purchaseCount(this, 0, '${data.eventPrice}', 'bought')">
                 </label>
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'bought')">+</div>
         </div>
