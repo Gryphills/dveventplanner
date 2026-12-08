@@ -4216,7 +4216,7 @@ function purchaseCount(htmEl, amount, price, countType) {
                 } else {
                         newAmount = Number(amount)
                 }
-                htmEl.parentElement.querySelector('input').value = Number(eventMarket.decos[decoName][countType])
+                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(eventMarket.decos[decoName][countType])
         } //else {
           //      newAmount = Number(htmEl.value)
         //}
