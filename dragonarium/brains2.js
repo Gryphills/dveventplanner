@@ -4198,6 +4198,7 @@ function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
         newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventprice" style="padding-left: 30px;">${price}</span></p>`
         newItem.classList.add(`plans-${decoName}`)
         document.getElementById('purchaseplans').appendChild(newItem)
+        console.log(newItem)
 }
 
 
@@ -4216,28 +4217,28 @@ function purchaseCount(htmEl, amount, price, countType) {
                 } else {
                         newAmount = Number(amount)
                 }
-                htmEl.parentElement.querySelector('input').value = Number(eventMarket.decos[decoName][countType])
+                htmEl.parentElement.querySelector('').value = Number(eventMarket.decos[decoName][countType])
         } else {
                 newAmount = Number(htmEl.value)
-                if (newAmount > 0) {
-                        if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)) {
-                                purchasePlanTemplate(newAmount, price, decoName, htmEl)
-                                //document.getElementById('purchaseplans')
-                        } else {
-                                let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)
-                                itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) - `
-                                itemPlan.querySelector('.eventprice').textContent = `${Number(price) * newAmount}`
-                        }
-                        
-                } else {
-                        document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`).remove()
-                }
-                let totalPrice = 0
-                for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventprice'))) {
-                        totalPrice += Number(price.textContent)
-                }
-                document.getElementById('calculatedtotalplans').textContent = totalPrice
         }
+        if (newAmount > 0) {
+                if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)) {
+                        purchasePlanTemplate(newAmount, price, decoName, htmEl)
+                        //document.getElementById('purchaseplans')
+                } else {
+                        let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)
+                        itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) - `
+                        itemPlan.querySelector('.eventprice').textContent = `${Number(price) * newAmount}`
+                }
+                
+        } else {
+                document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`).remove()
+        }
+        let totalPrice = 0
+        for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventprice'))) {
+                totalPrice += Number(price.textContent)
+        }
+        document.getElementById('calculatedtotalplans').textContent = totalPrice
         eventMarket.decos[decoName][countType] = newAmount
 
         /*if (eventMarket[decoName]) {
@@ -4303,7 +4304,7 @@ function eventMarketItemTemplate(data) {
          decoHtml += `<div class="eventpurchasenumber plannercount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'planner')">-</div>
                 <label>Spending Planner: 
-                        <input type="number" class="plannercount" min=0 value=0 oninput="purchaseCount(this, 0, '${data.eventPrice}', 'bought')">
+                        <input type="number" class="plannercount" min=0 onchange="purchaseCount(this, -1, '${data.eventPrice}', 'bought')">
                 </label>
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'planner')">+</div>
         </div>
