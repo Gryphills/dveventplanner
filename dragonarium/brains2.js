@@ -4534,7 +4534,7 @@ function updateRecapCard() {
   
         
   let dragonRowCount = dragonRows.length;
-  console.log(dragonRows.shift(), lastRowCount)
+  //console.log(dragonRows.shift(), lastRowCount)
         //800px wide is prolly ok actually?
         //maybe 750px? or 900
 
