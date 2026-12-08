@@ -1582,7 +1582,7 @@ p.eventprice {
     vertical-align: center;
     display: inline-block;
     margin-right: 10px;
-    
+    object-fit: contain;
   }
   line-height: 45px;
   text-align: left;
