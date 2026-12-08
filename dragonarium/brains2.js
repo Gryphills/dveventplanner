@@ -4444,6 +4444,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
   newImg.src = dragonImg;
 
   newImg.onload = function(e) {
+    console.log('img loaded!')
     let size = {x: newImg.width, y: newImg.height};
     let ratio = size.x / size.y
     let newsize = {offset: 0, x: 0, y: 0}
