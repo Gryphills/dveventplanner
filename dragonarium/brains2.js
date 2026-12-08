@@ -4237,7 +4237,7 @@ function purchaseCount(htmEl, amount, price, countType) {
         }
         let totalPrice = 0
         for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventcurrency'))) {
-                totalPrice += Number(price.textContent.replaceAll(',', '')
+                totalPrice += Number(price.textContent.replaceAll(',', ''))
         }
         document.getElementById('calculatedtotalplans').textContent = totalPrice
         eventMarket.decos[decoName][countType] = newAmount
