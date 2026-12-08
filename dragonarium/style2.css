@@ -1598,6 +1598,11 @@ p.eventprice {
   font-size:large;
 }
 
+#eventdataholder {
+  padding-left: 5%;
+  padding-right: 5%;
+  justify-content:center;
+}
  /*.targetcard.socialsearch {
  width: auto;
   height: 75px;
