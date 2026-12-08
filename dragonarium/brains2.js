@@ -4357,6 +4357,106 @@ window
 }
 
 
+////recap card things
+
+function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
+  ctx.roundRect(x, y, 130, 155, 8)
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#3e3f3e';
+  ctx.fillStyle = '#626262';
+  
+  ctx.fill();
+  ctx.stroke();
+
+  //then the inenner guy:
+  ctx.beginPath()
+  ctx.roundRect(7 + x, 7 + y, 116, 116, 8)
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#191919';
+  ctx.fillStyle = '#292929';
+  ctx.fill();
+  ctx.stroke();
+  ctx.save();
+
+  //then dragonImg:
+  let newImg = new Image()
+  newImg.crossOrigin = "anonymous";
+  newImg.src = dragonImg;
+
+  newImg.onload = function(e) {
+    let size = {x: newImg.width, y: newImg.height};
+    let ratio = size.x / size.y
+    
+    let newsize = {offset: 0, x: 0, y: 0}
+    let newSizeMultiplier = 175
+
+    if (size.x < size.y) {
+      //tall img
+      if (ratio > 0.93) {
+        console.log('squarish!', ratio)
+        newSizeMultiplier = 145
+        
+      }
+      newsize.smallerSize = 'x'
+      newsize.y = newSizeMultiplier
+      newsize.x = newSizeMultiplier * ratio
+
+    } else {
+      //wide img 
+      ratio = size.y / size.x
+      if (ratio > 0.93) {
+        console.log('squarish!', ratio)
+        newSizeMultiplier = 145
+      }
+      newsize.smallerSize = 'y'
+      newsize.x = newSizeMultiplier
+      newsize.y = newSizeMultiplier * ratio
+      if (newsize.y < 130) {
+        newsize.offset = (130 - newsize.y) / 2
+        console.log(newsize.y, newsize.offset)
+      }
+
+    }
+    ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
+
+    let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
+    if (!ok[2]) {
+      if (newsize.smallerSize == 'x') {
+        newsize.y = 145
+        newsize.x = 145 * ratio
+      } else {
+        newsize.x = 145
+        newsize.y = 145 * ratio
+      }
+      if (newsize.y < 130) {
+        newsize.offset = (130 - newsize.y) / 2
+        console.log(newsize.y, newsize.offset)
+      }
+      ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
+    }
+    
+    //now we draw da clippy
+    ctx.beginPath()
+
+    ctx.font = "19px Lexend";
+    ctx.fillStyle = 'white'
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+    ctx.textAlign = "center";
+    ctx.fillText(dragonName, 65+x, 146+y, 145);
+    
+    ctx.shadowColor = "transparent";
+    ctx.roundRect(9 + x, 9 + y, 112, 112, 8)
+    ctx.rect(10 + x, 10 + y,  x + ok[0], y + ok[1])
+    ctx.clip()
+    ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
+    ctx.restore()
+  }
+}
+
+
 document.addEventListener("DOMContentLoaded", function() {
     console.log('loaded dom!');
     allDragonData = JSON.parse(document.getElementById('dragondata').textContent);
