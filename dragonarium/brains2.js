@@ -4195,7 +4195,7 @@ function loadEventMarket(marketJson, eventName) {
 
 function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
         let newItem = document.createElement('div')
-        newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventprice" style="padding-left: 30px;">${price}</span></p>`
+        newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventcurrency" style="padding-left: 30px;">${Number(price.replaceAll(',', ''))}</span></p>`
         newItem.classList.add(`plans-${decoName.replaceAll(' ', '')}`)
         document.getElementById('purchaseplans').appendChild(newItem)
         console.log(newItem)
@@ -4228,15 +4228,16 @@ function purchaseCount(htmEl, amount, price, countType) {
                 } else {
                         let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)
                         itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) - `
-                        itemPlan.querySelector('.eventprice').textContent = `${Number(price) * newAmount}`
+                        itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
                 }
                 
         } else {
+                
                 document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`).remove()
         }
         let totalPrice = 0
-        for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventprice'))) {
-                totalPrice += Number(price.textContent)
+        for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventcurrency'))) {
+                totalPrice += Number(price.textContent.replaceAll(',', '')
         }
         document.getElementById('calculatedtotalplans').textContent = totalPrice
         eventMarket.decos[decoName][countType] = newAmount
