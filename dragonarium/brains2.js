@@ -4196,6 +4196,11 @@ function loadEventMarket(marketJson, eventName) {
         
 }
 
+function plannerRecap(tabName, tabtoHide) {
+        document.getElementById(tabName).classList.remove('hidden')
+        document.getElementById(tabtoHide).classList.add('hidden')
+}
+
 function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
         let newItem = document.createElement('div')
         newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', ''))}</span></p>`
