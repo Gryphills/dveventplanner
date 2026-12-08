@@ -4240,28 +4240,29 @@ function purchaseCount(htmEl, amount, price, countType) {
         } //else {
           //      newAmount = Number(htmEl.value)
         //}
-        if (newAmount > 0) {
-                if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)) {
-                        purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
-                        //document.getElementById('purchaseplans')
+        if (key == 'planner') {
+                if (newAmount > 0) {
+                        if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)) {
+                                purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
+                                //document.getElementById('purchaseplans')
+                        } else {
+                                let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)
+                                itemPlan.children[1].innerHTML = `${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', '').replaceAll(':', '')) * newAmount}</span>`
+                                //itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
+                        }
+                        
                 } else {
-                        let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)
-                        itemPlan.children[1].innerHTML = `${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', '').replaceAll(':', '')) * newAmount}</span>`
-                        //itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
+                        newAmount = 0
+                        document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`).remove()
                 }
-                
-        } else {
-                newAmount = 0
-                document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`).remove()
+                let totalPrice = 0
+                for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventcurrency'))) {
+                        totalPrice += Number(price.textContent.replaceAll(',', ''))
+                }
+                document.getElementById('calculatedtotalplans').textContent = totalPrice
+                eventMarket.decos[decoName][countType] = newAmount
+                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
         }
-        let totalPrice = 0
-        for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventcurrency'))) {
-                totalPrice += Number(price.textContent.replaceAll(',', ''))
-        }
-        document.getElementById('calculatedtotalplans').textContent = totalPrice
-        eventMarket.decos[decoName][countType] = newAmount
-        htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
-        
 
         /*if (eventMarket[decoName]) {
                 eventMarket[decoName] = Number(eventMarket[decoName]) + Number(amount)
