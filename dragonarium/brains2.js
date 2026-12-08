@@ -4190,6 +4190,13 @@ function loadEventMarket(marketJson, eventName) {
         
 }
 
+function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
+        let newItem = document.createElement('div')
+        newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventprice" style="padding-left: 30px;">${price}</span></p>`
+        newItem.classList.add(`plans-${decoName}`)
+        document.getElementById('purchaseplans').appendChild(newItem)
+}
+
 
 function purchaseCount(htmEl, amount, price, countType) {
         let currentEvent = document.getElementById('eventdataholder').dataset.loadedEvent
@@ -4201,16 +4208,35 @@ function purchaseCount(htmEl, amount, price, countType) {
         if (htmEl.classList.contains('purchasebutton')) {
         
                 if (eventMarket.decos[decoName][countType]) {
-                        eventMarket.decos[decoName][countType] = Number(eventMarket.decos[decoName][countType]) + Number(amount)
+                        newAmount = Number(eventMarket.decos[decoName][countType]) + Number(amount)
+                        
                 } else {
-                        eventMarket.decos[decoName][countType] = Number(amount)
+                        newAmount = Number(amount)
                 }
                 htmEl.parentElement.querySelector('input').value = Number(eventMarket.decos[decoName][countType])
         } else {
-                eventMarket.decos[decoName][countType] = Number(htmEl.value)
+                newAmount = Number(htmEl.value)
+                if (newAmount > 0) {
+                        if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)) {
+                                purchasePlanTemplate(newAmount, price, decoName, htmEl)
+                                //document.getElementById('purchaseplans')
+                        } else {
+                                let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)
+                                itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) - `
+                                itemPlan.querySelector('.eventprice').textContent = `${Number(price) * newAmount}`
+                        }
+                        
+                } else {
+                        document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`).remove()
+                }
+                let totalPrice = 0
+                for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventprice')) {
+                        totalPrice += Number(price.textContent)
+                }
+                document.getElementById('calculatedtotalplans').textContent = totalPrice
         }
-        console.log(eventMarket)
-        
+        eventMarket.decos[decoName][countType] = newAmount
+
         /*if (eventMarket[decoName]) {
                 eventMarket[decoName] = Number(eventMarket[decoName]) + Number(amount)
                 
