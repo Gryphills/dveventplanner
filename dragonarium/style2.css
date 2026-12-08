@@ -1547,6 +1547,20 @@ body {
   }
 }
 
+#purchaseplans {
+  img {
+    max-width: 65px;
+    max-height: 65px;
+    vertical-align: center;
+  }
+  text-align: left;
+  .eventprice {
+    text-align: right;
+    display: inline-block;
+    justify-self: right;
+  }
+}
+
  /*.targetcard.socialsearch {
  width: auto;
   height: 75px;
