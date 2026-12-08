@@ -4230,7 +4230,7 @@ function purchaseCount(htmEl, amount, price, countType) {
                         document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`).remove()
                 }
                 let totalPrice = 0
-                for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventprice')) {
+                for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventprice'))) {
                         totalPrice += Number(price.textContent)
                 }
                 document.getElementById('calculatedtotalplans').textContent = totalPrice
