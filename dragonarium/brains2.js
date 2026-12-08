@@ -4240,7 +4240,7 @@ function purchaseCount(htmEl, amount, price, countType) {
         } //else {
           //      newAmount = Number(htmEl.value)
         //}
-        if (key == 'planner') {
+        if (countType == 'planner') {
                 if (newAmount > 0) {
                         if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)) {
                                 purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
