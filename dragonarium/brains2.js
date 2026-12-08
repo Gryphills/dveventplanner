@@ -4379,29 +4379,29 @@ function marketbutton(htmEl, key) {
         } else {
                 eventMarket[key].splice(eventMarket[key].indexOf(dragonName), 1)
         }
-        console.log(eventMarket)
+        
+        //saveEventMarket()
+        updateRecapCard()
+        //console.log(eventMarket)
 }
 
-function updateRecapCard() {
-        //eventMarket
-}
 
 function fetchEventMarket(eventName) {
         
 const requestedEvent = new Request(`https://gryphills.github.io/dveventplanner/eventmarkets/${eventName}.JSON`);
 
-window
-  .fetch(requestedEvent)
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-    return response.text();
-  })
-  .then((response) => {
-          loadEventMarket(JSON.parse(response), eventName)
-  //console.log(response)
-  });
+        window
+          .fetch(requestedEvent)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.text();
+          })
+          .then((response) => {
+                  loadEventMarket(JSON.parse(response), eventName)
+          //console.log(response)
+          });
 }
 
 
@@ -4497,43 +4497,67 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
   }
 }
 
-function prepRecapCard() {
-  let canvas = document.getElementById('canvass');
+function getDragonMarketThings(key) {
+        let currentRow = []
+        let dragonsArray = []
+        if (eventMarket.bredDragons){
+          for (const dragonName of eventMarket[key]) {
+             currentRow.push(dragonName)
+             if (currentRow.length > 3) {
+                dragonsArray.push(currentRow)
+                lastRowCount = currentRow.length
+                currentRow = []
+             }
+          }
+        }
+        if (currentRow.length > 0) {
+            dragonsArray.push(currentRow)
+            lastRowCount = currentRow.length
+        }
+        return dragonsArray
+}
+
+function updateRecapCard() {
+  let canvas = document.getElementById('eventrecapcard');
   let ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  canvas.width = 600
+  canvas.height = 900
   //let dragonArray = ['one', 'two', 'three', 'four', 'five', 'siiiix']
   //recapOrder('a', 'o', {boughtDragons: dragonArray, bredDragons: dragonArray, eggDragons: ['ee', 'aa'], decos: ["oooooo", 'aa', 'e', 't', 'y', 'uu', 'ooo']})
-  let boughtDragonRows = []
-  let bredDragonRows = []
-  let eggDragonRows = []
-  //let dragonRows = []
-  let currentRow = []
-  let lastRowCount = 0
-  for (const dragonBought of dragonArray) {
-    currentRow.push(dragonBought)
-    if (currentRow.length > 3) {
-      dragonRows.push(currentRow)
-      lastRowCount = currentRow.length
-      currentRow = []
-    }
-    //dragonArray.shift()
-  }
-  if (currentRow.length > 0) {
-    dragonRows.push(currentRow)
-    lastRowCount = currentRow.length
-  }
+  let boughtDragonRows = getDragonMarketThings('bredReg')
+  let riftDragonRows = getDragonMarketThings('bredRift')
+  let bredDragonRows = getDragonMarketThings('bredReg')
+  //let eggDragonRows = 
+  //let marketDecoRows = getDragonMarketThings(
+
+  
+        
   let dragonRowCount = dragonRows.length;
   console.log(dragonRows.shift(), lastRowCount)
         //800px wide is prolly ok actually?
         //maybe 750px? or 900
-  let rowCountOffsetStarts = [0, 235, 164, 93, 22]
-  let decoRowCountOffsetStarts = [0, ]
+
+  let rowCountOffsetStarts = [0, 22, 93, 164, 235]
+  //let 
+  //let decoRowCountOffsetStarts = [0, 22, ]
         
   //Add +142 to the number for each subsequent dragon start
   //margin between is 12, 22 on the sides for 4
   //for 3: 93 on sides/to start
         
-  drawDragonCube(ctx, 0, 0, 'https://i.postimg.cc/tT0rpDH7/Fubuki-Dragon-Adult.webp', 'aa!')
-  ctx.beginPath()
+  
+  for (const row of bredDragonRows) {
+        let colOffset = row.length
+        let currentGuyIdx = 0
+        let yoffset = 55 + (bredDragonRows.indexOf(row) * 167)
+        for (const dragonName of row) {
+                drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 142)), yoffset, allDragonImgs[dragonName].Adult, dragonName)
+        }
+  }
+        
+  //drawDragonCube(ctx, 0, 0, 'https://i.postimg.cc/tT0rpDH7/Fubuki-Dragon-Adult.webp', 'aa!')
+  /*ctx.beginPath()
   ctx.roundRect(122, 222, 104, 104, 6)
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#3e3f3e';
@@ -4546,10 +4570,11 @@ function prepRecapCard() {
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#191919';
   ctx.fillStyle = '#292929';
-  ctx.fill();
+  ctx.fill();*/
   //canvas.style.scale = 1.5
   //canvas.style.transform = 'translate(15%, 15%)'
-  addDeco(ctx, 0, 0, 'https://i.postimg.cc/J4WjkgQj/The-Crystal-Castle.webp', 6)
+        
+  //addDeco(ctx, 0, 0, 'https://i.postimg.cc/J4WjkgQj/The-Crystal-Castle.webp', 6)
 }
 
 
