@@ -4203,7 +4203,7 @@ function purchaseCount(htmEl, amount, price, countType) {
         let decoName = htmEl.closest('.deco').id.substring(6)
         let newAmount = 0
 
-        if (!eventMarket.decos[decoName]) {eventMarket[decoName] = {}}
+        if (!eventMarket.decos[decoName]) {eventMarket.decos[decoName] = {}}
 
         if (htmEl.classList.contains('purchasebutton')) {
         
