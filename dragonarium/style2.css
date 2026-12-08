@@ -1599,10 +1599,13 @@ p.eventprice {
 }
 
 .eventplannerrecap {
+  width: 95%;
+  padding-top: 20px;
   @media (min-width: 800px) {
     position: sticky;
     height: fit-content;
     top: 0px;
+    width: 35%;
   }
 }
 
