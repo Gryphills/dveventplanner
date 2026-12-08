@@ -4323,6 +4323,8 @@ function eventMarketItemTemplate(data) {
                         if (eventMarket.decos[data.name].bought) {
                                 boughtCount = eventMarket.decos[data.name].bought
                         }
+                }
+        }
          decoHtml += `<p style="text-align:center;font-weight:bold;">Spending Planner:</p>
             <div class="eventpurchasenumber plannercount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'planner')">-</div>
