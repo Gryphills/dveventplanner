@@ -4184,9 +4184,12 @@ function loadEventMarket(marketJson, eventName) {
         document.getElementById('eventdataholder').dataset.loadedEvent = eventName
         if (eventObj[eventName]) {
                 eventMarket = eventObj[eventName]
-                if (eventMarket.decos) {
-                        //for (const
-                }
+                /*if (eventMarket.decos) {
+                        for (const decoName of Object.keys(eventMarket.decos)) {
+                                let decobox = document.getElementById(`event-${decoName}`)
+                                
+                        }
+                }*/
         } else {
                 eventMarket = {}
         }
@@ -4297,17 +4300,33 @@ function eventMarketItemTemplate(data) {
         decoHtml += `</div><div>`
         if (isdragon) {
                  decoHtml += `<div class='marketbuttons'>
-                                        <div  onclick="marketbutton(this, 'bredReg')">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
+                                        <div ` 
+                if (eventMarket.bredReg) {
+                        if (eventMarket.bredReg.includes(data.name)) {
+                                decoHtml += ` class="toggled" `
+                        }
+                }
+                                        decoHtml += ` onclick="marketbutton(this, 'bredReg')">❤<div class="tooltip">Bred Dragon during Event (non-traited)</div></div>
                                         <div onclick="marketbutton(this, 'bredRift')"><img width="30px" src="https://i.postimg.cc/dt1ZQVYx/riftbuttonpurple.png" loading="lazy"><div class="tooltip">Bred Traited Dragon during Event</div></div>
                                         
                                 </div>`
                 //<div onclick="marketbutton(this, 'bought', ${data.name})">🫐<div class="tooltip">Bought during Event</div></div>
         }
+        let boughtCount = 0
+        let planCount = 0
+        if (eventMarket.decos) {
+                if (eventMarket.decos[data.name]) {
+                        if (eventMarket.decos[data.name].planner) {
+                                planCount = eventMarket.decos[data.name].planner
+                        }
+                        if (eventMarket.decos[data.name].bought) {
+                                boughtCount = eventMarket.decos[data.name].bought
+                        }
          decoHtml += `<p style="text-align:center;font-weight:bold;">Spending Planner:</p>
             <div class="eventpurchasenumber plannercount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'planner')">-</div>
                 
-                        <p type="number" class="plannercount countNum">0</p>
+                        <p type="number" class="plannercount countNum">${planCount}</p>
 
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'planner')">+</div>
         </div>
@@ -4315,7 +4334,7 @@ function eventMarketItemTemplate(data) {
         <div class="eventpurchasenumber purchasedcount">
                 <div class="purchasebutton" onclick="purchaseCount(this, -1, '${data.eventPrice}', 'bought')">-</div>
                 
-                        <p class="purchasedcount countNum">0</p>
+                        <p class="purchasedcount countNum">${boughtCount}</p>
 
                 <div class="purchasebutton" onclick="purchaseCount(this, 1, '${data.eventPrice}', 'bought')">+</div>
         </div>
