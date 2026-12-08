@@ -273,9 +273,12 @@ Download DragonVale:
         
         <div style="display:flex; flex-wrap: wrap; justify-content: center;">
           
-          <div>
-            
-          <div>
+          <div class="eventplannerrecap">
+            <div style="display:flex">
+              <div class="button toggled" onclick="plannerRecap('plannertabdiv', 'eventrecapcard')">Spending Planner</div>
+              <div class="button" onclick="plannerRecap('eventrecapcard','plannertabdiv')">Event Recap</div>
+            </div>
+          <div id="plannertabdiv">
                   <div class="eventcurrencyinput hidden">
                       <label>Current Event Currency:
                               <input id="currentEventCurrency" type="number" min=0 value=0>
@@ -287,6 +290,7 @@ Download DragonVale:
                   </div>
             
               <div class="topinfo" style="width: 75%;padding-right: 18px; padding-left: 28px;">
+                <h3>Spending Planner:</h3>
                 <div id="purchaseplans">
                 </div>
                 <p id="calculatedtotalplans" class="eventprice"></p>
