@@ -4196,7 +4196,7 @@ function loadEventMarket(marketJson, eventName) {
 function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
         let newItem = document.createElement('div')
         newItem.innerHTML = `<img src=${htmEl.querySelector('img').src} > <p>${decoName}  (x${newAmount}) - <span class="eventprice" style="padding-left: 30px;">${price}</span></p>`
-        newItem.classList.add(`plans-${decoName}`)
+        newItem.classList.add(`plans-${decoName.replaceAll(' ', '')}`)
         document.getElementById('purchaseplans').appendChild(newItem)
         console.log(newItem)
 }
@@ -4222,17 +4222,17 @@ function purchaseCount(htmEl, amount, price, countType) {
                 newAmount = Number(htmEl.value)
         }
         if (newAmount > 0) {
-                if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)) {
+                if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)) {
                         purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
                         //document.getElementById('purchaseplans')
                 } else {
-                        let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`)
+                        let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`)
                         itemPlan.children[1].textContent = `${decoName}  (x${newAmount}) - `
                         itemPlan.querySelector('.eventprice').textContent = `${Number(price) * newAmount}`
                 }
                 
         } else {
-                document.getElementById('purchaseplans').querySelector(`.plans-${decoName}`).remove()
+                document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '')}`).remove()
         }
         let totalPrice = 0
         for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventprice'))) {
