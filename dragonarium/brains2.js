@@ -4504,7 +4504,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
 function getDragonMarketThings(key) {
         let currentRow = []
         let dragonsArray = []
-        if (eventMarket.bredDragons){
+        if (eventMarket[key]){
           for (const dragonName of eventMarket[key]) {
              currentRow.push(dragonName)
              if (currentRow.length > 3) {
