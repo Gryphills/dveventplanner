@@ -4184,6 +4184,9 @@ function loadEventMarket(marketJson, eventName) {
         document.getElementById('eventdataholder').dataset.loadedEvent = eventName
         if (eventObj[eventName]) {
                 eventMarket = eventObj[eventName]
+                if (eventMarket.decos) {
+                        //for (const
+                }
         } else {
                 eventMarket = {}
         }
@@ -4202,7 +4205,7 @@ function purchaseCount(htmEl, amount, price, countType) {
         let currentEvent = document.getElementById('eventdataholder').dataset.loadedEvent
         let decoName = htmEl.closest('.deco').id.substring(6)
         let newAmount = 0
-
+        if (!eventMarket.decos) {eventMarket.decos = {})
         if (!eventMarket.decos[decoName]) {eventMarket.decos[decoName] = {}}
 
         if (htmEl.classList.contains('purchasebutton')) {
