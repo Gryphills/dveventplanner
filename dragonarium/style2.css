@@ -1494,6 +1494,8 @@ body {
 
 .eventpurchasenumber  {
   display:flex;
+  justify-content: center;
+  
   .minibuttons {
     height: fit-content;
   }
@@ -1520,6 +1522,17 @@ body {
     padding: 6px;
     border-radius: 6px;
     margin: 4px;
+  }
+  .countNum {
+    background-color: #cac5f0;
+    border: 2px solid #442a5f;
+    color: #442a5f;
+    padding: 6px;
+    border-radius: 6px;
+    margin: 4px;
+    margin-left: 25px;
+    margin-right: 25px;
+    min-width: 45px;
   }
 }
 
