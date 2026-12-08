@@ -4196,9 +4196,21 @@ function loadEventMarket(marketJson, eventName) {
         
 }
 
-function plannerRecap(tabName, tabtoHide) {
+function plannerRecap(htmEl, tabName, tabtoHide) {
         document.getElementById(tabName).classList.remove('hidden')
         document.getElementById(tabtoHide).classList.add('hidden')
+        let otherButton = htmEl.nextElementSibling
+        if (!otherButton) {
+                otherButton = htmEl.previousElementSibling
+        }
+        if (htmEl.classList.contains('toggled')) {
+                htmEl.classList.remove('toggled')
+                otherButton.classList.add('toggled')
+
+        } else {
+                htmEl.classList.add('toggled')
+                otherButton.classList.remove('toggled')
+        }
 }
 
 function purchasePlanTemplate(newAmount, price, decoName, htmEl) {
