@@ -4693,7 +4693,7 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   ctx.fillStyle = 'white'
   ctx.fill()
   document.getElementById('plannertabdiv').appendChild(canvas)
-  console.log(isPixelTransparent(topRightTrans - 2), topRightTrans - 2)
+  console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   return [topRightTrans, sideLeftTrans, scalingOk]
 }
 
