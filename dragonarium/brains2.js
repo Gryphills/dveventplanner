@@ -2540,6 +2540,7 @@ function highestNewOdds(caveId = 'n/a') {
           runicPairs.sort(sortingNewOdds)
           console.log(runicPairs[0], runicPairs[1])
           runicPairs.sort(sortingRunicOdds)
+          console.log(runicPairs[0], runicPairs[1])
           //console.log(runicPairs[0])
           /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
@@ -2580,9 +2581,9 @@ function highestNewOdds(caveId = 'n/a') {
                         let thisHtml = pairTemplate(pair)
                         //console.log(thisHtml)
                         
-                        thisHtml = thisHtml.split('<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)')[0].split('</p><div class="otherss">')[0] 
-                        thisHtml += `<h5 style="margin-bottom:0px;margin-top:0px;">Odds of getting an uncollected egg for the Runic Caves:</h5><p>${Math.round(Number(pair.runicOdds)*10000)/100}%</p>`
-                        thisHtml += '</div></div>'
+                        //thisHtml = thisHtml.split('<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)')[0].split('</p><div class="otherss">')[0] 
+                        //thisHtml += `<h5 style="margin-bottom:0px;margin-top:0px;">Odds of getting an uncollected egg for the Runic Caves:</h5><p>${Math.round(Number(pair.runicOdds)*10000)/100}%</p>`
+                        //thisHtml += '</div></div>'
                         newguyhtml += thisHtml
                 }
         }
