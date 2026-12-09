@@ -4496,7 +4496,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let size = {x: newImg.width, y: newImg.height};
     let ratio = size.x / size.y
     let newsize = {offset: 0, x: 0, y: 0}
-    let newSizeMultiplier = 135
+    let newSizeMultiplier = 130
           
     if (size.x < size.y) {
       let tallExceptions = ['Snowpocalypse']
@@ -4504,20 +4504,20 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       //tall img
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
-        newSizeMultiplier = 120
+        newSizeMultiplier = 115
       }
       if (ratio < 0.59) {
-        newSizeMultiplier = 155
+        newSizeMultiplier = 145
       }
       if (tallExceptions.includes(dragonName)) {
-        newSizeMultiplier = 110
-              newsize.offset = 30
+        newSizeMultiplier = 100
+              newsize.offset = -45
       }
       newsize.smallerSize = 'x'
       newsize.y = newSizeMultiplier
       newsize.x = newSizeMultiplier * ratio
       if (newsize.y < 83) {
-        newsize.offset = (83 - newsize.y) / 2
+        newsize.offset = (84 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
       }
 
@@ -4547,7 +4547,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newsize.y = 100 * ratio
       }
       if (newsize.y < 83) {
-        newsize.offset = (83 - newsize.y) / 2
+        newsize.offset = (84 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
       }
       ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
