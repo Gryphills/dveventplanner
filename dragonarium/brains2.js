@@ -4259,7 +4259,7 @@ function purchaseCount(htmEl, amount, price, countType) {
         if (!eventMarket.decos) {eventMarket.decos = {}}
         if (!eventMarket.boughtDragons) {eventMarket.boughtDragons = {}}
         let dragonOrDecos = 'decos'
-        if (allDragonNames.includes(decoName) {
+        if (allDragonNames.includes(decoName)) {
                 dragonOrDecos = 'boughtDragons'
         }
         if (!eventMarket[dragonOrDecos][decoName]) {eventMarket[dragonOrDecos][decoName] = {}}
