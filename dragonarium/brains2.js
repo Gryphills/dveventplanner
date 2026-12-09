@@ -4574,6 +4574,7 @@ function getDragonMarketThings(key) {
 function updateRecapCard() {
         
   let boughtDragonArray = []
+  if (!eventMarket.boughtDragons) {eventMarket.boughtDragons = []}
   for (const dragonName of Object.keys(eventMarket.boughtDragons)) {
         if (eventMarket.boughtDragons[dragonName].bought) {
                 if (eventMarket.boughtDragons[dragonName].bought > 0) {
