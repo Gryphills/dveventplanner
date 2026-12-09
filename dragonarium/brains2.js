@@ -4654,6 +4654,14 @@ function isPixelTransparent(x, y, ctx) {
   return false
 }
 
+function toggleButton(element) {
+        if (element.classList.contains('toggled')) {
+                element.classList.remove('toggled')
+        } else {
+                element.classList.add('toggled')
+        }
+}
+
 
 document.addEventListener("DOMContentLoaded", function() {
     console.log('loaded dom!');
