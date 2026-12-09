@@ -4636,6 +4636,7 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   let topRightTrans = -1
   let sideLeftTrans = -1
   let topLeftTrans = -1
+  let scalingOk = true
   for (i=0;i<110;i++) {
     if (isPixelTransparent(110 - i, 0, ctx) && topRightTrans == -1) {
       topRightTrans = 110 - i;
