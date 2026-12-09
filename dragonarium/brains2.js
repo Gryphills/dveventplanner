@@ -4511,8 +4511,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       newsize.smallerSize = 'x'
       newsize.y = newSizeMultiplier
       newsize.x = newSizeMultiplier * ratio
-      if (newsize.y < 110) {
-        newsize.offset = (110 - newsize.y) / 2
+      if (newsize.y < 83) {
+        newsize.offset = (83 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
       }
 
@@ -4541,8 +4541,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newsize.x = 100
         newsize.y = 100 * ratio
       }
-      if (newsize.y < 110) {
-        newsize.offset = (110 - newsize.y) / 2
+      if (newsize.y < 83) {
+        newsize.offset = (83 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
       }
       ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
@@ -4551,7 +4551,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.save();
     ctx.beginPath();
     let clipZone = new Path2D();
-    clipZone.roundRect(7 + x, 7 + y, 82, 82, 8)
+    clipZone.roundRect(7 + x, 7 + y, 81, 81, 6)
     clipZone.rect(x - 10, y - 10, 17 + ok[0], 17 + ok[1])
     //clipZone.rect(x-10, y-10,  x + ok[0], y + ok[1])
     ctx.clip(clipZone)
@@ -4606,8 +4606,8 @@ function updateRecapCard() {
   }
   eventMarket.boughtDragons = boughtDragonArray
   let canvas = document.getElementById('eventrecapcard');
-  canvas.style.scale = 0.6
-        canvas.style.transform = 'translateX(-15%)'
+  canvas.style.scale = 0.8
+        canvas.style.transform = 'translateX(-12%)'
   let ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   canvas.width = 670
@@ -4714,15 +4714,15 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
       break
     }
   }
-  //ctx.rect(topRightTrans - 3, 0, 2, 120)
-  //ctx.rect(0, sideLeftTrans - 3, 120, 2)
-  //ctx.rect(topLeftTrans - 2, 0, 2, 120)
+  ctx.rect(topRightTrans - 3, 0, 2, 120)
+  ctx.rect(0, sideLeftTrans - 3, 120, 2)
+  ctx.rect(topLeftTrans - 2, 0, 2, 120)
   //console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   //console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
-  //ctx.fillStyle = 'white'
- // ctx.fill()
-  //document.getElementById('plannertabdiv').appendChild(canvas)
-  console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
+  ctx.fillStyle = 'white'
+  ctx.fill()
+  document.getElementById('plannertabdiv').appendChild(canvas)
+  //console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   return [topLeftTrans, sideLeftTrans, scalingOk]
 }
 
