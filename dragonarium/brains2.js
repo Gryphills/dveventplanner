@@ -4257,16 +4257,21 @@ function purchaseCount(htmEl, amount, price, countType) {
         let decoName = htmEl.closest('.deco').id.substring(6)
         let newAmount = 0
         if (!eventMarket.decos) {eventMarket.decos = {}}
-        if (!eventMarket.decos[decoName]) {eventMarket.decos[decoName] = {}}
+        if (!eventMarket.boughtDragons) {eventMarket.boughtDragons = {}}
+        let dragonOrDecos = 'decos'
+        if (allDragonNames.includes(decoName) {
+                dragonOrDecos = 'boughtDragons'
+        }
+        if (!eventMarket[dragonOrDecos][decoName]) {eventMarket[dragonOrDecos][decoName] = {}}
 
         if (htmEl.classList.contains('purchasebutton')) {
-                if (eventMarket.decos[decoName][countType]) {
-                        newAmount = Number(eventMarket.decos[decoName][countType]) + Number(amount)
+                if (eventMarket[dragonOrDecos][decoName][countType]) {
+                        newAmount = Number(eventMarket[dragonOrDecos][decoName][countType]) + Number(amount)
                         
                 } else {
                         newAmount = Number(amount)
                 }
-                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(eventMarket.decos[decoName][countType])
+                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(eventMarket[dragonOrDecos][decoName][countType])
         } //else {
           //      newAmount = Number(htmEl.value)
         //}
@@ -4290,9 +4295,14 @@ function purchaseCount(htmEl, amount, price, countType) {
                         totalPrice += Number(price.textContent.replaceAll(',', ''))
                 }
                 document.getElementById('calculatedtotalplans').textContent = totalPrice
-                eventMarket.decos[decoName][countType] = newAmount
+                
                 htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
+        } else {
+                if (newAmount > 0) {
+                        
+                }
         }
+        eventMarket[dragonOrDecos][decoName][countType] = newAmount
 
         /*if (eventMarket[decoName]) {
                 eventMarket[decoName] = Number(eventMarket[decoName]) + Number(amount)
