@@ -4579,7 +4579,7 @@ function getDragonMarketThings(key) {
         if (eventMarket[key]){
           for (const dragonName of eventMarket[key]) {
              currentRow.push(dragonName)
-             if (currentRow.length > 3) {
+             if (currentRow.length > 5) {
                 dragonsArray.push(currentRow)
                 lastRowCount = currentRow.length
                 currentRow = []
@@ -4606,10 +4606,11 @@ function updateRecapCard() {
   }
   eventMarket.boughtDragons = boughtDragonArray
   let canvas = document.getElementById('eventrecapcard');
-  canvas.style.scale = 0.75
+  canvas.style.scale = 0.6
+        canvas.style.transform = 'translateX(-15%)'
   let ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height)
-  canvas.width = 600
+  canvas.width = 670
   canvas.height = 900
   //let dragonArray = ['one', 'two', 'three', 'four', 'five', 'siiiix']
   //recapOrder('a', 'o', {boughtDragons: dragonArray, bredDragons: dragonArray, eggDragons: ['ee', 'aa'], decos: ["oooooo", 'aa', 'e', 't', 'y', 'uu', 'ooo']})
@@ -4627,7 +4628,18 @@ function updateRecapCard() {
         //800px wide is prolly ok actually?
         //maybe 750px? or 900
 
-  let rowCountOffsetStarts = [0, 235, 164, 93, 22]
+
+        /*
+                6: 20
+                5: 74
+                4: 127
+                3: 181
+                2: 234
+                1: 383
+        
+        */
+
+  let rowCountOffsetStarts = [0, 383, 234, 181, 127, 74, 20] //[0, 235, 164, 93, 20]
   //let 
   //let decoRowCountOffsetStarts = [0, 22, ]
         
@@ -4639,10 +4651,10 @@ function updateRecapCard() {
   for (const row of bredDragonRows) {
         let colOffset = row.length
         let currentGuyIdx = 0
-        let yoffset = 55 + (bredDragonRows.indexOf(row) * 167)
+        let yoffset = 50 + (bredDragonRows.indexOf(row) * 127)
         for (const dragonName of row) {
                 console.log('drawing ', dragonName)
-                drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 142)), yoffset, allDragonImgs[dragonName].Adult, dragonName)
+                drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 107)), yoffset, allDragonImgs[dragonName].Adult, dragonName)
         }
   }
         
