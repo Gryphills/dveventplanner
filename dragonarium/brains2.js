@@ -4567,7 +4567,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     //console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
     //ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
     //ctx.fill()
-    ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
+    ctx.drawImage(newImg, x -3, y - 2 + newsize.offset, newsize.x, newsize.y)
     ctx.restore()
     console.log('image drawn?')
   }
@@ -4682,15 +4682,15 @@ function updateRecapCard() {
 function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   //console.log(offset)
   var canvas = document.createElement('canvas');
-  canvas.width = 81;
-  canvas.height = 81;
+  canvas.width = 82;
+  canvas.height = 82;
   let ctx = canvas.getContext('2d')
-  ctx.drawImage(newImg, -13, -11 + offset, newsizex, newsizey)
+  ctx.drawImage(newImg, -12, -10 + offset, newsizex, newsizey)
   let topRightTrans = -1
   let sideLeftTrans = -1
   let topLeftTrans = -1
   let scalingOk = true
-  for (i=0;i<110;i++) {
+  for (i=0;i<83;i++) {
     if (isPixelTransparent(81 - i, 0, ctx) && topRightTrans == -1) {
       topRightTrans = 110 - i;
       //break;
@@ -4699,11 +4699,14 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
       topLeftTrans = i + 60//110 - i;
       //break;
     }
-    if (isPixelTransparent(0, 80 - i, ctx) && sideLeftTrans == -1) {
+          if (i > 45 && topLeftTrans == -1) {
+                scalinkOk = false
+          }
+    if (isPixelTransparent(0, 81 - i, ctx) && sideLeftTrans == -1) {
       if (i > 45) {
         scalingOk = false
       }
-      sideLeftTrans = 80 - i;
+      sideLeftTrans = 81 - i;
       //break;
     }
     if (topRightTrans != -1 && sideLeftTrans != -1 && topLeftTrans != -1) {
