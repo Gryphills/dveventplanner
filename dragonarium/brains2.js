@@ -4606,6 +4606,7 @@ function updateRecapCard() {
   }
   eventMarket.boughtDragons = boughtDragonArray
   let canvas = document.getElementById('eventrecapcard');
+  canvas.style.scale = 0.75
   let ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   canvas.width = 600
@@ -4705,7 +4706,7 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
   ctx.fillStyle = 'white'
   ctx.fill()
-  document.getElementById('plannertabdiv').appendChild(canvas)
+  //document.getElementById('plannertabdiv').appendChild(canvas)
   console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   return [topLeftTrans, sideLeftTrans, scalingOk]
 }
