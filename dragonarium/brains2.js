@@ -4499,6 +4499,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let newSizeMultiplier = 175
           
     if (size.x < size.y) {
+      ratio = size.y / size.x
       //tall img
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
@@ -4514,7 +4515,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
 
     } else {
       //wide img 
-      ratio = size.y / size.x
+      
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
         newSizeMultiplier = 150
