@@ -4544,22 +4544,23 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.beginPath();
     let clipZone = new Path2D();
     clipZone.roundRect(9 + x, 9 + y, 112, 112, 8)
+    clipZone.rect(x - 10, y - 10, 19 + ok[0], 19 + ok[1])
     //clipZone.rect(x-10, y-10,  x + ok[0], y + ok[1])
-    //ctx.clip(clipZone)
+    ctx.clip(clipZone)
           
-    ctx.fillStyle= 'rgba(249, 240, 225, 0.2)'
+    //ctx.fillStyle= 'rgba(249, 240, 225, 0.2)'
     //ctx.rect(0, 0, 500, 500)
-    ctx.fill(clipZone)
+    //ctx.fill(clipZone)
           
-    ctx.fillStyle= 'rgba(132, 92, 242, 0.44)'
-    ctx.beginPath()
-    ctx.rect(x - 10, y - 10, 19 + ok[0], 19 + ok[1])
+    //ctx.fillStyle= 'rgba(132, 92, 242, 0.44)'
+    //ctx.beginPath()
+    //ctx.rect(x - 10, y - 10, 19 + ok[0], 19 + ok[1])
     //ctx.rect(x, y + ok[1], 4, 10)
     //console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
     //ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
-    ctx.fill()
-    //ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
-    //ctx.restore()
+    //ctx.fill()
+    ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
+    ctx.restore()
     console.log('image drawn?')
   }
 }
