@@ -4682,13 +4682,15 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
       break
     }
   }
-  ctx.rect(topRightTrans - 3, 0, 1, 120)
-  ctx.rect(0, sideLeftTrans - 3, 120, 1)
-  ctx.rect(topLeftTrans - 2, 0, 1, 120)
+  ctx.rect(topRightTrans - 3, 0, 2, 120)
+  ctx.rect(0, sideLeftTrans - 3, 120, 2)
+  ctx.rect(topLeftTrans - 2, 0, 2, 120)
+  console.log(isPixelTransparent(topRightTrans - 2), topRightTrans - 2)
   console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
   ctx.fillStyle = 'white'
   ctx.fill()
   document.getElementById('plannertabdiv').appendChild(canvas)
+  console.log(isPixelTransparent(topRightTrans - 2), topRightTrans - 2)
   return [topRightTrans, sideLeftTrans, scalingOk]
 }
 
