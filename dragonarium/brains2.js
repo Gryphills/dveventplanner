@@ -4456,7 +4456,7 @@ const requestedEvent = new Request(`https://gryphills.github.io/dveventplanner/e
 ////recap card things
 
 function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
-  ctx.roundRect(x, y, 130, 155, 8)
+  ctx.roundRect(x, y, 95, 115, 6)
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#3e3f3e';
   ctx.fillStyle = '#626262';
@@ -4466,21 +4466,21 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
 
   //then the inenner guy:
   ctx.beginPath()
-  ctx.roundRect(7 + x, 7 + y, 116, 116, 8)
-  ctx.lineWidth = 3;
+  ctx.roundRect(6 + x, 6 + y, 83, 83, 6)
+  ctx.lineWidth = 2;
   ctx.strokeStyle = '#191919';
   ctx.fillStyle = '#292929';
   ctx.fill();
   ctx.stroke();
   ctx.beginPath()
-    ctx.font = "19px Lexend";
+    ctx.font = "14px Lexend";
     ctx.fillStyle = 'white'
     ctx.shadowColor = "black";
     ctx.shadowBlur = 3;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 1;
     ctx.textAlign = "center";
-    ctx.fillText(dragonName, 65+x, 146+y, 145);
+    ctx.fillText(dragonName, 47+x, 110+y, 110);
     ctx.shadowColor = "transparent";
         
   console.log('square should be drawn now!')
@@ -4496,23 +4496,23 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let size = {x: newImg.width, y: newImg.height};
     let ratio = size.x / size.y
     let newsize = {offset: 0, x: 0, y: 0}
-    let newSizeMultiplier = 175
+    let newSizeMultiplier = 150
           
     if (size.x < size.y) {
       
       //tall img
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
-        newSizeMultiplier = 145
+        newSizeMultiplier = 120
       }
       if (ratio < 0.6) {
-        newSizeMultiplier = 200
+        newSizeMultiplier = 175
       }
       newsize.smallerSize = 'x'
       newsize.y = newSizeMultiplier
       newsize.x = newSizeMultiplier * ratio
-      if (newsize.y < 130) {
-        newsize.offset = (130 - newsize.y) / 2
+      if (newsize.y < 110) {
+        newsize.offset = (110 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
       }
 
@@ -4521,10 +4521,10 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       ratio = size.y / size.x
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
-        newSizeMultiplier = 145
+        newSizeMultiplier = 120
       }
       if (ratio < 0.6) {
-        newSizeMultiplier = 200
+        newSizeMultiplier = 175
       }
       newsize.smallerSize = 'y'
       newsize.x = newSizeMultiplier 
@@ -4535,14 +4535,14 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
     if (!ok[2]) {
       if (newsize.smallerSize == 'x') {
-        newsize.y = 135
-        newsize.x = 135 * ratio
+        newsize.y = 100
+        newsize.x = 100 * ratio
       } else {
-        newsize.x = 135
-        newsize.y = 135 * ratio
+        newsize.x = 100
+        newsize.y = 100 * ratio
       }
-      if (newsize.y < 130) {
-        newsize.offset = (130 - newsize.y) / 2
+      if (newsize.y < 110) {
+        newsize.offset = (110 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
       }
       ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
@@ -4551,8 +4551,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.save();
     ctx.beginPath();
     let clipZone = new Path2D();
-    clipZone.roundRect(9 + x, 9 + y, 112, 112, 8)
-    clipZone.rect(x - 10, y - 10, 19 + ok[0], 19 + ok[1])
+    clipZone.roundRect(8 + x, 8 + y, 83, 83, 8)
+    clipZone.rect(x - 10, y - 10, 18 + ok[0], 18 + ok[1])
     //clipZone.rect(x-10, y-10,  x + ok[0], y + ok[1])
     ctx.clip(clipZone)
           
@@ -4670,8 +4670,8 @@ function updateRecapCard() {
 function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   //console.log(offset)
   var canvas = document.createElement('canvas');
-  canvas.width = 111;
-  canvas.height = 111;
+  canvas.width = 81;
+  canvas.height = 81;
   let ctx = canvas.getContext('2d')
   ctx.drawImage(newImg, -13, -11 + offset, newsizex, newsizey)
   let topRightTrans = -1
@@ -4679,19 +4679,19 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   let topLeftTrans = -1
   let scalingOk = true
   for (i=0;i<110;i++) {
-    if (isPixelTransparent(110 - i, 0, ctx) && topRightTrans == -1) {
+    if (isPixelTransparent(81 - i, 0, ctx) && topRightTrans == -1) {
       topRightTrans = 110 - i;
       //break;
     }
-    if (isPixelTransparent(i + 60, 0, ctx) && topLeftTrans == -1) {
+    if (isPixelTransparent(i + 50, 0, ctx) && topLeftTrans == -1) {
       topLeftTrans = i + 60//110 - i;
       //break;
     }
-    if (isPixelTransparent(0, 109 - i, ctx) && sideLeftTrans == -1) {
-      if (i > 50) {
+    if (isPixelTransparent(0, 80 - i, ctx) && sideLeftTrans == -1) {
+      if (i > 45) {
         scalingOk = false
       }
-      sideLeftTrans = 109 - i;
+      sideLeftTrans = 80 - i;
       //break;
     }
     if (topRightTrans != -1 && sideLeftTrans != -1 && topLeftTrans != -1) {
@@ -4699,13 +4699,13 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
       break
     }
   }
-  ctx.rect(topRightTrans - 3, 0, 2, 120)
-  ctx.rect(0, sideLeftTrans - 3, 120, 2)
-  ctx.rect(topLeftTrans - 2, 0, 2, 120)
+  //ctx.rect(topRightTrans - 3, 0, 2, 120)
+  //ctx.rect(0, sideLeftTrans - 3, 120, 2)
+  //ctx.rect(topLeftTrans - 2, 0, 2, 120)
   //console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
-  console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
-  ctx.fillStyle = 'white'
-  ctx.fill()
+  //console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
+  //ctx.fillStyle = 'white'
+ // ctx.fill()
   //document.getElementById('plannertabdiv').appendChild(canvas)
   console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   return [topLeftTrans, sideLeftTrans, scalingOk]
