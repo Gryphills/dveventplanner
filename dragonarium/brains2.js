@@ -4270,8 +4270,9 @@ function purchaseCount(htmEl, amount, price, countType) {
                         
                 } else {
                         newAmount = Number(amount)
+                        if (newAmount < 0) {return}
                 }
-                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(eventMarket[dragonOrDecos][decoName][countType])
+                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = eventMarket[dragonOrDecos][decoName][countType]
         } //else {
           //      newAmount = Number(htmEl.value)
         //}
@@ -4290,16 +4291,22 @@ function purchaseCount(htmEl, amount, price, countType) {
                         newAmount = 0
                         document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`).remove()
                 }
+                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
+                
                 let totalPrice = 0
                 for (const price of Array.from(document.getElementById('purchaseplans').querySelectorAll('.eventcurrency'))) {
                         totalPrice += Number(price.textContent.replaceAll(',', ''))
                 }
                 document.getElementById('calculatedtotalplans').textContent = totalPrice
                 
-                htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
+                
         } else {
+                
                 if (newAmount > 0) {
-                        
+                        htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
+                }
+                else {
+                        htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = 0
                 }
         }
         eventMarket[dragonOrDecos][decoName][countType] = newAmount
@@ -4565,6 +4572,16 @@ function getDragonMarketThings(key) {
 }
 
 function updateRecapCard() {
+        
+  let boughtDragonArray = []
+  for (const dragonName of Object.keys(eventMarket.boughtDragons)) {
+        if (eventMarket.boughtDragons[dragonName].bought) {
+                if (eventMarket.boughtDragons[dragonName].bought > 0) {
+                        boughtDragonArray.push(dragonName)
+                }
+        }
+  }
+  eventMarket.boughtDragons = boughtDragonArray
   let canvas = document.getElementById('eventrecapcard');
   let ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -4572,7 +4589,7 @@ function updateRecapCard() {
   canvas.height = 900
   //let dragonArray = ['one', 'two', 'three', 'four', 'five', 'siiiix']
   //recapOrder('a', 'o', {boughtDragons: dragonArray, bredDragons: dragonArray, eggDragons: ['ee', 'aa'], decos: ["oooooo", 'aa', 'e', 't', 'y', 'uu', 'ooo']})
-  let boughtDragonRows = getDragonMarketThings('bredReg')
+  let boughtDragonRows = getDragonMarketThings('boughtDragons')
   let riftDragonRows = getDragonMarketThings('bredRift')
   let bredDragonRows = getDragonMarketThings('bredReg')
   console.log(bredDragonRows)
