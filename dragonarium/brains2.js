@@ -4496,17 +4496,21 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let size = {x: newImg.width, y: newImg.height};
     let ratio = size.x / size.y
     let newsize = {offset: 0, x: 0, y: 0}
-    let newSizeMultiplier = 150
+    let newSizeMultiplier = 145
           
     if (size.x < size.y) {
+      let tallExceptions = ['Snowpocalypse']
       
       //tall img
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
         newSizeMultiplier = 120
       }
-      if (ratio < 0.6) {
-        newSizeMultiplier = 175
+      if (ratio < 0.59) {
+        newSizeMultiplier = 185
+      }
+      if (tallExceptions.includes(dragonName)) {
+        newSizeMultiplier = 110
       }
       newsize.smallerSize = 'x'
       newsize.y = newSizeMultiplier
@@ -4523,8 +4527,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         //console.log('squarish!', ratio)
         newSizeMultiplier = 120
       }
-      if (ratio < 0.6) {
-        newSizeMultiplier = 175
+      if (ratio < 0.59) {
+        newSizeMultiplier = 180
       }
       newsize.smallerSize = 'y'
       newsize.x = newSizeMultiplier 
