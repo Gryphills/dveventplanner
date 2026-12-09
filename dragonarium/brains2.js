@@ -4544,7 +4544,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.beginPath();
     let clipZone = new Path2D();
     clipZone.roundRect(9 + x, 9 + y, 112, 112, 8)
-    clipZone.rect(x-10, y-10,  x + ok[0], y + ok[1])
+    //clipZone.rect(x-10, y-10,  x + ok[0], y + ok[1])
     //ctx.clip(clipZone)
           
     ctx.fillStyle= 'rgba(249, 240, 225, 0.44)'
