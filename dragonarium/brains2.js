@@ -4555,12 +4555,12 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.beginPath()
     ctx.rect(x + ok[0], 0, 10, 4)
     ctx.rect(x, y + ok[1], 4, 10)
+          console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
     ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
     ctx.fill()
     //ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
     //ctx.restore()
     console.log('image drawn?')
-          //newImg.remove()
   }
 }
 
