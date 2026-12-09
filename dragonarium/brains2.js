@@ -4553,10 +4553,10 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
           
     ctx.fillStyle= 'rgba(132, 92, 242, 0.44)'
     ctx.beginPath()
-    ctx.rect(x + ok[0], 0, 10, 4)
-    ctx.rect(x, y + ok[1], 4, 10)
-          console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
-    ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
+    ctx.rect(x - 10, y - 10, 19 + ok[0], 19 + ok[1])
+    //ctx.rect(x, y + ok[1], 4, 10)
+    //console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
+    //ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
     ctx.fill()
     //ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
     //ctx.restore()
@@ -4692,7 +4692,7 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   ctx.rect(topRightTrans - 3, 0, 2, 120)
   ctx.rect(0, sideLeftTrans - 3, 120, 2)
   ctx.rect(topLeftTrans - 2, 0, 2, 120)
-  console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
+  //console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
   ctx.fillStyle = 'white'
   ctx.fill()
