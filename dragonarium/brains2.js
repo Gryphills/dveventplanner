@@ -4499,15 +4499,18 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let newSizeMultiplier = 175
           
     if (size.x < size.y) {
-      ratio = size.y / size.x
+      
       //tall img
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
         newSizeMultiplier = 150
       }
+      if (ratio < 0.6) {
+        newSizeMultiplier = 200
+      }
       newsize.smallerSize = 'x'
-      newsize.y = newSizeMultiplier * ratio
-      newsize.x = newSizeMultiplier 
+      newsize.y = newSizeMultiplier
+      newsize.x = newSizeMultiplier * ratio
       if (newsize.y < 130) {
         newsize.offset = (130 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
@@ -4515,14 +4518,17 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
 
     } else {
       //wide img 
-      
+      ratio = size.y / size.x
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
         newSizeMultiplier = 150
       }
+      if (ratio < 0.6) {
+        newSizeMultiplier = 200
+      }
       newsize.smallerSize = 'y'
-      newsize.x = newSizeMultiplier * ratio
-      newsize.y = newSizeMultiplier 
+      newsize.x = newSizeMultiplier 
+      newsize.y = newSizeMultiplier * ratio
       
     }
     //ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
