@@ -4666,7 +4666,7 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
       topRightTrans = 110 - i;
       //break;
     }
-    if (!isPixelTransparent(i + 50, 0, ctx) && topLeftTrans == -1) {
+    if (isPixelTransparent(i + 50, 0, ctx) && topLeftTrans == -1) {
       topLeftTrans = i + 50//110 - i;
       //break;
     }
@@ -4678,16 +4678,17 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
       //break;
     }
     if (topRightTrans != -1 && sideLeftTrans != -1 && topLeftTrans != -1) {
-      console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
+      
       break
     }
   }
   ctx.rect(topRightTrans - 3, 0, 1, 120)
   ctx.rect(0, sideLeftTrans - 3, 120, 1)
   ctx.rect(topLeftTrans - 2, 0, 1, 120)
+  console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
   ctx.fillStyle = 'white'
   ctx.fill()
-        document.getElementById('plannertabdiv').appendChild(canvas)
+  document.getElementById('plannertabdiv').appendChild(canvas)
   return [topRightTrans, sideLeftTrans, scalingOk]
 }
 
