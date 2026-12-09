@@ -4473,14 +4473,14 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
   ctx.fill();
   ctx.stroke();
   ctx.beginPath()
-    ctx.font = "14px Lexend";
+    ctx.font = "13px Lexend";
     ctx.fillStyle = 'white'
     ctx.shadowColor = "black";
     ctx.shadowBlur = 3;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 1;
     ctx.textAlign = "center";
-    ctx.fillText(dragonName, 47+x, 110+y, 110);
+    ctx.fillText(dragonName, 47+x, 106+y, 110);
     ctx.shadowColor = "transparent";
         
   console.log('square should be drawn now!')
@@ -4499,7 +4499,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let newSizeMultiplier = 130
           
     if (size.x < size.y) {
-      let tallExceptions = ['Snowpocalypse']
+      let tallExceptions = ['Snowpocalypse', 'Gingerbread']
       
       //tall img
       if (ratio > 0.93) {
