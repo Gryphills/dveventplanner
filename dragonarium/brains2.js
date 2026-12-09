@@ -4496,7 +4496,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let size = {x: newImg.width, y: newImg.height};
     let ratio = size.x / size.y
     let newsize = {offset: 0, x: 0, y: 0}
-    let newSizeMultiplier = 190
+    let newSizeMultiplier = 175
           
     if (size.x < size.y) {
       //tall img
@@ -4505,8 +4505,12 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newSizeMultiplier = 150
       }
       newsize.smallerSize = 'x'
-      newsize.y = newSizeMultiplier
-      newsize.x = newSizeMultiplier * ratio
+      newsize.y = newSizeMultiplier * ratio
+      newsize.x = newSizeMultiplier 
+      if (newsize.y < 130) {
+        newsize.offset = (130 - newsize.y) / 2
+        //console.log(newsize.y, newsize.offset)
+      }
 
     } else {
       //wide img 
@@ -4516,12 +4520,9 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newSizeMultiplier = 150
       }
       newsize.smallerSize = 'y'
-      newsize.x = newSizeMultiplier
-      newsize.y = newSizeMultiplier * ratio
-      if (newsize.y < 130) {
-        newsize.offset = (130 - newsize.y) / 2
-        //console.log(newsize.y, newsize.offset)
-      }
+      newsize.x = newSizeMultiplier * ratio
+      newsize.y = newSizeMultiplier 
+      
     }
     //ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
     let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
@@ -4674,8 +4675,8 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
       topRightTrans = 110 - i;
       //break;
     }
-    if (isPixelTransparent(i + 50, 0, ctx) && topLeftTrans == -1) {
-      topLeftTrans = i + 50//110 - i;
+    if (isPixelTransparent(i + 60, 0, ctx) && topLeftTrans == -1) {
+      topLeftTrans = i + 60//110 - i;
       //break;
     }
     if (isPixelTransparent(0, 109 - i, ctx) && sideLeftTrans == -1) {
