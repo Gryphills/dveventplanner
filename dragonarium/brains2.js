@@ -2475,6 +2475,8 @@ function highestNewOdds(caveId = 'n/a') {
           if (!dragonarium.runicCaves) {
                 dragonarium.runicCaves = []
           }
+
+         let limitedNewFirst = document.getElementById('neworall').classList.contains('toggled')
          
           for (const child of haveDragonNodes) {
                   if (child.classList.contains('dragonCard')) {
@@ -2535,12 +2537,21 @@ function highestNewOdds(caveId = 'n/a') {
                 bDragons.splice(bDragons.indexOf(a), 1)
           }
           let safety = 50
-          allPairs.sort(sortingNewOdds)
-          riftPairs.sort(sortingNewOdds)
-          runicPairs.sort(sortingNewOdds)
-          console.log(runicPairs[0], runicPairs[1])
-          runicPairs.sort(sortingRunicOdds)
-          console.log(runicPairs[0], runicPairs[1])
+          if (!limitedNewFirst) {
+                  allPairs.sort(sortingNewOdds)
+                  riftPairs.sort(sortingNewOdds)
+                  runicPairs.sort(sortingNewOdds)
+                  console.log(runicPairs[0], runicPairs[1])
+                  runicPairs.sort(sortingRunicOdds)
+                  console.log(runicPairs[0], runicPairs[1])
+          } else {
+                allPairs.sort(sortingLimitedNewOdds)
+                riftPairs.sort(sortingLimitedNewOdds)
+                runicPairs.sort(sortingLimitedNewOdds)
+                console.log(runicPairs[0], runicPairs[1])
+                runicPairs.sort(sortingRunicOdds)
+                console.log(runicPairs[0], runicPairs[1])
+          }
           //console.log(runicPairs[0])
           /*let topRegPairs = [allPairs[0]]
           let topRiftPairs = [riftPairs[0]]
@@ -3097,6 +3108,9 @@ function sortingPairObj(a, b) {
         if (b.oddsOfCool - a.oddsOfCool != 0) {
              return b.oddsOfCool - a.oddsOfCool
         } else {
+                if (b.newLimitedOdds - a.newLimitedOdds != 0) {
+                        return b.newLimitedOdds - a.newLimitedOdds
+                }
                 if (b.newOdds - a.newOdds != 0) {
                         return b.newOdds - a.newOdds
                 }
@@ -3109,11 +3123,21 @@ function sortAlphabetically(a, b) {
     return 1
   } else return -1
 }
+function sortingLimitedNewOdds(a, b) {
+        if (b.newLimitedOdds - a.newLimitedOdds != 0) {
+                return b.newLimitedOdds - a.newLimitedOdds
+        }
+        if  (b.newOdds - a.newOdds != 0) {
+                return b.newOdds - a.newOdds
+        }
+        return b.newGuys.length - a.newGuys.length
+}
 
 function sortingNewOdds(a, b) {
-        //if  (b.newOdds - a.newOdds != 0) {
-        return b.newOdds - a.newOdds
-        //}
+        if  (b.newOdds - a.newOdds != 0) {
+                return b.newOdds - a.newOdds
+        }
+        return b.newGuys.length - a.newGuys.length
 }
 function sortingRunicOdds(a, b) {
         if (b.runicOdds - a.runicOdds > 1 || b.runicOdds - a.runicOdds == 0) {
@@ -3174,6 +3198,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         let traitedOdds = 0
         let newGuys = {}
         let newOdds = 0
+        let newLimitedOdds = 0
         let breedsOdds = 0
         let clonePercentage = 0
         let riftassumed = true
@@ -3328,6 +3353,9 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
                 //console.log(`${newOdds}  +  ${guyOdds} (${guyy})`)
                 newGuys[guyy] = guyOdds
                 newOdds += guyOdds
+                if (allDragonData[guyy].limited == "A") {
+                        newLimitedOdds += guyOdds
+                }
         }
         /*for (const guyy of allGuys) {
                 if (guyy.baseodds != NaN) {
@@ -3437,6 +3465,7 @@ function getOutputsAndOdds(pairArray, pairingOutput, pairObj, caveLocation = "re
         pairObj.newGuys = newGuys
         pairObj.breedAverage = breedAverage
         pairObj.allGuys = allGuysObj
+        pairObj.newLimitedOdds = newLimitedOdds
         //if (b.name == "Glimmerwing" && a.name == "Earth") {
         //        console.log(pairArray, allGuyNames, allOdds, newGuys, newOdds, )
         //}
