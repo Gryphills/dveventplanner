@@ -4503,7 +4503,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       //tall img
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
-        newSizeMultiplier = 150
+        newSizeMultiplier = 145
       }
       if (ratio < 0.6) {
         newSizeMultiplier = 200
@@ -4521,7 +4521,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       ratio = size.y / size.x
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
-        newSizeMultiplier = 150
+        newSizeMultiplier = 145
       }
       if (ratio < 0.6) {
         newSizeMultiplier = 200
@@ -4535,11 +4535,11 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
     if (!ok[2]) {
       if (newsize.smallerSize == 'x') {
-        newsize.y = 150
-        newsize.x = 150 * ratio
+        newsize.y = 135
+        newsize.x = 135 * ratio
       } else {
-        newsize.x = 150
-        newsize.y = 150 * ratio
+        newsize.x = 135
+        newsize.y = 135 * ratio
       }
       if (newsize.y < 130) {
         newsize.offset = (130 - newsize.y) / 2
