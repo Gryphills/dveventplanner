@@ -4496,13 +4496,13 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let size = {x: newImg.width, y: newImg.height};
     let ratio = size.x / size.y
     let newsize = {offset: 0, x: 0, y: 0}
-    let newSizeMultiplier = 175
+    let newSizeMultiplier = 190
           
     if (size.x < size.y) {
       //tall img
       if (ratio > 0.93) {
         //console.log('squarish!', ratio)
-        newSizeMultiplier = 145
+        newSizeMultiplier = 150
       }
       newsize.smallerSize = 'x'
       newsize.y = newSizeMultiplier
