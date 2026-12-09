@@ -4527,9 +4527,9 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.roundRect(9 + x, 9 + y, 112, 112, 8)
     ctx.rect(x-10, y-10,  x + ok[0], y + ok[1])
     ctx.clip()
-    ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
-    ctx.restore()
-     console.log('image drawn!')
+    //ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
+    //ctx.restore()
+    console.log('image drawn!')
           //newImg.remove()
   }
 }
@@ -4625,23 +4625,33 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey) {
   ctx.drawImage(newImg, -13, -11 + offset, newsizex, newsizey)
   let topRightTrans = -1
   let sideLeftTrans = -1
-  let scalingOk = true
   for (i=0;i<110;i++) {
-    if (isPixelTransparent(110 - i, 0, ctx)) {
+    if (isPixelTransparent(110 - i, 0, ctx) && topRightTrans == -1) {
       topRightTrans = 110 - i;
       //break;
     }
-    if (isPixelTransparent(0, 109 - i, ctx)) {
+    if (!isPixelTransparent(i + 50, 0, ctx) && topLeftTrans == -1) {
+      topLeftTrans = i + 50//110 - i;
+      //break;
+    }
+    if (isPixelTransparent(0, 109 - i, ctx) && sideLeftTrans == -1) {
       if (i > 50) {
         scalingOk = false
       }
       sideLeftTrans = 109 - i;
+      //break;
     }
-    if (topRightTrans != -1 && sideLeftTrans != -1) {
-      //console.log(topRightTrans, sideLeftTrans, scalingOk);
-      break;
+    if (topRightTrans != -1 && sideLeftTrans != -1 && topLeftTrans != -1) {
+      console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
+      break
     }
   }
+  ctx.rect(topRightTrans - 3, 0, 1, 120)
+  ctx.rect(0, sideLeftTrans - 3, 120, 1)
+  ctx.rect(topLeftTrans - 2, 0, 1, 120)
+  ctx.fillStyle = 'white'
+  ctx.fill()
+        document.getElementById('plannertabdiv').appendChild(canvas)
   return [topRightTrans, sideLeftTrans, scalingOk]
 }
 
