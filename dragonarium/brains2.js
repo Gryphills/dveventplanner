@@ -2582,7 +2582,7 @@ function highestNewOdds(caveId = 'n/a') {
                         //console.log(thisHtml)
                         
                         //thisHtml = thisHtml.split('<h5 style="margin-bottom:0px;font-style:italic;">(No new dragons other than targets in results)')[0].split('</p><div class="otherss">')[0] 
-                        //thisHtml += `<h5 style="margin-bottom:0px;margin-top:0px;">Odds of getting an uncollected egg for the Runic Caves:</h5><p>${Math.round(Number(pair.runicOdds)*10000)/100}%</p>`
+                        thisHtml += `<h5 style="margin-bottom:0px;margin-top:0px;">^^Odds of getting an uncollected egg for the Runic Caves:</h5><p>${Math.round(Number(pair.runicOdds)*10000)/100}%</p>`
                         //thisHtml += '</div></div>'
                         newguyhtml += thisHtml
                 }
