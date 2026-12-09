@@ -4553,6 +4553,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.fillStyle= 'rgba(132, 92, 242, 0.44)'
     ctx.beginPath()
     ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
+    ctx.fill()
     //ctx.drawImage(newImg, x -4, y - 2 + newsize.offset, newsize.x, newsize.y)
     //ctx.restore()
     console.log('image drawn?')
