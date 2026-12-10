@@ -4489,7 +4489,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.shadowOffsetY = 1;
     ctx.textAlign = "center";
     ctx.fillText(dragonName, 47+x, 106+y, 110);
-    ctx.shadowColor = "transparent";
+    //ctx.shadowColor = "transparent";
         
   console.log('square should be drawn now!')
 
@@ -4547,8 +4547,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       newsize.x = newSizeMultiplier 
       newsize.y = newSizeMultiplier * ratio
             
-        if (newsize.y < 80) {
-        newsize.offset = (80 - newsize.y) / 2
+        if (newsize.y < 92) {
+        newsize.offset = (92 - newsize.y) / 2
         console.log(newsize.y, newsize.offset)
       }
       
@@ -4563,8 +4563,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newsize.x = 100
         newsize.y = 100 * ratio
       }
-      if (newsize.y < 83) {
-        newsize.offset = (80 - newsize.y) / 2
+      if (newsize.y < 92) {
+        newsize.offset = (92 - newsize.y) / 2
         console.log(newsize.y, newsize.offset)
       }
       ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffset)
@@ -4593,7 +4593,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.restore()
     console.log('image drawn?')
           if (tallExceptions.includes(dragonName)) {
-                  console.log(newsize.offset, newsize.y, dragonName)
+                  console.log(newsize.offset, newsize.y, dragonName, newsize.x)
           }
   }
 }
