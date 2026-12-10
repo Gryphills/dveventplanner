@@ -4507,7 +4507,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let newSizeMultiplier = 130
           
     let tallExceptions = ['Snowpocalypse', 'Gingerbread']
-    let wideExceptions = ['Gulletail', 'Burglehoo']
+    let wideExceptions = ['Burglehoo']
     let exceptionOffset = 0          
     if (size.x < size.y) {
       
@@ -4522,15 +4522,12 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       if (tallExceptions.includes(dragonName)) {
         newSizeMultiplier = 100
               exceptionOffset = 6
-              newsize.offset = -45
+              newsize.offset = -35
       }
       newsize.smallerSize = 'x'
       newsize.y = newSizeMultiplier
       newsize.x = newSizeMultiplier * ratio
-      if (newsize.y < 83) {
-        newsize.offset = (84 - newsize.y) / 2
-        //console.log(newsize.y, newsize.offset)
-      }
+      
 
     } else {
       //wide img 
@@ -4544,6 +4541,10 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       }
       if (wideExceptions.includes(dragonName)) {
               newSizeMultiplier = 130
+      }
+        if (newsize.y < 83) {
+        newsize.offset = (84 - newsize.y) / 2
+        //console.log(newsize.y, newsize.offset)
       }
       newsize.smallerSize = 'y'
       newsize.x = newSizeMultiplier 
@@ -4589,6 +4590,9 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.drawImage(newImg, x -3 + exceptionOffset, y - 2 + newsize.offset, newsize.x, newsize.y)
     ctx.restore()
     console.log('image drawn?')
+          if (tallExceptions.includes(dragonName)) {
+                  console.log(newsize.offset, dragonName)
+          }
   }
 }
 
