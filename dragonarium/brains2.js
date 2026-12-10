@@ -4537,11 +4537,14 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newSizeMultiplier = 120
       }
       if (ratio < 0.5) {
-        newSizeMultiplier = 200
+        newSizeMultiplier = 175
       }
       if (wideExceptions.includes(dragonName)) {
               newSizeMultiplier = 130
       }
+            if (dragonName == "Kotun") {
+                    newSizeMultiplier = 215
+            }
             
       newsize.smallerSize = 'y'
       newsize.x = newSizeMultiplier 
