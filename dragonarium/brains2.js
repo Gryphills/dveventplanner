@@ -2477,6 +2477,8 @@ function highestNewOdds(caveId = 'n/a') {
           }
 
          let limitedNewFirst = document.getElementById('neworall').classList.contains('toggled')
+
+        try {
          
           for (const child of haveDragonNodes) {
                   if (child.classList.contains('dragonCard')) {
@@ -2600,6 +2602,9 @@ function highestNewOdds(caveId = 'n/a') {
         }
         newguyhtml += `</details></div>`
         document.getElementById('biggestnewguyodds').innerHTML = newguyhtml
+        } catch(e) {
+                document.getElementById('biggestnewguyodds').innerHTML = `<details><summary>oopsie error :-(</summary>${e}</details>`
+        }
 }
 
 
