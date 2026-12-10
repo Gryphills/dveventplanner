@@ -4634,8 +4634,8 @@ function updateRecapCard() {
   }
   eventMarket.boughtDragons = boughtDragonArray
   let canvas = document.getElementById('eventrecapcard');
-  canvas.style.scale = 0.8
-        canvas.style.transform = 'translateX(-12%)'
+  canvas.style.scale = 0.75
+        canvas.style.transform = 'translateX(-18%)'
   let ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   canvas.width = 670
