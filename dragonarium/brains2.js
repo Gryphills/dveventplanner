@@ -4542,9 +4542,9 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       if (wideExceptions.includes(dragonName)) {
               newSizeMultiplier = 130
       }
-        if (newsize.y < 83) {
-        newsize.offset = (84 - newsize.y) / 2
-        //console.log(newsize.y, newsize.offset)
+        if (newsize.y < 80) {
+        newsize.offset = (80 - newsize.y) / 2
+        console.log(newsize.y, newsize.offset)
       }
       newsize.smallerSize = 'y'
       newsize.x = newSizeMultiplier 
@@ -4562,8 +4562,8 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newsize.y = 100 * ratio
       }
       if (newsize.y < 83) {
-        newsize.offset = (84 - newsize.y) / 2
-        //console.log(newsize.y, newsize.offset)
+        newsize.offset = (80 - newsize.y) / 2
+        console.log(newsize.y, newsize.offset)
       }
       ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffset)
     }
@@ -4591,7 +4591,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.restore()
     console.log('image drawn?')
           if (tallExceptions.includes(dragonName)) {
-                  console.log(newsize.offset, dragonName)
+                  console.log(newsize.offset, newsize.y, dragonName)
           }
   }
 }
