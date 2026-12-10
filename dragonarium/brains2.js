@@ -3144,6 +3144,9 @@ function sortingRunicOdds(a, b) {
                 if  (b.newOdds - a.newOdds != 0) {
                         return b.newOdds - a.newOdds
                 } else {
+                        if (b.newGuys.length == a.newGuys.length) {
+                                return Object.keys(b.allGuys).length - Object.keys(a.allGuys).length
+                        }
                         return b.newGuys.length - a.newGuys.length
                 }
         } else {
@@ -4498,8 +4501,10 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let newsize = {offset: 0, x: 0, y: 0}
     let newSizeMultiplier = 130
           
+    let tallExceptions = ['Snowpocalypse', 'Gingerbread']
+    let wideExceptions = ['Gulletail', 'Burglehoo']
+    let exceptionOffset = 0          
     if (size.x < size.y) {
-      let tallExceptions = ['Snowpocalypse', 'Gingerbread']
       
       //tall img
       if (ratio > 0.93) {
@@ -4511,6 +4516,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       }
       if (tallExceptions.includes(dragonName)) {
         newSizeMultiplier = 100
+              exceptionOffset = 6
               newsize.offset = -45
       }
       newsize.smallerSize = 'x'
@@ -4531,13 +4537,16 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       if (ratio < 0.5) {
         newSizeMultiplier = 200
       }
+      if (wideExceptions.includes(dragonName)) {
+              newSizeMultiplier = 130
+      }
       newsize.smallerSize = 'y'
       newsize.x = newSizeMultiplier 
       newsize.y = newSizeMultiplier * ratio
       
     }
     //ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
-    let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
+    let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffset)
     if (!ok[2]) {
       if (newsize.smallerSize == 'x') {
         newsize.y = 100
@@ -4550,7 +4559,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
         newsize.offset = (84 - newsize.y) / 2
         //console.log(newsize.y, newsize.offset)
       }
-      ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y)
+      ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffset)
     }
     //now we draw da clippy
     ctx.save();
@@ -4572,7 +4581,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     //console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
     //ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
     //ctx.fill()
-    ctx.drawImage(newImg, x -3, y - 2 + newsize.offset, newsize.x, newsize.y)
+    ctx.drawImage(newImg, x -3 + exceptionOffset, y - 2 + newsize.offset, newsize.x, newsize.y)
     ctx.restore()
     console.log('image drawn?')
   }
@@ -4644,7 +4653,7 @@ function updateRecapCard() {
         
         */
 
-  let rowCountOffsetStarts = [0, 383, 234, 181, 127, 74, 20] //[0, 235, 164, 93, 20]
+  let rowCountOffsetStarts = [0, 288, 234, 181, 127, 74, 20] //[0, 235, 164, 93, 20]
   //let 
   //let decoRowCountOffsetStarts = [0, 22, ]
         
@@ -4684,13 +4693,13 @@ function updateRecapCard() {
   //addDeco(ctx, 0, 0, 'https://i.postimg.cc/J4WjkgQj/The-Crystal-Castle.webp', 6)
 }
 
-function checkTranspPixels(newImg, offset, newsizex, newsizey) {
+function checkTranspPixels(newImg, offset, newsizex, newsizey, exceptionOffset) {
   //console.log(offset)
   var canvas = document.createElement('canvas');
   canvas.width = 80;
   canvas.height = 80;
   let ctx = canvas.getContext('2d')
-  ctx.drawImage(newImg, -12, -10 + offset, newsizex, newsizey)
+  ctx.drawImage(newImg, -12 + exceptionOffset, -10 + offset, newsizex, newsizey)
   let topRightTrans = -1
   let sideLeftTrans = -1
   let topLeftTrans = -1
