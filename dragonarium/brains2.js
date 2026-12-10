@@ -4542,13 +4542,15 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       if (wideExceptions.includes(dragonName)) {
               newSizeMultiplier = 130
       }
+            
+      newsize.smallerSize = 'y'
+      newsize.x = newSizeMultiplier 
+      newsize.y = newSizeMultiplier * ratio
+            
         if (newsize.y < 80) {
         newsize.offset = (80 - newsize.y) / 2
         console.log(newsize.y, newsize.offset)
       }
-      newsize.smallerSize = 'y'
-      newsize.x = newSizeMultiplier 
-      newsize.y = newSizeMultiplier * ratio
       
     }
     //ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
@@ -4714,22 +4716,22 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey, exceptionOffset) 
   let topLeftTrans = -1
   let scalingOk = true
   for (i=0;i<80;i++) {
-    if (isPixelTransparent(80 - i, 0, ctx) && topRightTrans == -1) {
-      topRightTrans = 110 - i;
+    if (isPixelTransparent(79 - i, 0, ctx) && topRightTrans == -1) {
+      topRightTrans = 79 - i;
       //break;
     }
     if (isPixelTransparent(i + 50, 0, ctx) && topLeftTrans == -1) {
-      topLeftTrans = i + 60//110 - i;
+      topLeftTrans = i + 50//110 - i;
       //break;
     }
           if (i > 45 && topLeftTrans == -1) {
                 scalinkOk = false
           }
-    if (isPixelTransparent(0, 80 - i, ctx) && sideLeftTrans == -1) {
+    if (isPixelTransparent(0, 79 - i, ctx) && sideLeftTrans == -1) {
       if (i > 45) {
         scalingOk = false
       }
-      sideLeftTrans = 80 - i;
+      sideLeftTrans = 79 - i;
       //break;
     }
     if (topRightTrans != -1 && sideLeftTrans != -1 && topLeftTrans != -1) {
