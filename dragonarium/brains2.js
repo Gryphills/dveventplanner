@@ -4436,9 +4436,9 @@ function marketbutton(htmEl, key) {
                 eventMarket[key].splice(eventMarket[key].indexOf(dragonName), 1)
         }
         
-        //saveEventMarket()
+        saveEventMarket()
         updateRecapCard()
-        console.log(eventMarket)
+        //console.log(eventMarket)
 }
 
 
@@ -4507,6 +4507,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     let newSizeMultiplier = 130
           
     let tallExceptions = ['Snowpocalypse', 'Gingerbread']
+    let bottomleftExceptions = ['Snowpocalypse', 'Gingerbread']
     let wideExceptions = ['Burglehoo']
     let exceptionOffset = 0          
     if (size.x < size.y) {
@@ -4556,6 +4557,9 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
       }
       
     }
+    if (bottomleftExceptions.includes(dragonName)) {
+        exceptionOffset =  80 - newsize.y
+    }
     //ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
     let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffset)
     if (!ok[2]) {
@@ -4596,7 +4600,7 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.restore()
     console.log('image drawn?')
           if (tallExceptions.includes(dragonName)) {
-                  console.log(newsize.offset, newsize.y, dragonName, newsize.x)
+                  console.log(newsize.offset, newsize.y, dragonName, newsize.x, exceptionOffset)
           }
   }
 }
@@ -4742,14 +4746,14 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey, exceptionOffset) 
       break
     }
   }
-  ctx.rect(topRightTrans - 3, 0, 2, 120)
-  ctx.rect(0, sideLeftTrans - 3, 120, 2)
-  ctx.rect(topLeftTrans - 2, 0, 2, 120)
+  //ctx.rect(topRightTrans - 3, 0, 2, 120)
+  //ctx.rect(0, sideLeftTrans - 3, 120, 2)
+  //ctx.rect(topLeftTrans - 2, 0, 2, 120)
   //console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   //console.log(topRightTrans, sideLeftTrans, scalingOk, topLeftTrans)
-  ctx.fillStyle = 'white'
-  ctx.fill()
-  document.getElementById('plannertabdiv').appendChild(canvas)
+  //ctx.fillStyle = 'white'
+  //ctx.fill()
+ // document.getElementById('plannertabdiv').appendChild(canvas)
   //console.log(isPixelTransparent(topRightTrans - 2, 0, ctx), topRightTrans - 2)
   return [topLeftTrans, sideLeftTrans, scalingOk]
 }
