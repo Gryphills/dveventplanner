@@ -4209,8 +4209,17 @@ function saveEventMarket() {
         saveData()
 }
 
+let itemsToLoad = []
+
+function loadEventItemCallback() {
+    if (itemsToLoad.length > 0) {
+        let item = itemsToLoad.shift;
+
+    }
+}
 
 function loadEventMarket(marketJson, eventName) {
+        
         let eventHtml = '<div style="display:flex; flex-wrap: wrap;">'
         for (const item of Object.keys(marketJson)) {
                 //console.log(item)
@@ -4222,12 +4231,51 @@ function loadEventMarket(marketJson, eventName) {
         document.getElementById('eventdataholder').dataset.loadedEvent = eventName
         if (eventObj[eventName]) {
                 eventMarket = eventObj[eventName]
-                /*if (eventMarket.decos) {
-                        for (const decoName of Object.keys(eventMarket.decos)) {
-                                let decobox = document.getElementById(`event-${decoName}`)
-                                
+                let preloadSave = JSON.parse(JSON.stringify(eventMarket))
+                if (eventMarket.boughtDragons) {
+                    for (const dragonName of Object.keys(eventMarket.boughtDragons)) {
+                        console.log(dragonName)
+                        let marketCard = document.getElementById('event-' + dragonName);
+                        if (eventMarket.boughtDragons[dragonName].planner) {
+                            marketCard.querySelector('.plannercount').querySelector('.countNum').textContent = eventMarket.boughtDragons[dragonName].planner
+                            purchaseCount(marketCard.querySelector('.plannercount').firstElementChild, 0, marketJson[dragonName].eventPrice, 'planner')
                         }
-                }*/
+                        if (eventMarket.boughtDragons[dragonName].bought) {
+                            marketCard.querySelector('.purchasedcount').querySelector('.countNum').textContent = eventMarket.boughtDragons[dragonName].bought
+                            purchaseCount(marketCard.querySelector('.purchasedcount').firstElementChild, 0, marketJson[dragonName].eventPrice, 'bought')
+                        }
+                    }
+                }
+                if (eventMarket.allbred) {
+                    for (const dragonName of eventMarket.allbred) {
+                        console.log(dragonName)
+                        let marketCard = document.getElementById('event-' + dragonName);
+                        if (!eventMarket.bredReg) {eventMarket.bredReg = []}
+                        if (eventMarket.bredReg.includes(dragonName)) {
+                            marketCard.querySelector('.marketbuttons').children[0].classList.add('toggled');
+                        }
+                        if (!eventMarket.bredRift) {eventMarket.bredRift = []}
+                        if (eventMarket.bredRift.includes(dragonName)) {
+                            marketCard.querySelector('.marketbuttons').children[1].classList.add('toggled');
+                        }
+                    }
+                }
+                if (eventMarket.decos) {
+                    for (const decoName of Object.keys(eventMarket.decos)) {
+                        let marketCard = document.getElementById(`event-${decoName}`)
+                        if (eventMarket.decos[decoName].planner) {
+                            marketCard.querySelector('.plannercount').querySelector('.countNum').textContent = eventMarket.decos[decoName].planner
+                            purchaseCount(marketCard.querySelector('.plannercount').firstElementChild, 0, marketJson[decoName].eventPrice, 'planner')
+                        }
+                        if (eventMarket.decos[decoName].bought) {
+                            marketCard.querySelector('.purchasedcount').querySelector('.countNum').textContent = eventMarket.decos[decoName].bought
+                            purchaseCount(marketCard.querySelector('.purchasedcount').firstElementChild, 0, marketJson[decoName].eventPrice, 'bought')
+                        }
+                    }
+                }
+                console.log('are we done?', preloadSave, eventMarket)
+                eventMarket = preloadSave;
+                updateRecapCard();
         } else {
                 eventMarket = {}
         }
@@ -4265,38 +4313,44 @@ function purchaseCount(htmEl, amount, price, countType) {
         let decoName = htmEl.closest('.deco').id.substring(6)
         let newAmount = 0
         if (!eventMarket.decos) {eventMarket.decos = {}}
-        if (!eventMarket.boughtDragons) {eventMarket.boughtDragons = {}}
+        if (!eventMarket.boughtDragons || eventMarket.boughtDragons == []) {eventMarket.boughtDragons = {}}
         let dragonOrDecos = 'decos'
         if (allDragonNames.includes(decoName)) {
                 dragonOrDecos = 'boughtDragons'
         }
         if (!eventMarket[dragonOrDecos][decoName]) {eventMarket[dragonOrDecos][decoName] = {}}
-
-        if (htmEl.classList.contains('purchasebutton')) {
+        //console.log(eventMarket[dragonOrDecos])
+        //if (htmEl.classList.contains('purchasebutton')) {
                 if (eventMarket[dragonOrDecos][decoName][countType]) {
                         newAmount = Number(eventMarket[dragonOrDecos][decoName][countType]) + Number(amount)
+                        console.log(eventMarket[dragonOrDecos])
                         
                 } else {
                         newAmount = Number(amount)
+                        console.log(eventMarket[dragonOrDecos])
                         if (newAmount < 0) {return}
                 }
                 htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = eventMarket[dragonOrDecos][decoName][countType]
-        } //else {
+                //console.log(eventMarket[dragonOrDecos])
+        //} //else {
           //      newAmount = Number(htmEl.value)
         //}
         if (countType == 'planner') {
                 if (newAmount > 0) {
                         if (!document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)) {
                                 purchasePlanTemplate(newAmount, price, decoName, htmEl.closest('.deco'))
+                                console.log(eventMarket[dragonOrDecos])
                                 //document.getElementById('purchaseplans')
                         } else {
                                 let itemPlan = document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`)
                                 itemPlan.children[1].innerHTML = `${decoName}  (x${newAmount})  <span class="eventcurrency">${Number(price.replaceAll(',', '').replaceAll(':', '')) * newAmount}</span>`
+                                console.log(eventMarket[dragonOrDecos])
                                 //itemPlan.querySelector('.eventcurrency').textContent = `${Number(price.replaceAll(',', '')) * newAmount}`
                         }
                         
                 } else {
                         newAmount = 0
+                        //console.log(eventMarket[dragonOrDecos])
                         document.getElementById('purchaseplans').querySelector(`.plans-${decoName.replaceAll(' ', '').replaceAll(':', '')}`).remove()
                 }
                 htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
@@ -4306,18 +4360,24 @@ function purchaseCount(htmEl, amount, price, countType) {
                         totalPrice += Number(price.textContent.replaceAll(',', ''))
                 }
                 document.getElementById('calculatedtotalplans').textContent = totalPrice
+                //console.log(eventMarket[dragonOrDecos])
+                eventMarket[dragonOrDecos][decoName][countType] = newAmount
                 
                 
         } else {
-                
-                if (newAmount > 0) {
-                        htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
-                }
-                else {
-                        htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = 0
-                }
+            if (newAmount > 0) {
+                    htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = Number(newAmount)
+            }
+            else {
+                    htmEl.closest('.eventpurchasenumber').querySelector('.countNum').textContent = 0
+            }
+            eventMarket[dragonOrDecos][decoName][countType] = newAmount
+            updateRecapCard();
         }
-        eventMarket[dragonOrDecos][decoName][countType] = newAmount
+        //console.log(eventMarket[dragonOrDecos])
+        
+        //console.log(eventMarket[dragonOrDecos])
+        saveEventMarket();
 
         /*if (eventMarket[decoName]) {
                 eventMarket[decoName] = Number(eventMarket[decoName]) + Number(amount)
@@ -4420,7 +4480,7 @@ function eventMarketItemTemplate(data) {
         return decoHtml;
 }
 
-function marketbutton(htmEl, key) {
+function marketbutton(htmEl, key, firstload = false) {
         let isToggled = 0
         let dragonName = htmEl.closest('.deco').id.substring(6)
         if (htmEl.classList.contains('toggled')) {
@@ -4429,42 +4489,57 @@ function marketbutton(htmEl, key) {
                 htmEl.classList.add('toggled');
                 isToggled = 1;
         }
-        if (!eventMarket[key]) {  eventMarket[key] = []  }
-        if (!eventMarket[key].includes(dragonName)) {
-                eventMarket[key].push(dragonName)
-        } else {
-                eventMarket[key].splice(eventMarket[key].indexOf(dragonName), 1)
+        if (!firstload) {
+            if (!eventMarket[key]) {  eventMarket[key] = []  }
+            if (!eventMarket[key].includes(dragonName)) {
+                    eventMarket[key].push(dragonName)
+            } else {
+                    eventMarket[key].splice(eventMarket[key].indexOf(dragonName), 1)
+            }
+            if (!eventMarket.allbred) {eventMarket.allbred = []}
+            if (!eventMarket.any) {eventMarket.any = []}
+            if (!eventMarket.bredRift) {eventMarket.bredRift = []}
+            
+            if (!eventMarket.allbred.includes(dragonName)) {
+                    eventMarket.allbred.push(dragonName)
+            } else {
+                if (!eventMarket.bredRift.includes(dragonName) && !eventMarket.bredReg.includes(dragonName)) {
+                    eventMarket.allbred.splice(eventMarket.allbred.indexOf(dragonName), 1)
+                }
+            }
+            saveEventMarket()
         }
-        
-        saveEventMarket()
         updateRecapCard()
         //console.log(eventMarket)
 }
 
 
-function fetchEventMarket(eventName) {
+function fetchEventMarket(eventName, htmEl) {
+    htmEl.classList.add('hidden')
+    htmEl.nextElementSibling.classList.remove('hidden')
         
-const requestedEvent = new Request(`https://gryphills.github.io/dveventplanner/eventmarkets/${eventName}.JSON`);
+    const requestedEvent = new Request(`https://gryphills.github.io/dveventplanner/eventmarkets/${eventName}.JSON`);
 
-        window
-          .fetch(requestedEvent)
-          .then((response) => {
-            if (!response.ok) {
-              throw new Error(`HTTP error! Status: ${response.status}`);
-            }
-            return response.text();
-          })
-          .then((response) => {
-                  loadEventMarket(JSON.parse(response), eventName)
-          //console.log(response)
-          });
+    window
+        .fetch(requestedEvent)
+        .then((response) => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        return response.text();
+        })
+        .then((response) => {
+                loadEventMarket(JSON.parse(response), eventName)
+        //console.log(response)
+        });
 }
 
 
 ////recap card things
 
-function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
-  ctx.roundRect(x, y, 95, 115, 6)
+function drawDeco(ctx, x, y, src, count) {
+  ctx.beginPath()
+  ctx.roundRect(x, y, 80, 80, 6)
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#3e3f3e';
   ctx.fillStyle = '#626262';
@@ -4474,13 +4549,99 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
 
   //then the inenner guy:
   ctx.beginPath()
-  ctx.roundRect(6 + x, 6 + y, 83, 83, 6)
+  ctx.roundRect(5 + x, 5 + y, 70, 70, 6)
   ctx.lineWidth = 2;
   ctx.strokeStyle = '#191919';
   ctx.fillStyle = '#292929';
   ctx.fill();
-  ctx.stroke();
-  ctx.beginPath()
+
+  let newImg = new Image()
+  newImg.crossOrigin = "anonymous";
+  newImg.src = src;
+  //document.body.appendChild(newImg)
+
+  newImg.onload = function(e) {
+    let size = {x: newImg.width, y: newImg.height};
+    let ratio = size.x / size.y
+    
+    let newsize = {offset: 0, x: 0, y: 0}
+    let newSizeMultiplier = 85
+
+    if (size.x < size.y) {
+      
+      newsize.smallerSize = 'x'
+      newsize.y = newSizeMultiplier
+      newsize.x = newSizeMultiplier * ratio
+
+    } else {
+      //wide img 
+      //console.log('widee')
+      ratio = size.y / size.x
+      newsize.smallerSize = 'y'
+      newsize.x = newSizeMultiplier
+      newsize.y = newSizeMultiplier * ratio
+      
+    }
+    //ctx.shadowColor = 'black'
+    //ctx.shadowOffsetY = 3
+    //ctx.shadowBlur = 6
+    let offsetx = 0;
+    let offsety = 0;
+    offsetx = (80 - newsize.x)/2
+    offsety = (70 - newsize.y)/2
+    //console.log(offsetx, offsety, newsize.x, newsize.y)
+    /*if (newsize.x > 70) {
+      offsety += 5
+      offsetx -= 5
+    }
+    if (newsize.y > 70) {
+      offsetx += 5
+      offsety -= 7
+    }*/
+    
+    ctx.drawImage(newImg, x + offsetx, y + offsety, newsize.x, newsize.y)
+    //ctx.drawImage(newImg, 99, 25, 90, 90)
+    //console.log(((69 - newsize.x)/2), newsize.x)
+    //ctx.stroke();
+    ctx.closePath()
+    ctx.beginPath()
+    ctx.font = "22px Lexend";
+    ctx.fillStyle = 'white'
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 2;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+    ctx.textAlign = "right";
+
+    ctx.fillText('x' + count.toString(), x + 85, y + 85)
+    ctx.shadowColor = 'transparent'
+    ctx.closePath()
+  }
+}
+
+function drawDragonCube(ctx, x, y, dragonImg, dragonName, isRift = false) {
+    ctx.roundRect(x, y, 95, 115, 6)
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#3e3f3e';
+    ctx.fillStyle = '#626262';
+    
+    ctx.fill();
+    ctx.stroke();
+
+    //then the inenner guy:
+    ctx.beginPath()
+    ctx.roundRect(6 + x, 6 + y, 83, 83, 6)
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#191919';
+    ctx.fillStyle = '#292929';
+    if (isRift) {
+        ctx.strokeStyle = '#653492';
+        ctx.fillStyle = '#271d42';
+    }
+    
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath()
     ctx.font = "13px Lexend";
     ctx.fillStyle = 'white'
     ctx.shadowColor = "black";
@@ -4489,120 +4650,127 @@ function drawDragonCube(ctx, x, y, dragonImg, dragonName) {
     ctx.shadowOffsetY = 1;
     ctx.textAlign = "center";
     ctx.fillText(dragonName, 47+x, 106+y, 110);
-    //ctx.shadowColor = "transparent";
+    ctx.shadowColor = "transparent";
         
-  console.log('square should be drawn now!')
+    console.log('square should be drawn now!')
 
-  //then dragonImg:
-  let newImg = new Image()
-  newImg.crossOrigin = "Anonymous";
-        //document.getElementById.after(newImg)
-  newImg.src = dragonImg;
+    //then dragonImg:
+    let newImg = new Image()
+    newImg.crossOrigin = "Anonymous";
+    //document.getElementById.after(newImg)
+    newImg.src = dragonImg;
 
-  newImg.onload = function(e) {
-    console.log('img loaded!')
-    let size = {x: newImg.width, y: newImg.height};
-    let ratio = size.x / size.y
-    let newsize = {offset: 0, x: 0, y: 0}
-    let newSizeMultiplier = 130
-          
-    let tallExceptions = ['Snowpocalypse', 'Gingerbread']
-    let bottomleftExceptions = ['Snowpocalypse', 'Gingerbread']
-    let wideExceptions = ['Burglehoo']
-    let exceptionOffset = 0          
-    if (size.x < size.y) {
-      
-      //tall img
-      if (ratio > 0.93) {
-        //console.log('squarish!', ratio)
-        newSizeMultiplier = 115
-      }
-      if (ratio < 0.59) {
-        newSizeMultiplier = 145
-      }
-      if (tallExceptions.includes(dragonName)) {
-        newSizeMultiplier = 100
-              exceptionOffset = 6
-              newsize.offset = -35
-      }
-      newsize.smallerSize = 'x'
-      newsize.y = newSizeMultiplier
-      newsize.x = newSizeMultiplier * ratio
-      
+    newImg.onload = function(e) {
+        //console.log('img loaded!')
+        let size = {x: newImg.width, y: newImg.height};
+        let ratio = size.x / size.y
+        let newsize = {offset: 0, x: 0, y: 0}
+        let newSizeMultiplier = 130
+            
+        let tallExceptions = ['Snowpocalypse', 'Gingerbread']
+        let bottomleftExceptions = ['Snowpocalypse', 'Gingerbread']
+        let wideExceptions = ['Burglehoo']
+        let exceptionOffsetX = 0          
+        if (size.x < size.y) {
+        
+            //tall img
+            if (ratio > 0.93) {
+                //console.log('squarish!', ratio)
+                newSizeMultiplier = 115
+            }
+            if (ratio < 0.59) {
+                newSizeMultiplier = 145
+            }
+            
+            if (tallExceptions.includes(dragonName)) {
+                newSizeMultiplier = 100
+                exceptionOffsetX = 6
+                newsize.offset = -35
+            }
+            if (dragonName == "Om") {
+                exceptionOffsetX = 15
+            }
+            newsize.smallerSize = 'x'
+            newsize.y = newSizeMultiplier
+            newsize.x = newSizeMultiplier * ratio
+        
 
-    } else {
-      //wide img 
-      ratio = size.y / size.x
-      if (ratio > 0.93) {
-        //console.log('squarish!', ratio)
-        newSizeMultiplier = 120
-      }
-      if (ratio < 0.5) {
-        newSizeMultiplier = 175
-      }
-      if (wideExceptions.includes(dragonName)) {
-              newSizeMultiplier = 130
-      }
+        } else {
+            //wide img 
+            ratio = size.y / size.x
+            if (ratio > 0.93) {
+                //console.log('squarish!', ratio)
+                newSizeMultiplier = 120
+            }
+            if (ratio < 0.5) {
+                newSizeMultiplier = 175
+            }
+            if (wideExceptions.includes(dragonName)) {
+                    newSizeMultiplier = 130
+            }
             if (dragonName == "Kotun") {
                     newSizeMultiplier = 215
             }
-            
-      newsize.smallerSize = 'y'
-      newsize.x = newSizeMultiplier 
-      newsize.y = newSizeMultiplier * ratio
-            
+            if (bottomleftExceptions.includes(dragonName)) {
+                newSizeMultiplier = 110
+            }
+                
+            newsize.smallerSize = 'y'
+            newsize.x = newSizeMultiplier 
+            newsize.y = newSizeMultiplier * ratio
+                    
+                if (newsize.y < 92) {
+                newsize.offset = (92 - newsize.y) / 2
+                console.log(newsize.y, newsize.offset)
+            }
+        
+        }
+        if (bottomleftExceptions.includes(dragonName)) {
+            newsize.offset =  (80 - newsize.y) / 3
+        }
+        //ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
+        let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffsetX)
+        if (!ok[2]) {
+        if (newsize.smallerSize == 'x') {
+            newsize.y = 100
+            newsize.x = 100 * ratio
+        } else {
+            newsize.x = 100
+            newsize.y = 100 * ratio
+        }
         if (newsize.y < 92) {
-        newsize.offset = (92 - newsize.y) / 2
-        console.log(newsize.y, newsize.offset)
-      }
-      
+            newsize.offset = (92 - newsize.y) / 2
+            console.log(newsize.y, newsize.offset)
+        }
+        ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffsetX)
+        }
+        //now we draw da clippy
+        ctx.save();
+        ctx.beginPath();
+        let clipZone = new Path2D();
+        clipZone.roundRect(7 + x, 7 + y, 81, 81, 6)
+        clipZone.rect(x - 10, y - 10, 17 + ok[0], 17 + ok[1])
+        //clipZone.rect(x-10, y-10,  x + ok[0], y + ok[1])
+        ctx.clip(clipZone)
+            
+        //ctx.fillStyle= 'rgba(249, 240, 225, 0.2)'
+        //ctx.rect(0, 0, 500, 500)
+        //ctx.fill(clipZone)
+            
+        //ctx.fillStyle= 'rgba(132, 92, 242, 0.44)'
+        //ctx.beginPath()
+        //ctx.rect(x - 10, y - 10, 19 + ok[0], 19 + ok[1])
+        //ctx.rect(x, y + ok[1], 4, 10)
+        //console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
+        //ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
+        //ctx.fill()
+        ctx.shadowColor = "black";
+        ctx.drawImage(newImg, x -3 + exceptionOffsetX, y - 2 + newsize.offset, newsize.x, newsize.y)
+        ctx.shadowColor = "transparent";
+        ctx.restore()
+        
+        //console.log('image drawn?')
     }
-    if (bottomleftExceptions.includes(dragonName)) {
-        exceptionOffset =  80 - newsize.y
-    }
-    //ctx.rect(x - 5, y - 2 + newsize.offset, newsize.x, newsize.y);
-    let ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffset)
-    if (!ok[2]) {
-      if (newsize.smallerSize == 'x') {
-        newsize.y = 100
-        newsize.x = 100 * ratio
-      } else {
-        newsize.x = 100
-        newsize.y = 100 * ratio
-      }
-      if (newsize.y < 92) {
-        newsize.offset = (92 - newsize.y) / 2
-        console.log(newsize.y, newsize.offset)
-      }
-      ok = checkTranspPixels(newImg, newsize.offset, newsize.x, newsize.y, exceptionOffset)
-    }
-    //now we draw da clippy
-    ctx.save();
-    ctx.beginPath();
-    let clipZone = new Path2D();
-    clipZone.roundRect(7 + x, 7 + y, 81, 81, 6)
-    clipZone.rect(x - 10, y - 10, 17 + ok[0], 17 + ok[1])
-    //clipZone.rect(x-10, y-10,  x + ok[0], y + ok[1])
-    ctx.clip(clipZone)
-          
-    //ctx.fillStyle= 'rgba(249, 240, 225, 0.2)'
-    //ctx.rect(0, 0, 500, 500)
-    //ctx.fill(clipZone)
-          
-    //ctx.fillStyle= 'rgba(132, 92, 242, 0.44)'
-    //ctx.beginPath()
-    //ctx.rect(x - 10, y - 10, 19 + ok[0], 19 + ok[1])
-    //ctx.rect(x, y + ok[1], 4, 10)
-    //console.log(`${x}/${y} start; ${x + ok[0]}/${y + ok[1]}?? (${ok[0]} and ${ok[1]})`
-    //ctx.rect(x-10, y-10,  10, 10)//x + ok[0], y + ok[1])
-    //ctx.fill()
-    ctx.drawImage(newImg, x -3 + exceptionOffset, y - 2 + newsize.offset, newsize.x, newsize.y)
-    ctx.restore()
-    console.log('image drawn?')
-          if (tallExceptions.includes(dragonName)) {
-                  console.log(newsize.offset, newsize.y, dragonName, newsize.x, exceptionOffset)
-          }
-  }
 }
 
 function getDragonMarketThings(key) {
@@ -4611,54 +4779,111 @@ function getDragonMarketThings(key) {
         if (eventMarket[key]){
           for (const dragonName of eventMarket[key]) {
              currentRow.push(dragonName)
-             if (currentRow.length > 5) {
+             if (currentRow.length > 7) {
                 dragonsArray.push(currentRow)
-                lastRowCount = currentRow.length
+                //lastRowCount = currentRow.length
                 currentRow = []
              }
           }
         }
         if (currentRow.length > 0) {
             dragonsArray.push(currentRow)
-            lastRowCount = currentRow.length
+            //lastRowCount = currentRow.length
         }
         return dragonsArray
 }
 
+function downloadRecap() {
+    let eventName = document.getElementById('eventdataholder').dataset.loadedEvent
+    let canvas = document.getElementById('eventrecapcard');
+    //let img = canvas.toDataURL("image/png");
+    var link = document.createElement('a');
+    link.download = eventName + '-recap.png';
+    link.href = canvas.toDataURL('image/png')
+    link.click();
+    link.remove()
+}
+
 function updateRecapCard() {
         
-  let boughtDragonArray = []
-  if (!eventMarket.boughtDragons) {eventMarket.boughtDragons = []}
-  for (const dragonName of Object.keys(eventMarket.boughtDragons)) {
-        if (eventMarket.boughtDragons[dragonName].bought) {
-                if (eventMarket.boughtDragons[dragonName].bought > 0) {
-                        boughtDragonArray.push(dragonName)
-                }
+    let boughtDragonArray = []
+    if (!eventMarket.boughtDragons || eventMarket.boughtDragons == []) {eventMarket.boughtDragons = {}}
+    for (const dragonName of Object.keys(eventMarket.boughtDragons)) {
+            if (eventMarket.boughtDragons[dragonName].bought) {
+                    if (eventMarket.boughtDragons[dragonName].bought > 0) {
+                            boughtDragonArray.push(dragonName)
+                    }
+            }
+    }
+    eventMarket.boughtDragonArray = boughtDragonArray
+    
+    let decoRows = []
+    let currentRow = []
+        
+    for (const decoName of Object.keys(eventMarket.decos)) {
+        if (eventMarket.decos[decoName].bought) {
+            currentRow.push(decoName)
+            if (currentRow.length > 9) {
+                decoRows.push(currentRow)
+                //lastRowCount = currentRow.length
+                currentRow = []
+            }
+          
         }
-  }
-  eventMarket.boughtDragons = boughtDragonArray
-  let canvas = document.getElementById('eventrecapcard');
-  canvas.style.scale = 0.75
-        canvas.style.transform = 'translateX(-18%)'
-  let ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height)
-  canvas.width = 670
-  canvas.height = 900
-  //let dragonArray = ['one', 'two', 'three', 'four', 'five', 'siiiix']
-  //recapOrder('a', 'o', {boughtDragons: dragonArray, bredDragons: dragonArray, eggDragons: ['ee', 'aa'], decos: ["oooooo", 'aa', 'e', 't', 'y', 'uu', 'ooo']})
-  let boughtDragonRows = getDragonMarketThings('boughtDragons')
-  let riftDragonRows = getDragonMarketThings('bredRift')
-  let bredDragonRows = getDragonMarketThings('bredReg')
-  console.log(bredDragonRows)
-  //let eggDragonRows = 
-  //let marketDecoRows = getDragonMarketThings(
+    }
+    if (currentRow.length > 0) {
+        decoRows.push(currentRow)
+        //lastRowCount = currentRow.length
+    }
+
+    //let dragonArray = ['one', 'two', 'three', 'four', 'five', 'siiiix']
+    //recapOrder('a', 'o', {boughtDragons: dragonArray, bredDragons: dragonArray, eggDragons: ['ee', 'aa'], decos: ["oooooo", 'aa', 'e', 't', 'y', 'uu', 'ooo']})
+    let boughtDragonRows = getDragonMarketThings('boughtDragonArray')
+    //let riftDragonRows = getDragonMarketThings('bredRift')
+    let bredDragonRows = getDragonMarketThings('allbred')
+    
+    //console.log(bredDragonRows)
+
+    let calcHeight = 50 + ((boughtDragonRows.length + bredDragonRows.length) * 127) + 100 + (decoRows.length * 95) + 150
+
+    let canvas = document.getElementById('eventrecapcard');
+    //canvas.style.scale = 0.75
+    //canvas.style.transform = 'translateX(-18%)'
+    let ctx = canvas.getContext('2d');
+    canvas.width = 900;
+    canvas.height = calcHeight;
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+    ctx.font = "40px Lexend";
+    ctx.fillStyle = 'white'
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+    ctx.textAlign = "center";
+    ctx.fillText("New Dragons:", 450 , 40, 800);
+    ctx.shadowColor = "transparent";
+
+
+    ctx.font = "25px Lexend";
+    ctx.fillStyle = 'white'
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+    ctx.textAlign = "center";
+    ctx.fillText("Dragons Bred:", 450 , 90, 800);
+    ctx.shadowColor = "transparent";
+
+    //let eggDragonRows = 
+    //let marketDecoRows = getDragonMarketThings(
 
   
         
-  //let dragonRowCount = dragonRows.length;
-  //console.log(dragonRows.shift(), lastRowCount)
-        //800px wide is prolly ok actually?
-        //maybe 750px? or 900
+    //let dragonRowCount = dragonRows.length;
+    //console.log(dragonRows.shift(), lastRowCount)
+            //800px wide is prolly ok actually?
+            //maybe 750px? or 900
 
 
         /*
@@ -4671,44 +4896,118 @@ function updateRecapCard() {
         
         */
 
-  let rowCountOffsetStarts = [0, 288, 234, 181, 127, 74, 20] //[0, 235, 164, 93, 20]
-  //let 
-  //let decoRowCountOffsetStarts = [0, 22, ]
+    let rowCountOffsetStarts = [0, 402, 349, 295, 242 , 188, 135, 81, 28]//367, 337, 278, 218, 159, 99, 40, ] //456, 349, 242, 135, 28] //[0, 393, 340, 288, 234, 181, 127, 74, 20] //[0, 235, 164, 93, 20] //856
+    //let 
+    //let decoRowCountOffsetStarts = [0, 22, ]
+            
+    //Add 107 to the number for each subsequent dragon start
+   
         
-  //Add +142 to the number for each subsequent dragon start
-  //margin between is 12, 22 on the sides for 4
-  //for 3: 93 on sides/to start
-        
-  
-  for (const row of bredDragonRows) {
-        let colOffset = row.length
-        let currentGuyIdx = 0
-        let yoffset = 50 + (bredDragonRows.indexOf(row) * 127)
-        for (const dragonName of row) {
-                console.log('drawing ', dragonName)
-                drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 107)), yoffset, allDragonImgs[dragonName].Adult, dragonName)
+    
+    for (const row of bredDragonRows) {
+            let colOffset = row.length
+            let currentGuyIdx = 0
+            let yoffset = 110 + (bredDragonRows.indexOf(row) * 127)
+            for (const dragonName of row) {
+                    console.log('drawing ', dragonName)
+                    if (eventMarket.bredRift.includes(dragonName)) {
+                        drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 107)), yoffset, allDragonImgs[dragonName].Adult, dragonName, true)
+                    } else {
+                        drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 107)), yoffset, allDragonImgs[dragonName].Adult, dragonName)
+                    }
+                    
+            }
+    }
+
+    let postBredOffset = (bredDragonRows.length * 127) + 160;
+
+    /*for (const row of riftDragonRows) {
+            let colOffset = row.length
+            let currentGuyIdx = 0
+            let yoffset = 50 + (riftDragonRows.indexOf(row) * 127)
+            for (const dragonName of row) {
+                if (!eventMarket.bredReg.includes(dragonName)) {
+                    console.log('drawing ', dragonName)
+                    drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 107)), yoffset, allDragonImgs[dragonName].Adult, dragonName, true)
+                }
+            }
+    }
+    
+    let postRiftOffset = (riftDragonRows.length * 127) + 50;*/
+    if (boughtDragonRows.length > 0) {
+        if (boughtDragonRows[0].length > 0) {
+            ctx.font = "26px Lexend";
+            ctx.fillStyle = 'white'
+            ctx.shadowColor = "black";
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 1;
+            ctx.textAlign = "center";
+            ctx.fillText("Dragons Bought:", 450 , postBredOffset - 20, 800);
+            ctx.shadowColor = "transparent";
         }
-  }
-        
-  //drawDragonCube(ctx, 0, 0, 'https://i.postimg.cc/tT0rpDH7/Fubuki-Dragon-Adult.webp', 'aa!')
-  /*ctx.beginPath()
-  ctx.roundRect(122, 222, 104, 104, 6)
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#3e3f3e';
-  ctx.fillStyle = '#626262';
-  ctx.fill();
-  ctx.stroke();
-  //then the inenner guy:
-  ctx.beginPath()
-  ctx.roundRect(127, 227, 94, 94, 6)
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#191919';
-  ctx.fillStyle = '#292929';
-  ctx.fill();*/
-  //canvas.style.scale = 1.5
-  //canvas.style.transform = 'translate(15%, 15%)'
-        
-  //addDeco(ctx, 0, 0, 'https://i.postimg.cc/J4WjkgQj/The-Crystal-Castle.webp', 6)
+    }
+    
+    for (const row of boughtDragonRows) {
+            let colOffset = row.length
+            let currentGuyIdx = 0
+            let yoffset = postBredOffset + (boughtDragonRows.indexOf(row) * 127)
+            for (const dragonName of row) {
+                    console.log('drawing ', dragonName)
+                    drawDragonCube(ctx, (rowCountOffsetStarts[colOffset] + (row.indexOf(dragonName) * 107)), yoffset, allDragonImgs[dragonName].Adult, dragonName)
+            }
+    }
+
+    let postDragonoffset = (boughtDragonRows.length * 127) + 100 + postBredOffset;
+
+    if (decoRows.length > 0) {
+        if (decoRows[0].length > 0) {
+            ctx.font = "30px Lexend";
+            ctx.fillStyle = 'white'
+            ctx.shadowColor = "black";
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 1;
+            ctx.textAlign = "center";
+            ctx.fillText("Decorations Bought:", 450 , postDragonoffset - 20, 800);
+            ctx.shadowColor = "transparent";
+        }
+    }
+    
+    
+
+    let decoCountOffsetStarts = [0, 410, 366, 322, 278, 234,190,146,102,58,10]
+
+    for (const row of decoRows) {
+            let colOffset = row.length
+            let currentGuyIdx = 0
+            let yoffset = postDragonoffset + (decoRows.indexOf(row) * 95)
+            for (const decoName of row) {
+                let imgsrc = document.getElementById('event-' + decoName).querySelector('img').src;
+                drawDeco(ctx, (decoCountOffsetStarts[colOffset] + (row.indexOf(decoName) * 88)), yoffset, imgsrc, eventMarket.decos[decoName].bought)
+            }
+    }
+
+            
+    //drawDragonCube(ctx, 0, 0, 'https://i.postimg.cc/tT0rpDH7/Fubuki-Dragon-Adult.webp', 'aa!')
+    /*ctx.beginPath()
+    ctx.roundRect(122, 222, 104, 104, 6)
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#3e3f3e';
+    ctx.fillStyle = '#626262';
+    ctx.fill();
+    ctx.stroke();
+    //then the inenner guy:
+    ctx.beginPath()
+    ctx.roundRect(127, 227, 94, 94, 6)
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#191919';
+    ctx.fillStyle = '#292929';
+    ctx.fill();*/
+    //canvas.style.scale = 1.5
+    //canvas.style.transform = 'translate(15%, 15%)'
+            
+    //addDeco(ctx, 0, 0, 'https://i.postimg.cc/J4WjkgQj/The-Crystal-Castle.webp', 6)
 }
 
 function checkTranspPixels(newImg, offset, newsizex, newsizey, exceptionOffset) {
@@ -4716,6 +5015,7 @@ function checkTranspPixels(newImg, offset, newsizex, newsizey, exceptionOffset) 
   var canvas = document.createElement('canvas');
   canvas.width = 80;
   canvas.height = 80;
+  canvas.willReadFrequently = true;
   let ctx = canvas.getContext('2d')
   ctx.drawImage(newImg, -12 + exceptionOffset, -10 + offset, newsizex, newsizey)
   let topRightTrans = -1
@@ -4808,4 +5108,3 @@ document.addEventListener("DOMContentLoaded", function() {
     document.querySelector('.oopsie').style.display = 'none';
     
 });
-
