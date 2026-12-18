@@ -1602,7 +1602,7 @@ p.eventprice {
 .eventplannerrecap {
   width: 95%;
   padding-top: 20px;
-  @media (min-width: 800px) {
+  @media (min-width: 1200px) {
     position: sticky;
     height: fit-content;
     top: 0px;
@@ -1610,11 +1610,31 @@ p.eventprice {
   }
 }
 
+#eventrecapcard {
+  /*scale: 0.5;
+  transform: translateX(-50%) translateY(-47%);
+
+  @media (min-width: 1200px) {
+    scale: 0.7;
+    transform: translateX(-18%) translateY(-14%) ;
+  }*/
+  margin-top: 35px;
+  transform: translateX(0%);
+  scale: 1;
+}
+
+#recapdiv {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+}
+
 #eventdataholder {
   padding-left: 5%;
   padding-right: 5%;
   justify-content:center;
-  @media (min-width: 800px) {
+  @media (min-width: 1200px) {
     padding-left: 3%;
     padding-right: 0%;
     max-width: 60%;
@@ -1636,5 +1656,3 @@ p.eventprice {
     margin: 0px;
   }
 }*/
-
-
