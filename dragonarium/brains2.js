@@ -243,21 +243,21 @@ let elementChart = {
 }
 
 let elementIcons = {
-        Air:	        'https://i.postimg.cc/J4d5RKb9/Icon-Air.webp',
+        Air:	        'https://static.wikia.nocookie.net/dragonvale/images/6/6d/Icon_Air.png',
         Apocalypse:	'https://i.postimg.cc/zXPFqpCB/Icon-Apocalypse.webp',
         Aura:	        'https://i.postimg.cc/MKrmzt7K/Icon-Aura.webp',
         Chrysalis:	'https://i.postimg.cc/Yqyzt86S/Icon-Chrysalis.webp',
-        Cold:	        'https://i.postimg.cc/HsP9T3wT/Icon-Cold.webp',
+        Cold:	        'https://static.wikia.nocookie.net/dragonvale/images/4/4b/Icon_Cold.png',
         Dark:	        'https://i.postimg.cc/FHdgzcpN/Icon-Dark.webp',
         Dream:	        'https://i.postimg.cc/L8YB5fD4/Icon-Dream.webp',
         Earth:	        'https://i.postimg.cc/Hkc4n5zL/Icon-Earth.webp',
-        Fire:	        'https://i.postimg.cc/8zJBcW45/Icon-Fire.webp',
+        Fire:	        'https://static.wikia.nocookie.net/dragonvale/images/0/0a/Icon_Fire.png',
         Crystalline:    'https://i.postimg.cc/4yZnbYKk/Icon-Crystalline.webp',
         Gemstone:       'https://i.postimg.cc/zv53Syys/Icon-Gemstone.webp',
         Galactic:	'https://i.postimg.cc/BnLcbDp8/Icon-Galaxy.webp',
         Hidden:	        'https://i.postimg.cc/T3Lq1m0W/Icon-Hidden.webp',
         Light:	        'https://i.postimg.cc/jSwQ2NcP/Icon-Light.webp',
-        Lightning:	'https://i.postimg.cc/x1Jy8H5L/Icon-Lightning.webp',
+        Lightning:	'https://static.wikia.nocookie.net/dragonvale/images/f/f0/Icon_Lightning.png',
         Melody:	        'https://i.postimg.cc/JzDc0JxQ/Icon-Melody.webp',
         Metal:	        'https://i.postimg.cc/XYGcqFLx/Icon-Metal.webp',
         Monolith:	'https://i.postimg.cc/FHdgzcpD/Icon-Monolith.webp',
@@ -276,16 +276,16 @@ let elementIcons = {
         Rift:	        'https://i.postimg.cc/3w0Cw3dH/Icon-Rift.webp'
 }
 let traitIcons = {
-  "planttrait" : 'https://i.postimg.cc/4x1Nj2HD/Plant-Rift-Alignment-Gold.webp',
-  "firetrait" : 'https://i.postimg.cc/MpYKg3f4/Fire-Rift-Alignment-Gold.webp',
-  "earthtrait" : 'https://i.postimg.cc/6ph5Fb4m/Earth-Rift-Alignment-Gold.webp',
-  "coldtrait" : 'https://i.postimg.cc/W17bxYqy/Cold-Rift-Alignment-Gold.webp',
-  "watertrait" : 'https://i.postimg.cc/9QBFsgw1/Water-Rift-Alignment-Gold.webp',
-  "lightningtrait" : 'https://i.postimg.cc/2Sx8g9L9/Lightning-Rift-Alignment-Gold.webp',
-  "airtrait" : 'https://i.postimg.cc/3xZJzf0n/Air-Rift-Alignment-Gold.webp',
-  "metaltrait" : 'https://i.postimg.cc/pLBX3c5s/Metal-Rift-Alignment-Gold.webp',
-  "lighttrait" : 'https://i.postimg.cc/K85vCp3f/Light-Rift-Alignment-Gold.webp',
-  "darktrait" : 'https://i.postimg.cc/kgyXLYRv/Dark-Rift-Alignment-Gold.webp'
+  "planttrait" : 'https://static.wikia.nocookie.net/dragonvale/images/3/31/PlantRiftAlignment.png',
+  "firetrait" : 'https://static.wikia.nocookie.net/dragonvale/images/3/3a/FireRiftAlignment.png',
+  "earthtrait" : 'https://static.wikia.nocookie.net/dragonvale/images/d/d7/EarthRiftAlignment.png',
+  "coldtrait" : 'https://static.wikia.nocookie.net/dragonvale/images/4/4e/ColdRiftAlignment.png',
+  "watertrait" : 'https://static.wikia.nocookie.net/dragonvale/images/e/e1/WaterRiftAlignment.png',
+  "lightningtrait" : 'https://static.wikia.nocookie.net/dragonvale/images/2/2c/LightningRiftAlignment.png',
+  "airtrait" : 'https://static.wikia.nocookie.net/dragonvale/images/9/9d/AirRiftAlignment.png',
+  "metaltrait" : 'https://static.wikia.nocookie.net/dragonvale/images/9/91/MetalRiftAlignment.png',
+  "lighttrait" : 'https://static.wikia.nocookie.net/dragonvale/images/f/fc/LightRiftAlignment.png',
+  "darktrait" : 'https://static.wikia.nocookie.net/dragonvale/images/1/18/DarkRiftAlignment.png'
 }
 
 function addSortButtons() {
