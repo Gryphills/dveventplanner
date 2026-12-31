@@ -4400,7 +4400,7 @@ function eventMarketItemTemplate(data) {
         }
         //console.log(data)
         decoHtml += `" id="event-${data.name}"> 
-        <div class="minibuttons hidden"> 
+        <div class="minibuttons experimental"> 
                 <div class="minibutton">!</div>
                 <div class="minibutton">?</div>
                 <div class="minibutton">X</div>
@@ -4482,12 +4482,15 @@ function eventMarketItemTemplate(data) {
 
 function marketbutton(htmEl, key, firstload = false) {
         let isToggled = 0
-        let dragonName = htmEl.closest('.deco').id.substring(6)
+        let dragonName = htmEl.closest('.deco').id.substring(6);
+        let card = htmEl.closest('.deco');
         if (htmEl.classList.contains('toggled')) {
                 htmEl.classList.remove('toggled');
+                card.classList.add('breddragon');
         } else {
                 htmEl.classList.add('toggled');
                 isToggled = 1;
+                card.classList.remove('breddragon');
         }
         if (!firstload) {
             if (!eventMarket[key]) {  eventMarket[key] = []  }
