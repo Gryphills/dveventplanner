@@ -1640,6 +1640,21 @@ p.eventprice {
     max-width: 60%;
   }
 }
+
+.breddragon {
+  background-color: #E9DBEE;
+  border: 2px solid #442a5f;
+}
+
+.bought {
+  background-color: #E9DBEE;
+
+}
+.planner {
+  background-color: #E9DBEE;
+
+}
+
  /*.targetcard.socialsearch {
  width: auto;
   height: 75px;
